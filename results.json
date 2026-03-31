@@ -1,0 +1,6 @@
+{
+  "num_train": 10,
+  "num_test": 5,
+  "avg_reward": 0.0,
+  "accuracy": 0.0
+}

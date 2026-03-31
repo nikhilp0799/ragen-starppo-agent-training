@@ -1,0 +1,16 @@
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_test │
+│ _simple_mock.py:33 in <module>                                               │
+│                                                                              │
+│    32 │   mounts=[                                                           │
+│ ❱  33 │   │   modal.Mount.from_local_dir("ragen", remote_path="/root/ragen") │
+│    34 │   │   modal.Mount.from_local_dir("tinyzero", remote_path="/root/tiny │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/__init__.py:105 in __getattr__           │
+│                                                                              │
+│   104 │   │   )                                                              │
+│ ❱ 105 │   raise AttributeError(f"module 'modal' has no attribute '{name}'")  │
+│   106                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+AttributeError: module 'modal' has no attribute 'Mount'

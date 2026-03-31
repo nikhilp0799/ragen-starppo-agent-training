@@ -1,0 +1,1132 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-R0z6FjWd3rteeXmzIBzGhW
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_webshop_ppo.py
+└── 🔨 Created function train.
+
+📦 Packaging code...
+  Including items_shuffle_1000.json...
+  Including items_human_ins.json...
+  Including items_ins_v2_1000.json...
+✓ Code packaged: 2.3 MB
+
+🚀 Deploying to Modal (H100)...
+   Config: RAGEN WebShop PPO (Paper Specifications)
+   - Model: Qwen2.5-3B-Instruct
+   - Algorithm: PPO with GAE (γ=1.0, λ=1.0)
+   - Rollouts: 8 prompts × 16 rollouts per prompt
+   - Max turns: 5, Max actions: 10
+   - Steps: 100 iterations
+
+============================================================
+🤖 RAGEN WebShop PPO Training (RAGEN Paper Specs)
+============================================================
+
+📦 Extracting code...
+
+📦 Installing package...
+Obtaining file:///root/week_06
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/week_06 (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+📥 Setting up WebShop...
+  Cloning WebShop repository...
+Cloning into '/root/WebShop'...
+✓ Copied items_shuffle_1000.json
+✓ Copied items_human_ins.json
+✓ Copied items_ins_v2_1000.json
+  Building search indexes...
+WARNING: Using incubator modules: jdk.incubator.vector
+  Loading products...
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 109454.70it/s]
+  Creating index documents...
+  Building Lucene index...
+WARNING: Using incubator modules: jdk.incubator.vector
+2025-11-10 06:35:11,506 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:205) - Setting log level to INFO
+2025-11-10 06:35:11,510 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:208) - ============ Loading Index Configuration ============
+2025-11-10 06:35:11,510 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:209) - AbstractIndexer settings:
+2025-11-10 06:35:11,511 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:210) -  + DocumentCollection path: search_engine/resources_100
+2025-11-10 06:35:11,511 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:211) -  + CollectionClass: JsonCollection
+2025-11-10 06:35:11,511 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:212) -  + Index path: search_engine/indexes_100
+2025-11-10 06:35:11,511 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:213) -  + Threads: 1
+2025-11-10 06:35:11,512 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:214) -  + Optimize (merge segments)? false
+Nov 10, 2025 6:35:11 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+2025-11-10 06:35:11,536 INFO  [main] index.IndexCollection (IndexCollection.java:246) - Using DefaultEnglishAnalyzer
+2025-11-10 06:35:11,536 INFO  [main] index.IndexCollection (IndexCollection.java:247) - Stemmer: porter
+2025-11-10 06:35:11,536 INFO  [main] index.IndexCollection (IndexCollection.java:248) - Keep stopwords? false
+2025-11-10 06:35:11,536 INFO  [main] index.IndexCollection (IndexCollection.java:249) - Stopwords file: null
+2025-11-10 06:35:11,621 INFO  [main] index.IndexCollection (IndexCollection.java:197) - IndexCollection settings:
+2025-11-10 06:35:11,622 INFO  [main] index.IndexCollection (IndexCollection.java:198) -  + Generator: DefaultLuceneDocumentGenerator
+2025-11-10 06:35:11,622 INFO  [main] index.IndexCollection (IndexCollection.java:199) -  + Language: en
+2025-11-10 06:35:11,622 INFO  [main] index.IndexCollection (IndexCollection.java:200) -  + Stemmer: porter
+2025-11-10 06:35:11,622 INFO  [main] index.IndexCollection (IndexCollection.java:201) -  + Keep stopwords? false
+2025-11-10 06:35:11,623 INFO  [main] index.IndexCollection (IndexCollection.java:202) -  + Stopwords: null
+2025-11-10 06:35:11,623 INFO  [main] index.IndexCollection (IndexCollection.java:203) -  + Store positions? true
+2025-11-10 06:35:11,623 INFO  [main] index.IndexCollection (IndexCollection.java:204) -  + Store docvectors? true
+2025-11-10 06:35:11,623 INFO  [main] index.IndexCollection (IndexCollection.java:205) -  + Store document "contents" field? false
+2025-11-10 06:35:11,624 INFO  [main] index.IndexCollection (IndexCollection.java:206) -  + Store document "raw" field? true
+2025-11-10 06:35:11,624 INFO  [main] index.IndexCollection (IndexCollection.java:207) -  + Additional fields to index: []
+2025-11-10 06:35:11,624 INFO  [main] index.IndexCollection (IndexCollection.java:208) -  + Whitelist: null
+2025-11-10 06:35:11,624 INFO  [main] index.IndexCollection (IndexCollection.java:209) -  + Pretokenized?: false
+2025-11-10 06:35:11,624 INFO  [main] index.IndexCollection (IndexCollection.java:210) -  + Codec: Lucene99
+2025-11-10 06:35:11,625 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:238) - ============ Indexing Collection ============
+2025-11-10 06:35:11,627 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:247) - Thread pool with 1 threads initialized.
+2025-11-10 06:35:11,627 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:248) - 1 file found in search_engine/resources_100
+2025-11-10 06:35:11,627 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:249) - Starting to index...
+2025-11-10 06:35:11,942 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:307) - Indexing Complete! 100 documents indexed
+2025-11-10 06:35:11,942 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:308) - ============ Final Counter Values ============
+2025-11-10 06:35:11,942 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:309) - indexed:              100
+2025-11-10 06:35:11,943 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:310) - unindexable:            0
+2025-11-10 06:35:11,943 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:311) - empty:                  0
+2025-11-10 06:35:11,943 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:312) - skipped:                0
+2025-11-10 06:35:11,944 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:313) - errors:                 0
+2025-11-10 06:35:11,947 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:316) - Total 100 documents indexed in 00:00:00
+✓ Indexes built!
+
+🔍 Verifying environment...
+✓ Java: "21.0.9"
+
+============================================================
+🚀 STARTING RAGEN PPO TRAINING
+============================================================
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Warning: Gym version v0.24.0 has a number of critical issues with `gym.make` such that the `reset` and `step` functions are called before returning the environment. It is recommend to downgrading to v0.23.1 or upgrading to v0.25.1
+Additionally, Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/lib/python3.10/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+  from click.parser import split_arg_string
+Loading config from configs/ragen_webshop_ppo.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /root/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 100 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /root/WebShop/data/items_human_ins.json
+✓ Loaded 25 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 100
+Eval samples: 25
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:23<00:23, 23.94s/it]Fetching 2 files: 100%|██████████| 2/2 [00:23<00:00, 11.97s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.08s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.19s/it]
+Models loaded successfully!
+
+🎓 CURRICULUM LEARNING ENABLED
+   Stages: [25, 50, 100] products
+   Starting at: 25 products
+   Check every: 20 steps
+
+Initializing environment...
+Initializing REAL WebShop Environment...
+  Max turns: 5
+  Product count: 100
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 105041.42it/s]
+Nov 10, 2025 6:35:59 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Loaded 501 goals.
+/root/WebShop/web_agent_site/envs/web_agent_text_env.py:212: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+  texts = self._parse_html(html).findAll(text=True)
+/usr/local/lib/python3.10/site-packages/bs4/_deprecation.py:61: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  return getattr(self, new_name)(*args, **kwargs)
+✓ REAL WebShop Environment initialized!
+✓ WebShop environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+  - Trajectory filtering: ENABLED (start step 20, keep 50.0%)
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-10 06:35:59] Starting RAGEN training...
+[2025-11-10 06:36:00] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0, 'format_penalty': -0.1}, 'rollout': {'prompts_per_batch': 8, 'rollouts_per_prompt': 16, 'max_turns': 5, 'max_actions_per_turn': 10}, 'sampling': {'temperature': 0.9, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 100, 'eval_every': 20, 'save_every': 20, 'batch_size': 8, 'num_update_loops': 1}, 'environment': {'type': 'webshop', 'max_turns': 5, 'num_products': 100}, 'evaluation': {'num_episodes': 256, 'temperature': 0.5, 'truncate_after_turns': 5}, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 20}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'curriculum': {'enabled': True, 'check_every': 20, 'stages': [{'products': 25, 'threshold': 0.05}, {'products': 50, 'threshold': 0.1}, {'products': 100, 'threshold': 0.15}]}}
+[2025-11-10 06:36:00] 
+✓ Starting BC warm-start with REAL expert demonstrations...
+
+🎓 BEHAVIOR CLONING WARM-START (30 steps)
+============================================================
+  ✓ Loaded 90 WebShop expert demo examples
+  Step 10/30: Loss = 0.1040
+  Step 20/30: Loss = 0.0216
+  Step 30/30: Loss = 0.0280
+
+✓ Warm-start complete! Average loss: 0.3031
+============================================================
+[2025-11-10 06:52:27] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-10 06:52:27] 
+============================================================
+[2025-11-10 06:52:27] Starting Epoch 1/1
+[2025-11-10 06:52:27] ============================================================
+
+[2025-11-10 06:52:29] Step 0: Loss=14.4183, Reward=0.850, Success=0.00%
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/100 [00:02<?, ?it/s, loss=14.4183, reward=0.850, success=0.00%, step=0]
+Step 2: Loss=0.3119 (Policy=0.0000, Value=0.6242, Entropy=0.1987), Reward=0.850, Advantage=-0.000, Value=0.554
+[1AEpoch 0:   1%|          | 1/100 [00:02<04:02,  2.45s/it, loss=14.4183, reward=0.850, success=0.00%, step=0]Epoch 0:   1%|          | 1/100 [00:03<04:02,  2.45s/it, loss=0.3119, reward=0.850, success=0.00%, step=1]
+[2025-11-10 06:52:31] Step 2: Loss=0.1687, Reward=0.850, Success=0.00%
+[1AEpoch 0:   2%|▏         | 2/100 [00:03<02:31,  1.55s/it, loss=0.3119, reward=0.850, success=0.00%, step=1]Epoch 0:   2%|▏         | 2/100 [00:04<02:31,  1.55s/it, loss=0.1687, reward=0.850, success=0.00%, step=2]
+Step 4: Loss=0.9644 (Policy=0.0000, Value=1.9290, Entropy=0.1182), Reward=0.600, Advantage=0.000, Value=1.747
+[1AEpoch 0:   3%|▎         | 3/100 [00:04<02:03,  1.27s/it, loss=0.1687, reward=0.850, success=0.00%, step=2]Epoch 0:   3%|▎         | 3/100 [00:05<02:03,  1.27s/it, loss=0.9644, reward=0.600, success=0.00%, step=3]
+[2025-11-10 06:52:33] Step 4: Loss=0.5214, Reward=0.725, Success=0.00%
+[1AEpoch 0:   4%|▍         | 4/100 [00:05<01:49,  1.14s/it, loss=0.9644, reward=0.600, success=0.00%, step=3]Epoch 0:   4%|▍         | 4/100 [00:06<01:49,  1.14s/it, loss=0.5214, reward=0.725, success=0.00%, step=4]
+Step 6: Loss=0.0426 (Policy=0.0000, Value=0.0857, Entropy=0.2532), Reward=0.850, Advantage=0.000, Value=1.533
+[1AEpoch 0:   5%|▌         | 5/100 [00:06<01:47,  1.13s/it, loss=0.5214, reward=0.725, success=0.00%, step=4]Epoch 0:   5%|▌         | 5/100 [00:07<01:47,  1.13s/it, loss=0.0426, reward=0.850, success=0.00%, step=5]
+[1AEpoch 0:   6%|▌         | 6/100 [00:07<01:38,  1.05s/it, loss=0.0426, reward=0.850, success=0.00%, step=5]Epoch 0:   6%|▌         | 6/100 [00:08<01:38,  1.05s/it, loss=2.6678, reward=0.325, success=0.00%, step=6]
+[2025-11-10 06:52:36] Step 6: Loss=2.6678, Reward=0.325, Success=0.00%
+Step 8: Loss=1.5606 (Policy=0.0000, Value=3.1221, Entropy=0.3887), Reward=-0.200, Advantage=-0.000, Value=1.111
+[1AEpoch 0:   7%|▋         | 7/100 [00:08<01:58,  1.28s/it, loss=2.6678, reward=0.325, success=0.00%, step=6]Epoch 0:   7%|▋         | 7/100 [00:10<01:58,  1.28s/it, loss=1.5606, reward=-0.200, success=0.00%, step=7]
+[2025-11-10 06:52:39] Step 8: Loss=1.3651, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   8%|▊         | 8/100 [00:10<01:58,  1.29s/it, loss=1.5606, reward=-0.200, success=0.00%, step=7]Epoch 0:   8%|▊         | 8/100 [00:11<01:58,  1.29s/it, loss=1.3651, reward=-0.200, success=0.00%, step=8]
+Step 10: Loss=0.7563 (Policy=0.0000, Value=1.5182, Entropy=2.7824), Reward=-0.200, Advantage=-0.000, Value=0.591
+[1AEpoch 0:   9%|▉         | 9/100 [00:11<01:58,  1.30s/it, loss=1.3651, reward=-0.200, success=0.00%, step=8]Epoch 0:   9%|▉         | 9/100 [00:13<01:58,  1.30s/it, loss=0.7563, reward=-0.200, success=0.00%, step=9]
+[2025-11-10 06:52:45] Step 10: Loss=4.2310, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  10%|█         | 10/100 [00:13<02:25,  1.62s/it, loss=0.7563, reward=-0.200, success=0.00%, step=9]Epoch 0:  10%|█         | 10/100 [00:17<02:25,  1.62s/it, loss=4.2310, reward=-0.200, success=0.00%, step=10]
+Step 12: Loss=1.1963 (Policy=0.0000, Value=2.3950, Entropy=1.2383), Reward=-0.200, Advantage=-0.000, Value=0.036
+[1AEpoch 0:  11%|█         | 11/100 [00:17<03:20,  2.25s/it, loss=4.2310, reward=-0.200, success=0.00%, step=10]Epoch 0:  11%|█         | 11/100 [00:18<03:20,  2.25s/it, loss=1.1963, reward=-0.200, success=0.00%, step=11]
+[1AEpoch 0:  12%|█▏        | 12/100 [00:18<02:52,  1.96s/it, loss=1.1963, reward=-0.200, success=0.00%, step=11]Epoch 0:  12%|█▏        | 12/100 [00:20<02:52,  1.96s/it, loss=0.6152, reward=-0.200, success=0.00%, step=12]
+[2025-11-10 06:52:47] Step 12: Loss=0.6152, Reward=-0.200, Success=0.00%
+Step 14: Loss=3.4754 (Policy=0.0000, Value=6.9596, Entropy=4.3831), Reward=-0.200, Advantage=-0.000, Value=-0.956
+[1AEpoch 0:  13%|█▎        | 13/100 [00:20<02:34,  1.77s/it, loss=0.6152, reward=-0.200, success=0.00%, step=12]Epoch 0:  13%|█▎        | 13/100 [00:23<02:34,  1.77s/it, loss=3.4754, reward=-0.200, success=0.00%, step=13]
+[1AEpoch 0:  14%|█▍        | 14/100 [00:23<03:21,  2.34s/it, loss=3.4754, reward=-0.200, success=0.00%, step=13]Epoch 0:  14%|█▍        | 14/100 [00:27<03:21,  2.34s/it, loss=3.0738, reward=-0.200, success=0.00%, step=14]
+[2025-11-10 06:52:55] Step 14: Loss=3.0738, Reward=-0.200, Success=0.00%
+Step 16: Loss=2.3513 (Policy=0.0000, Value=4.7067, Entropy=2.0990), Reward=-0.200, Advantage=-0.000, Value=-1.973
+[1AEpoch 0:  15%|█▌        | 15/100 [00:27<03:52,  2.74s/it, loss=3.0738, reward=-0.200, success=0.00%, step=14]Epoch 0:  15%|█▌        | 15/100 [00:31<03:52,  2.74s/it, loss=2.3513, reward=-0.200, success=0.00%, step=15]
+[2025-11-10 06:53:02] Step 16: Loss=1.9510, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  16%|█▌        | 16/100 [00:31<04:14,  3.03s/it, loss=2.3513, reward=-0.200, success=0.00%, step=15]Epoch 0:  16%|█▌        | 16/100 [00:35<04:14,  3.03s/it, loss=1.9510, reward=-0.200, success=0.00%, step=16]
+Step 18: Loss=0.8538 (Policy=-0.0000, Value=1.7093, Entropy=0.8145), Reward=-0.200, Advantage=0.000, Value=-2.933
+[1AEpoch 0:  17%|█▋        | 17/100 [00:35<04:29,  3.24s/it, loss=1.9510, reward=-0.200, success=0.00%, step=16]Epoch 0:  17%|█▋        | 17/100 [00:38<04:29,  3.24s/it, loss=0.8538, reward=-0.200, success=0.00%, step=17]
+[1AEpoch 0:  18%|█▊        | 18/100 [00:38<04:33,  3.34s/it, loss=0.8538, reward=-0.200, success=0.00%, step=17]Epoch 0:  18%|█▊        | 18/100 [00:42<04:33,  3.34s/it, loss=1.4263, reward=-0.200, success=0.00%, step=18]
+[2025-11-10 06:53:09] Step 18: Loss=1.4263, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  19%|█▉        | 19/100 [00:42<04:38,  3.44s/it, loss=1.4263, reward=-0.200, success=0.00%, step=18]Step 20: Loss=0.5791 (Policy=0.0000, Value=1.1589, Entropy=0.3193), Reward=-0.200, Advantage=0.000, Value=-2.615
+Epoch 0:  19%|█▉        | 19/100 [00:45<04:38,  3.44s/it, loss=0.5791, reward=-0.200, success=0.00%, step=19]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[2025-11-10 06:53:16] Step 20: Loss=0.4640, Reward=-0.200, Success=0.00%
+[2025-11-10 06:53:16] 
+==================================================
+[2025-11-10 06:53:16] Running evaluation at step 20...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+[1AEpoch 0:  20%|██        | 20/100 [00:45<04:40,  3.51s/it, loss=0.5791, reward=-0.200, success=0.00%, step=19]Epoch 0:  20%|██        | 20/100 [00:49<04:40,  3.51s/it, loss=0.4640, reward=-0.200, success=0.00%, step=20]
+
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk4, an
+    Model Output (raw): ']    ]  ]  �] �] �] �] �] �'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']  5]  6]  7]  8]  9]  6]  1]  6'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']   5]  �]  �] �] �] �] �]'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']  5]  6]  7]  8]  9]  10]  1]'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']   ]  �] ] ] ] ] �'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+
+  Turn 1:
+    Observation: Task: Find me women's dresses with polyester spandex for daily wear with color: plain black, and size: x-large, and price lower than 60.00 dollars
+
+In
+    Model Output (raw): ']    ]  �] �] �] �] �] �]'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me women's dresses with polyester spandex for daily wear with color: plain black, and size: x-large, and price lower than 6
+    Model Output (raw): ']  0]  0]  0]  0]  0]  0]  0]  0'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me women's dresses with polyester spandex for daily wear with color: plain black, and size: x-large, and price lower than 6
+    Model Output (raw): ']  3]  8]  2]  ]  ]  ]  ]  ]  ]'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me women's dresses with polyester spandex for daily wear with color: plain black, and size: x-large, and price lower than 6
+    Model Output (raw): ']  0]  1]  ]  2]  ]  3]  ]  2]'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me women's dresses with polyester spandex for daily wear with color: plain black, and size: x-large, and price lower than 6
+    Model Output (raw): ']  ]   ]  ]  ]  �'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]"]
+  ================================================================================
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:17,  3.24s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): ']    ]  ]  ]  ]  ]  ]  ]  ]  ]'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']   ]  ]  ]  ]  ]  �'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']  ]  ] ]  �] ] �'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']  ]   ]  ]  ]'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): ']  ]  �] ] �] ] ] �'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:14,  3.22s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me machine wash, wash cold women's fashion hoodies & sweatshirts for dry clean, tumble dry with color: cotton candy, and size: medium, and
+    Model Output (raw): ']    ]  ]  ]  ]  ]  ]  ]  ]  ]'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash, wash cold women's fashion hoodies & sweatshirts for dry clean, tumble dry with color: cotton candy, and si
+    Model Output (raw): ']  3]  4]  4]  4]  4]  4]  4]  4'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash, wash cold women's fashion hoodies & sweatshirts for dry clean, tumble dry with color: cotton candy, and si
+    Model Output (raw): ']  1]  2]  3]  4]  5]  6]  7]  8'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash, wash cold women's fashion hoodies & sweatshirts for dry clean, tumble dry with color: cotton candy, and si
+    Model Output (raw): ']  0]  1]  2]  3]  4]  5]  6]  7'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash, wash cold women's fashion hoodies & sweatshirts for dry clean, tumble dry with color: cotton candy, and si
+    Model Output (raw): ']  1]  2]  3]  4]  5]  6]  7]  8'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:10,  3.22s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me quick release, hands free iphone accessories for wireless charging with color: vent kit, and style: squeeze, and price lower than 70.00
+    Model Output (raw): ']     ]  ]  ]  ]  ]  ]  ]  ]  ]'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me quick release, hands free iphone accessories for wireless charging with color: vent kit, and style: squeeze, and price l
+    Model Output (raw): ']   1]  2]  3]  4]  5]  6]  7]'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me quick release, hands free iphone accessories for wireless charging with color: vent kit, and style: squeeze, and price l
+    Model Output (raw): ']  1]  2]  3]  4]  5]  6]  7]'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me quick release, hands free iphone accessories for wireless charging with color: vent kit, and style: squeeze, and price l
+    Model Output (raw): ']   ]  ]  ]  ]  ]'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me quick release, hands free iphone accessories for wireless charging with color: vent kit, and style: squeeze, and price l
+    Model Output (raw): ']  1]  2]  3]  4]  5]  6]  7]'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:07,  3.23s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:04,  3.22s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<01:01,  3.24s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:22<00:58,  3.23s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:25<00:54,  3.22s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:28<00:51,  3.21s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:32<00:48,  3.22s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:35<00:45,  3.22s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:38<00:41,  3.22s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:41<00:38,  3.22s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:45<00:35,  3.21s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:48<00:32,  3.21s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:51<00:28,  3.21s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:54<00:25,  3.20s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:57<00:22,  3.20s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:01<00:19,  3.21s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:04<00:16,  3.21s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:07<00:12,  3.21s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:10<00:09,  3.21s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:13<00:06,  3.21s/it][A
+
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 06:54:37] Eval - Success Rate: 0.00%
+[2025-11-10 06:54:37]    Curriculum: Stage 1/3 (25 products, 0.0% success)
+[2025-11-10 06:54:37] ==================================================
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:17<00:03,  3.21s/it][A
+Evaluating: 100%|██████████| 25/25 [01:20<00:00,  3.23s/it][A
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_20.pt/checkpoint_20.pt
+[2025-11-10 06:55:49] Saved checkpoint to /outputs/webshop_ppo/checkpoint_20.pt
+
+Step 22: Loss=0.1124 (Policy=-0.0000, Value=0.2254, Entropy=0.2923), Reward=-0.200, Advantage=0.000, Value=-2.018
+[1AEpoch 0:  21%|██        | 21/100 [03:21<1:04:53, 49.28s/it, loss=0.4640, reward=-0.200, success=0.00%, step=20]Epoch 0:  21%|██        | 21/100 [03:25<1:04:53, 49.28s/it, loss=0.1124, reward=-0.200, success=0.00%, step=21]
+[2025-11-10 06:55:56] Step 22: Loss=2.3484, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  22%|██▏       | 22/100 [03:25<46:13, 35.55s/it, loss=0.1124, reward=-0.200, success=0.00%, step=21]  Epoch 0:  22%|██▏       | 22/100 [03:29<46:13, 35.55s/it, loss=2.3484, reward=-0.200, success=0.00%, step=22]
+[1AEpoch 0:  23%|██▎       | 23/100 [03:29<33:18, 25.96s/it, loss=2.3484, reward=-0.200, success=0.00%, step=22]⚠️ Invalid action at turn 1: ''
+
+--- Error in PPO train_step ---
+Step: 24
+Error: float division by zero
+--------------------------------
+
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/ppo_trainer.py", line 348, in train_step
+    avg_advantage = float((advantages * token_mask).sum().item() / token_mask.sum().item())
+ZeroDivisionError: float division by zero
+Epoch 0:  23%|██▎       | 23/100 [03:30<33:18, 25.96s/it, loss=0.0000, reward=0.000, success=0.00%, step=23]
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 24: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=23]/pytorch/aten/src/ATen/native/cuda/TensorCompare.cu:112: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `probability tensor contains either `inf`, `nan` or element < 0` failed.
+Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 2564, in generate
+    result = decoding_method(
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 2779, in _sample
+    while self._has_unfinished_sequences(this_peer_finished, synced_gpus, device=input_ids.device):
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 2597, in _has_unfinished_sequences
+    elif this_peer_finished:
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[gpu-health] [WARN] GPU-23cdcf6d-2aa6-7008-38a4-964eb85ac494: XID: NVRM: Xid (PCI:0000:5b:00): 43, pid=857689, name=exe, Ch 0000000a
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 26: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=24]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=25]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 28: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=26]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=27]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 30: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=28]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  24%|██▍       | 24/100 [03:30<23:26, 18.51s/it, loss=0.0000, reward=0.000, success=0.00%, step=29]Epoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=29]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 32: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=30]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=31]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[1AEpoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=32]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=33]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 34: Loss=0.0000, Reward=0.000, Success=0.00%
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 36: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=34]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=35]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 38: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=36]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=37]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+  ⚠️  Error during rollout generation: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+⚠️  No valid rollouts generated, skipping step
+[2025-11-10 06:55:57] Step 40: Loss=0.0000, Reward=0.000, Success=0.00%
+[1AEpoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=38]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Epoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=39]Traceback (most recent call last):
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 142, in _generate_rollouts
+    generated = self.policy.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[2025-11-10 06:55:57] 
+==================================================
+[2025-11-10 06:55:57] Running evaluation at step 40...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+[1AEpoch 0:  30%|███       | 30/100 [03:30<06:03,  5.19s/it, loss=0.0000, reward=0.000, success=0.00%, step=40]
+Evaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+                                                  [AEpoch 0:  40%|████      | 40/100 [03:30<05:15,  5.26s/it, loss=0.0000, reward=0.000, success=0.00%, step=40]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/local/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/week_06/ragen/train_ragen.py", line 751, in <module>
+    main()
+  File "/root/week_06/ragen/train_ragen.py", line 747, in main
+    trainer.train()
+  File "/root/week_06/ragen/train_ragen.py", line 661, in train
+    self.train_epoch(epoch)
+  File "/root/week_06/ragen/train_ragen.py", line 438, in train_epoch
+    eval_success = self.evaluate()
+  File "/root/week_06/ragen/train_ragen.py", line 539, in evaluate
+    action_raw = self.policy.generate([obs_text], **gen_kwargs)[0]
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 109, in generate
+    input_ids = enc["input_ids"].to(self.device)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+❌ Training failed with code 1
+
+⚠️ Training failed: {'status': 'failed', 'exit_code': 1}
+[modal-client] 2025-11-10T01:56:09-0500 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-R0z6FjWd3rteeXmzIBzGhW

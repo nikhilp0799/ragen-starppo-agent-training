@@ -1,0 +1,166 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-oaI67TorMA95UpXz0vcNkn
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_curriculum_multiturn_ppo.py
+└── 🔨 Created function train_curriculum_multiturn_ppo.
+🚀 Starting BC + MultiTurnPPO curriculum on Modal (H100 GPU)...
+Stage 0: SimpleMockWebShop (5 products) - 50 BC + 20 PPO
+Goal: Demonstrate RL works (even 1% improvement is success!)
+Environment: PyTorch 2.1.0 + CUDA 12.1
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+================================================================================
+CURRICULUM TRAINING - 3 STAGES (BC + MultiTurnPPO)
+================================================================================
+
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 79.18 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:15<00:15, 15.73s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 11.76s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 12.35s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.15s/it]
+Model loaded: 3.09B parameters
+
+================================================================================
+STAGE 0: SimpleMockWebShop (5 products)
+================================================================================
+
+Stage 0 - Products: 5
+Stage 0 - Expert demos: 5
+
+--------------------------------------------------------------------------------
+Stage 0 - Base Model Evaluation
+--------------------------------------------------------------------------------
+Base model - Success: 10.0%, Avg reward: 0.230
+
+--------------------------------------------------------------------------------
+Stage 0 - BC Training (50 steps)
+--------------------------------------------------------------------------------
+  Step 10/50 - Loss: 0.6191
+  Step 20/50 - Loss: 0.7327
+  Step 30/50 - Loss: 0.3814
+  Step 40/50 - Loss: 0.3848
+  Step 50/50 - Loss: 0.3785
+After BC - Success: 0.0%, Avg reward: -0.250
+
+--------------------------------------------------------------------------------
+Stage 0 - MultiTurnPPO Training (20 episodes)
+--------------------------------------------------------------------------------
+  Initializing MultiTurnPPO trainer...
+Creating reference model (frozen copy)...
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:05<00:05,  5.06s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.37s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.63s/it]
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.01
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 948, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 254, in run_input_sync
+    values = io_context.call_function_sync()
+  File "/pkg/modal/_runtime/container_io_manager.py", line 225, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+  File "/root/modal_train_curriculum_multiturn_ppo.py", line 313, in train_curriculum_multiturn_ppo
+    ppo_train(policy_model, env_stage0, ppo_episodes_s0, "Stage 0")
+  File "/root/modal_train_curriculum_multiturn_ppo.py", line 214, in ppo_train
+    loss, stats = ppo_trainer.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 119, in _generate_rollouts
+    obs = self.environment.reset(instruction)
+TypeError: SimpleMockWebShop.reset() takes 1 positional argument but 2 were given
+
+Stopping app - uncaught exception raised locally: TypeError('SimpleMockWebShop.reset() takes 1 positional argument but 2 were given').
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai │
+│ n_curriculum_multiturn_ppo.py:370 in main                                    │
+│                                                                              │
+│   369 │   # Run training                                                     │
+│ ❱ 370 │   summary = train_curriculum_multiturn_ppo.remote(code_tar)          │
+│   371                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_object.py:304 in wrapped                │
+│                                                                              │
+│   303 │   │   await self.hydrate()                                           │
+│ ❱ 304 │   │   return await method(self, *args, **kwargs)                     │
+│   305                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1741 in remote             │
+│                                                                              │
+│   1740 │   │                                                                 │
+│ ❱ 1741 │   │   return await self._call_function(args, kwargs)                │
+│   1742                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1685 in _call_function     │
+│                                                                              │
+│   1684 │   │                                                                 │
+│ ❱ 1685 │   │   return await invocation.run_function()                        │
+│   1686                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:297 in run_function        │
+│                                                                              │
+│    296 │   │   │   item = await self._get_single_output()                    │
+│ ❱  297 │   │   │   return await _process_result(item.result, item.data_forma │
+│    298                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_utils/function_utils.py:533 in          │
+│ _process_result                                                              │
+│                                                                              │
+│   532 │   │   │                                                              │
+│ ❱ 533 │   │   │   raise exc_with_hints(exc)                                  │
+│   534                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01K9R77DNWVK5JM8S8E6VY4MWZ)...      │
+│                                                                              │
+│ /root/modal_train_curriculum_multiturn_ppo.py:313 in                         │
+│ train_curriculum_multiturn_ppo                                               │
+│                                                                              │
+│ ❱ 313 ppo_train(policy_model, env_stage0, ppo_episodes_s0, "Stage 0")        │
+│                                                                              │
+│                                                                              │
+│ /root/modal_train_curriculum_multiturn_ppo.py:214 in ppo_train               │
+│                                                                              │
+│ ❱ 214 loss, stats = ppo_trainer.train_step(batch)                            │
+│                                                                              │
+│                                                                              │
+│ /root/week_06/ragen/multi_turn_ppo_trainer.py:59 in train_step               │
+│                                                                              │
+│ ❱ 59 rollout_batch = self._generate_rollouts(batch)                          │
+│                                                                              │
+│                                                                              │
+│ /root/week_06/ragen/multi_turn_ppo_trainer.py:119 in _generate_rollouts      │
+│                                                                              │
+│ ❱ 119 obs = self.environment.reset(instruction)                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TypeError: SimpleMockWebShop.reset() takes 1 positional argument but 2 were 
+given

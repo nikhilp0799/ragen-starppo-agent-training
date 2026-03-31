@@ -1,0 +1,660 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Loading config from configs/maze_local_test.yaml
+Maze environment - creating task dataloaders
+Loading models...
+Models loaded successfully!
+Initializing environment...
+✓ SimpleMaze environment ready!
+✓ V* cache initialized at ./vstar_cache
+✓ V* caching enabled
+✓ Adaptive V* sampling enabled
+✓ Uncertainty filtering enabled (StarPO-S)
+✓ Multi-turn trainer initialized (max_turns=20)
+[2025-11-09 00:20:19] Starting RAGEN training...
+[2025-11-09 00:20:19] Config: {'model': {'name': 'Qwen/Qwen2.5-0.5B-Instruct', 'ref_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_length': 512, 'sft_max_length': 256, 'device': 'cpu'}, 'apo': {'beta': 0.5, 'v_star_samples': 2, 'adaptive_vstar': False, 'learning_rate': 1e-05, 'batch_size': 1, 'gradient_accumulation_steps': 2, 'kl_coef': 0.02, 'adv_clip': 2.0, 'clip_grad_norm': 1.0, 'weighting_scheme': 'exp'}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 20, 'eval_every': 10, 'save_every': 100}, 'environment': {'type': 'maze', 'max_turns': 20}, 'curriculum': {'enabled': False}, 'data': {'train_size': 10, 'eval_size': 5}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'uncertainty_filtering': {'enabled': False}}
+[2025-11-09 00:20:19] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+================================================================================
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+================================================================================
+
+✓ Loaded 168 expert demonstration examples
+  SFT Step 0/100: Loss=5.4229
+  SFT Step 5/100: Loss=1.4507
+  SFT Step 10/100: Loss=0.9437
+  SFT Step 15/100: Loss=0.3875
+  SFT Step 20/100: Loss=0.8990
+  SFT Step 25/100: Loss=0.5063
+  SFT Step 30/100: Loss=0.8915
+  SFT Step 35/100: Loss=0.2750
+  SFT Step 40/100: Loss=0.1313
+  SFT Step 45/100: Loss=0.5297
+  SFT Step 50/100: Loss=0.4397
+  SFT Step 55/100: Loss=0.2809
+  SFT Step 60/100: Loss=0.6065
+  SFT Step 65/100: Loss=0.2691
+  SFT Step 70/100: Loss=0.8518
+  SFT Step 75/100: Loss=0.0510
+  SFT Step 80/100: Loss=0.8926
+  SFT Step 85/100: Loss=0.4282
+  SFT Step 90/100: Loss=0.0567
+  SFT Step 95/100: Loss=1.6880
+
+✓ Behavior cloning complete! Model learned action format.
+
+[2025-11-09 00:27:38] Running initial evaluation...
+
+ Evaluating on 5 tasks...
+Evaluating:   0%|          | 0/5 [00:00<?, ?it/s]huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+Evaluating:  20%|██        | 1/5 [00:29<01:59, 29.81s/it]Evaluating:  40%|████      | 2/5 [00:59<01:29, 29.87s/it]Evaluating:  60%|██████    | 3/5 [01:29<00:59, 29.82s/it]Evaluating:  80%|████████  | 4/5 [01:58<00:29, 29.50s/it]Evaluating: 100%|██████████| 5/5 [02:27<00:00, 29.27s/it]                                                         [Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'click[B09GAME456]8]8]9]1]8]8]9]8]9]9]9]9'  ->  Parsed: 'click[B09GAME456]'
+[Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'buy now now buy now now now now now now now now now now now now now now now now now now now now now now now now now now now now'  ->  Parsed: 'buy now'
+[Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'buy now[56]buy now[56]buy now[56]buy now[56]buy now[56]buy now'  ->  Parsed: 'buy now'
+✓ Evaluation complete: 0/5 = 0.00%
+[2025-11-09 00:30:05] Initial success rate: 0.00%
+[2025-11-09 00:30:05] 
+============================================================
+[2025-11-09 00:30:05] Starting Epoch 1/1
+[2025-11-09 00:30:05] ============================================================
+Epoch 0:   0%|          | 0/10 [00:00<?, ?it/s]/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/agent_trainer.py:727: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1857.)
+  w_std  = float(weights.std().item())
+Epoch 0:   0%|          | 0/10 [01:06<?, ?it/s, loss=2.7176, reward=0.850, success=0.00%, step=0]Epoch 0:  10%|█         | 1/10 [01:06<10:01, 66.88s/it, loss=2.7176, reward=0.850, success=0.00%, step=0]Epoch 0:  10%|█         | 1/10 [02:10<10:01, 66.88s/it, loss=2.3608, reward=0.850, success=0.00%, step=1]Epoch 0:  20%|██        | 2/10 [02:10<08:39, 64.96s/it, loss=2.3608, reward=0.850, success=0.00%, step=1]Epoch 0:  20%|██        | 2/10 [03:14<08:39, 64.96s/it, loss=2.0352, reward=0.850, success=0.00%, step=2]Epoch 0:  30%|███       | 3/10 [03:14<07:32, 64.67s/it, loss=2.0352, reward=0.850, success=0.00%, step=2]Epoch 0:  30%|███       | 3/10 [04:23<07:32, 64.67s/it, loss=1.5111, reward=0.850, success=0.00%, step=3]Epoch 0:  40%|████      | 4/10 [04:23<06:37, 66.24s/it, loss=1.5111, reward=0.850, success=0.00%, step=3]Epoch 0:  40%|████      | 4/10 [05:34<06:37, 66.24s/it, loss=1.3480, reward=0.850, success=0.00%, step=4]Epoch 0:  50%|█████     | 5/10 [05:34<05:39, 67.98s/it, loss=1.3480, reward=0.850, success=0.00%, step=4]Epoch 0:  50%|█████     | 5/10 [06:42<05:39, 67.98s/it, loss=1.4940, reward=0.850, success=0.00%, step=5]Epoch 0:  60%|██████    | 6/10 [06:42<04:31, 67.84s/it, loss=1.4940, reward=0.850, success=0.00%, step=5]Epoch 0:  60%|██████    | 6/10 [07:41<04:31, 67.84s/it, loss=1.4146, reward=0.850, success=0.00%, step=6]Epoch 0:  70%|███████   | 7/10 [07:41<03:15, 65.08s/it, loss=1.4146, reward=0.850, success=0.00%, step=6]Epoch 0:  70%|███████   | 7/10 [08:40<03:15, 65.08s/it, loss=1.2612, reward=0.850, success=0.00%, step=7]Epoch 0:  80%|████████  | 8/10 [08:40<02:06, 63.23s/it, loss=1.2612, reward=0.850, success=0.00%, step=7]Epoch 0:  80%|████████  | 8/10 [09:49<02:06, 63.23s/it, loss=1.3365, reward=0.850, success=0.00%, step=8]Epoch 0:  90%|█████████ | 9/10 [09:49<01:05, 65.05s/it, loss=1.3365, reward=0.850, success=0.00%, step=8]Epoch 0:  90%|█████████ | 9/10 [10:48<01:05, 65.05s/it, loss=1.5941, reward=0.850, success=0.00%, step=9]Epoch 0: 100%|██████████| 10/10 [10:48<00:00, 63.12s/it, loss=1.5941, reward=0.850, success=0.00%, step=9]Epoch 0: 100%|██████████| 10/10 [10:48<00:00, 64.86s/it, loss=1.5941, reward=0.850, success=0.00%, step=9]
+
+============================================================
+🔍 STEP 0 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'buy nowclick[B07BALLINTODQL]click[B09PROTEIN7890]buy nowclic'
+     PARSED: 'click[B07BALLINTOD]'
+
+    Step 0, Turn 0:
+     Task: find windshield wiper blades
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'buy nowclick[B07BALLINTODQL]click[B09PROTEIN7890]buy nowclic'
+     Final action: 'click[B07BALLINTOD]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['click[B07BALLINTOD]', 'click[B07PAINTS099]', 'click[B07SHOEODQLU]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 0) - using 1 sample...
+
+============================================================
+🔍 STEP 0 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'buy nowclick[B07SCIFIQL1]buy nowclick[B09QINTESH]buy nowclic'
+     PARSED: 'click[B07SCIFIQL1]'
+
+    Step 0, Turn 0:
+     Task: find windshield wiper blades
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'buy nowclick[B07SCIFIQL1]buy nowclick[B09QINTESH]buy nowclic'
+     Final action: 'click[B07SCIFIQL1]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07SCIFIQL1]', 'click[B09PAINT56]', 'click[B07PROTEINTQ]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+   Rewards: [0.85]
+[2025-11-09 00:31:12] Step 0: Loss=2.7176, Reward=0.850, Success=0.00%
+
+============================================================
+🔍 STEP 1 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'click[B07PROTEINQQL]buy nowitesequelty]click[B09SCIFI88]buy '
+     PARSED: 'click[B07PROTEINQQ]'
+
+    Step 1, Turn 0:
+     Task: find dog food grain free
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PROTEINQQL]buy nowitesequelty]click[B09SCIFI88]buy '
+     Final action: 'click[B07PROTEINQQ]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['click[B07PROTEINQQ]', 'click[B07PRODUCTQL]', 'click[B07COODQLLEQ]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 1) - using 1 sample...
+
+============================================================
+🔍 STEP 1 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'click[B07PROTEIN7]buy nowclick[B08SCIFIQLLE7890]click[B07PIA'
+     PARSED: 'click[B07PROTEIN7]'
+
+    Step 1, Turn 0:
+     Task: find dog food grain free
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PROTEIN7]buy nowclick[B08SCIFIQLLE7890]click[B07PIA'
+     Final action: 'click[B07PROTEIN7]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07PROTEIN7]', 'click[B07PRODUCTID]', 'click[B07PROTEIN56]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+Step 2: Loss=2.3608 (KL=-0.0173), Reward=0.850, Success=0.00%
+
+============================================================
+🔍 STEP 2 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'click[B07PROTEINQQL]click[B08BALLSHOEQL]
+click[B09GAMEPIANO1'
+     PARSED: 'click[B07PROTEINQQ]'
+
+    Step 2, Turn 0:
+     Task: find digital camera black
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PROTEINQQL]click[B08BALLSHOEQL]
+click[B09GAMEPIANO1'
+     Final action: 'click[B07PROTEINQQ]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['click[B07PROTEINQQ]', 'click[B07SCIFIQKP7]', 'click[B07PROTEINQQ]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 2) - using 1 sample...
+
+============================================================
+🔍 STEP 2 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'click[B07YSTERQKP7]click[B09PROTEINQL]click[B09PAINTQLLEQL]c'
+     PARSED: 'click[B07YSTERQKP7]'
+
+    Step 2, Turn 0:
+     Task: find digital camera black
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07YSTERQKP7]click[B09PROTEINQL]click[B09PAINTQLLEQL]c'
+     Final action: 'click[B07YSTERQKP7]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07YSTERQKP7]', 'click[B07PROTEIN67]', 'click[B09PRODUCTQL]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+[2025-11-09 00:33:20] Step 2: Loss=2.0352, Reward=0.850, Success=0.00%
+
+============================================================
+🔍 STEP 3 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'click[B07QKP7QL]buy now
+click[B07BALLOCDEODQL]click[B07SHOEQ'
+     PARSED: 'buy now'
+
+    Step 3, Turn 0:
+     Task: find mystery novel paperback
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07QKP7QL]buy now
+click[B07BALLOCDEODQL]click[B07SHOEQ'
+     Final action: 'buy now'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['buy now', 'click[B07PRODUCTQL]', 'click[B07SCIFI66]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 3) - using 1 sample...
+
+============================================================
+🔍 STEP 3 - FULL PROMPT TO MODEL
+============================================================
+Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up - Move up
+- down - Move down
+- left - Move left
+- right - Move right
+
+>
+============================================================
+
+     RAW: 'click[B09SCIFI7890]click[B09QKP7QL]
+click[B09PAINTO990]click'
+     PARSED: 'click[B09SCIFI7890]'
+
+    Step 3, Turn 0:
+     Task: find mystery novel paperback
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B09SCIFI7890]click[B09QKP7QL]
+click[B09PAINTO990]click'
+     Final action: 'click[B09SCIFI7890]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B09SCIFI7890]', 'click[B07QLITESH]', 'click[B07SUNGODQLL]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+Step 4: Loss=1.5111 (KL=-0.0060), Reward=0.850, Success=0.00%
+     RAW: 'click[B07PROTEINTEDEOD]
+click[B07SCIFIQLLEQKP7890]
+click[B07'
+     PARSED: 'click[B07PROTEINTE]'
+
+    Step 4, Turn 0:
+     Task: find science fiction book
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PROTEINTEDEOD]
+click[B07SCIFIQLLEQKP7890]
+click[B07'
+     Final action: 'click[B07PROTEINTE]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['click[B07PROTEINTE]', 'click[B07SCIFIQLLE]', 'click[B07PROTEINQ]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 4) - using 1 sample...
+     RAW: 'click[B07SUNGLAS]
+click[B09SCIFIQLLEQ67]
+click[B08PROTEINTE]'
+     PARSED: 'click[B07SUNGLAS]'
+
+    Step 4, Turn 0:
+     Task: find science fiction book
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07SUNGLAS]
+click[B09SCIFIQLLEQ67]
+click[B08PROTEINTE]'
+     Final action: 'click[B07SUNGLAS]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07SUNGLAS]', 'click[B07BALLSHOEL]', 'click[B07PROTEINQQ]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+[2025-11-09 00:35:40] Step 4: Loss=1.3480, Reward=0.850, Success=0.00%
+     RAW: 'click[B07QKP7QL]
+click[B07PROTEIN]
+click[B07SCIFI789000]
+cli'
+     PARSED: 'search[baby monitor]'
+
+    Step 5, Turn 0:
+     Task: find baby monitor video
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07QKP7QL]
+click[B07PROTEIN]
+click[B07SCIFI789000]
+cli'
+     Final action: 'search[baby monitor]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['search[baby monitor]', 'search[baby monitor]', 'click[B07PAINTOCIN]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 5) - using 1 sample...
+     RAW: 'click[B07BALLAINTOSEPIANO]
+click[B07COFFEE11]click[B07SUNGLA'
+     PARSED: 'click[B07BALLAINTO]'
+
+    Step 5, Turn 0:
+     Task: find baby monitor video
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07BALLAINTOSEPIANO]
+click[B07COFFEE11]click[B07SUNGLA'
+     Final action: 'click[B07BALLAINTO]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07BALLAINTO]', 'click[B07PROTEINCK]', 'click[B07SHOEITESH]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+   Rewards: [0.85]
+Step 6: Loss=1.4940 (KL=-0.0507), Reward=0.850, Success=0.00%
+
+    Step 6, Turn 0:
+     Task: find diaper bag large
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07SHOEOD]
+click[B07SINTQLITESH]click[B08PROTEINQKP71]'
+     Final action: 'search[diaper large]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['search[diaper large]', 'search[diaper large]', 'click[B07SHOEITESH]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 6) - using 1 sample...
+
+    Step 6, Turn 0:
+     Task: find diaper bag large
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07SCIFIESH]
+click[B09QLITESH]
+click[B09PROTEINTELECKS'
+     Final action: 'click[B07SCIFIESH]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07SCIFIESH]', 'click[B07PAINTSITE]', 'click[B07SCIFIQLIT]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+[2025-11-09 00:37:47] Step 6: Loss=1.4146, Reward=0.850, Success=0.00%
+
+    Step 7, Turn 0:
+     Task: find science fiction book
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PAINTS]
+click[B07PROTEINCK1]
+click[B09SCIFIQLLE]
+cl'
+     Final action: 'search[science fiction]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['search[science fiction]', 'click[B07SCIFIITES]', 'click[B07PROTEIN]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 7) - using 1 sample...
+
+    Step 7, Turn 0:
+     Task: find science fiction book
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PROTEINCK]
+click[B07SCIFIQLLEQKP777]
+click[B07SHOEQ'
+     Final action: 'click[B07PROTEINCK]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07PROTEINCK]', 'click[B07SCIFIQLLE]', 'click[B07SCIFIQL]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+Step 8: Loss=1.2612 (KL=-0.0667), Reward=0.850, Success=0.00%
+
+    Step 8, Turn 0:
+     Task: find garden hose expandable
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PROTEIN]
+click[B09SCIFI77]click[B09SHOELE1]
+click[B'
+     Final action: 'click[B07PROTEIN]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['click[B07PROTEIN]', 'click[B07PROTEIN]', 'click[B07SCIFIOLIT]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 8) - using 1 sample...
+
+    Step 8, Turn 0:
+     Task: find garden hose expandable
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07PAINTS]
+click[B07SCIFIQKP7]click[B09PROTEINESHQLLEC'
+     Final action: 'search[garden hose]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[garden hose]', 'search[garden hose]', 'search[garden hose]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+[2025-11-09 00:39:55] Step 8: Loss=1.3365, Reward=0.850, Success=0.00%
+
+    Step 9, Turn 0:
+     Task: find living room furniture
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07SHOE1]
+click[B09SCIFIENUS]
+search[basketballitESH]
+'
+     Final action: 'search[basketballitESH]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 20
+     Actions: ['search[basketballitESH]', 'click[B07SHOEITESH]', 'click[B07SCIFILOOD]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -2.000
+  ⚡ Early V* warm-up (step 9) - using 1 sample...
+
+    Step 9, Turn 0:
+     Task: find living room furniture
+     Observation: Task: Get from (0, 0) to (4, 4)
+
+You are in a 5x5 grid. Use these commands:
+- up...
+     Raw output: 'click[B07YQLITESH]
+click[B09QKP6]
+search[basketball]click[B0'
+     Final action: 'search[basketball]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[basketball]', 'search[basketballitesequita]', 'click[B07SCIFIENQ]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+Step 10: Loss=1.5941 (KL=-0.0760), Reward=0.850, Success=0.00%
+[2025-11-09 00:40:54] 
+============================================================
+[2025-11-09 00:40:54] Running final evaluation...
+
+ Evaluating on 5 tasks...
+Evaluating:   0%|          | 0/5 [00:00<?, ?it/s]Evaluating:  20%|██        | 1/5 [00:29<01:58, 29.56s/it]Evaluating:  40%|████      | 2/5 [00:57<01:26, 28.74s/it]Evaluating:  60%|██████    | 3/5 [01:26<00:57, 28.57s/it]Evaluating:  80%|████████  | 4/5 [01:54<00:28, 28.45s/it]Evaluating: 100%|██████████| 5/5 [02:22<00:00, 28.35s/it]                                                         [Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'click[B09PAINT1]\nclick[B07SCIFIANO1]\nclick[B07SCIFIANO1]\nclick[B08SCIFI'  ->  Parsed: 'search[task:]'
+[Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'click[B07SUNGLAS]\nclick[B07SHOEITESH]\nclick[B07SHOEITESH]\nclick[B07SC'  ->  Parsed: 'click[B07SUNGLAS]'
+[Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'click[B07PAINT1]\nclick[B07PAINTOE]\nclick[B07PAINTOE]\nclick[B07PAINTO]'  ->  Parsed: 'search[task:]'
+✓ Evaluation complete: 0/5 = 0.00%
+[2025-11-09 00:43:16] 
+============================================================
+[2025-11-09 00:43:16] TRAINING COMPLETE!
+[2025-11-09 00:43:16] Initial success rate: 0.00%
+[2025-11-09 00:43:16] Final success rate: 0.00%
+[2025-11-09 00:43:16] Best success rate: 0.00%
+[2025-11-09 00:43:16] Improvement: +0.00%
+[2025-11-09 00:43:16] ============================================================
+Checkpoint saved to maze_test_output/final_model.pt/checkpoint_10.pt

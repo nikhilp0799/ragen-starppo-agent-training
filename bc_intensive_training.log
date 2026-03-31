@@ -1,0 +1,202 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-Xb38j6sDc2AXbznZU90EWP
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_bc_intensive.py
+└── 🔨 Created function train_curriculum.
+
+📦 Packaging code...
+✓ Code packaged (1478.2 KB)
+
+🚀 Starting BC-INTENSIVE 3-stage curriculum on Modal (H100 GPU)...
+Stage 0: SimpleMockWebShop (5 products) - 100 BC steps (2x)
+Stage 1: Simple100WebShop (100 products) - 150 BC steps (3x)
+Stage 2: Medium200WebShop (200 products) - 300 BC steps (3x)
+Goal: Push BC to the limit before attempting PPO
+Environment: PyTorch 2.1.0 + CUDA 12.1
+
+
+📦 Extracting code...
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+================================================================================
+CURRICULUM TRAINING - 3 STAGES
+================================================================================
+
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 85.02 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:15<00:15, 15.89s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 11.80s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 12.41s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.23it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.18it/s]
+Model loaded: 3.09B parameters
+
+================================================================================
+STAGE 0: SimpleMockWebShop (5 products - ULTRA SIMPLE)
+================================================================================
+
+Stage 0 - Products: 5
+Stage 0 - Expert demos: 5
+
+--------------------------------------------------------------------------------
+Stage 0 - Base Model Evaluation
+--------------------------------------------------------------------------------
+Base model - Success: 5.0%, Avg reward: 0.175
+
+--------------------------------------------------------------------------------
+Stage 0 - BC INTENSIVE (100 steps - 2x INCREASE)
+--------------------------------------------------------------------------------
+  Step 10/100 - Loss: 0.0773
+  Step 20/100 - Loss: 0.0728
+  Step 30/100 - Loss: 0.0707
+  Step 40/100 - Loss: 0.0668
+  Step 50/100 - Loss: 0.0627
+  Step 60/100 - Loss: 0.0639
+  Step 70/100 - Loss: 0.0610
+  Step 80/100 - Loss: 0.0666
+  Step 90/100 - Loss: 0.0645
+  Step 100/100 - Loss: 0.0675
+
+After BC - Success: 15.0%, Avg reward: 0.325
+Improvement: +10.0% success, +0.150 reward
+
+Saving Stage 0 checkpoint...
+✓ Stage 0 checkpoint saved
+
+================================================================================
+STAGE 1: Simple100WebShop (100 simple products)
+================================================================================
+
+Stage 1 - Products: 100
+Stage 1 - Expert demos: 100
+
+--------------------------------------------------------------------------------
+Stage 1 - Stage 0 Model Evaluation (Transfer)
+--------------------------------------------------------------------------------
+Stage 0 model on Stage 1 - Success: 0.0%, Avg reward: 0.200
+
+--------------------------------------------------------------------------------
+Stage 1 - BC INTENSIVE (150 steps - 3x INCREASE)
+--------------------------------------------------------------------------------
+  Step 10/150 - Loss: 0.2453
+  Step 20/150 - Loss: 0.2415
+  Step 30/150 - Loss: 0.2134
+  Step 40/150 - Loss: 0.1942
+  Step 50/150 - Loss: 0.1981
+  Step 60/150 - Loss: 0.2015
+  Step 70/150 - Loss: 0.1814
+  Step 80/150 - Loss: 0.2012
+  Step 90/150 - Loss: 0.1685
+  Step 100/150 - Loss: 0.1681
+  Step 110/150 - Loss: 0.1820
+  Step 120/150 - Loss: 0.1939
+  Step 130/150 - Loss: 0.1821
+  Step 140/150 - Loss: 0.1444
+  Step 150/150 - Loss: 0.2062
+
+After Stage 1 BC - Success: 60.0%, Avg reward: 1.280
+Improvement: +60.0% success, +1.080 reward
+
+Saving Stage 1 checkpoint...
+✓ Stage 1 checkpoint saved
+
+================================================================================
+STAGE 2: Medium200WebShop (200 products)
+================================================================================
+
+Stage 2 - Products: 200
+Stage 2 - Expert demos: 200
+
+--------------------------------------------------------------------------------
+Stage 2 - Stage 1 Model Evaluation (Transfer)
+--------------------------------------------------------------------------------
+Stage 1 model on Stage 2 - Success: 50.0%, Avg reward: 0.820
+
+--------------------------------------------------------------------------------
+Stage 2 - BC MEGA-INTENSIVE (300 steps - 3x INCREASE from baseline 100)
+--------------------------------------------------------------------------------
+  Step 10/300 - Loss: 0.7190
+  Step 20/300 - Loss: 0.6627
+  Step 30/300 - Loss: 0.4473
+  Step 40/300 - Loss: 0.4760
+  Step 50/300 - Loss: 0.3447
+  Step 60/300 - Loss: 0.4124
+  Step 70/300 - Loss: 0.3431
+  Step 80/300 - Loss: 0.7220
+  Step 90/300 - Loss: 0.3383
+  Step 100/300 - Loss: 0.2620
+  Step 110/300 - Loss: 0.4473
+  Step 120/300 - Loss: 0.1946
+  Step 130/300 - Loss: 0.2530
+  Step 140/300 - Loss: 0.3223
+  Step 150/300 - Loss: 0.1927
+  Step 160/300 - Loss: 0.3086
+  Step 170/300 - Loss: 0.3136
+  Step 180/300 - Loss: 0.2696
+  Step 190/300 - Loss: 0.1849
+  Step 200/300 - Loss: 0.1610
+  Step 210/300 - Loss: 0.4300
+  Step 220/300 - Loss: 0.4260
+  Step 230/300 - Loss: 0.1629
+  Step 240/300 - Loss: 0.3263
+  Step 250/300 - Loss: 0.3463
+  Step 260/300 - Loss: 0.2637
+  Step 270/300 - Loss: 0.3121
+  Step 280/300 - Loss: 0.2555
+  Step 290/300 - Loss: 0.1783
+  Step 300/300 - Loss: 0.1609
+
+After Stage 2 BC - Success: 35.0%, Avg reward: 0.480
+Improvement: +-15.0% success, +-0.340 reward
+
+Saving Stage 2 checkpoint...
+✓ Stage 2 checkpoint saved
+
+================================================================================
+CURRICULUM TRAINING SUMMARY
+================================================================================
+
+Stage 0 (SimpleMockWebShop - 5 products):
+  Base:  5.0% success, 0.175 reward
+  After BC: 15.0% success, 0.325 reward
+  Improvement: +10.0% success, +0.150 reward
+
+Stage 1 (Simple100WebShop):
+  Transfer: 0.0% success, 0.200 reward
+  After BC: 60.0% success, 1.280 reward
+  Improvement: +60.0% success, +1.080 reward
+
+Stage 2 (Medium200WebShop):
+  Transfer: 50.0% success, 0.820 reward
+  After BC: 35.0% success, 0.480 reward
+  Improvement: +-15.0% success, +-0.340 reward
+
+✓ Training complete!
+✓ Checkpoints saved: curriculum_stage0.pt, curriculum_stage1.pt, curriculum_stage2.pt
+✓ Summary saved: simple_curriculum_summary.json
+
+================================================================================
+TRAINING COMPLETED
+================================================================================
+
+Results summary:
+{'stage0': {'environment': 'SimpleMockWebShop', 'products': 5, 'base_success': 5.0, 'base_reward': 0.17500000000000007, 'bc_success': 15.0, 'bc_reward': 0.32499999999999984, 'improvement': {'success': 10.0, 'reward': 0.14999999999999977}}, 'stage1': {'environment': 'Simple100WebShop', 'products': 100, 'transfer_success': 0.0, 'transfer_reward': 0.20000000000000004, 'final_success': 60.0, 'final_reward': 1.2799999999999998, 'improvement': {'success': 60.0, 'reward': 1.0799999999999998}}, 'stage2': {'environment': 'Medium200WebShop', 'products': 200, 'transfer_success': 50.0, 'transfer_reward': 0.82, 'final_success': 35.0, 'final_reward': 0.48, 'improvement': {'success': -15.0, 'reward': -0.33999999999999997}}}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-Xb38j6sDc2AXbznZU90EWP

@@ -1,0 +1,182 @@
+[
+  {
+    "prompt": "I'm looking for a wireless headphones\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[wireless]",
+    "task": "I'm looking for a wireless headphones",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a wireless headphones\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a wireless headphones",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a wireless headphones\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a wireless headphones",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a running shoes\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[running]",
+    "task": "I'm looking for a running shoes",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a running shoes\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a running shoes",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a running shoes\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a running shoes",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a coffee maker\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[coffee]",
+    "task": "I'm looking for a coffee maker",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a coffee maker\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a coffee maker",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a coffee maker\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a coffee maker",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a laptop stand\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[laptop]",
+    "task": "I'm looking for a laptop stand",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a laptop stand\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a laptop stand",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a laptop stand\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a laptop stand",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a water bottle\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[water]",
+    "task": "I'm looking for a water bottle",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a water bottle\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a water bottle",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a water bottle\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a water bottle",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a yoga mat\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[yoga]",
+    "task": "I'm looking for a yoga mat",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a yoga mat\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a yoga mat",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a yoga mat\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a yoga mat",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a phone charger\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[phone]",
+    "task": "I'm looking for a phone charger",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a phone charger\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a phone charger",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a phone charger\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a phone charger",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a desk lamp\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[desk]",
+    "task": "I'm looking for a desk lamp",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a desk lamp\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a desk lamp",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a desk lamp\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a desk lamp",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a backpack\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[backpack]",
+    "task": "I'm looking for a backpack",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a backpack\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a backpack",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a backpack\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a backpack",
+    "turn": 2
+  },
+  {
+    "prompt": "I'm looking for a bluetooth speaker\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "search[bluetooth]",
+    "task": "I'm looking for a bluetooth speaker",
+    "turn": 0
+  },
+  {
+    "prompt": "I'm looking for a bluetooth speaker\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "click[0]",
+    "task": "I'm looking for a bluetooth speaker",
+    "turn": 1
+  },
+  {
+    "prompt": "I'm looking for a bluetooth speaker\n\nYou are shopping online. Use these commands:\n- search[keywords]\n- click[index]\n- buy now\n\n>",
+    "completion": "buy now",
+    "task": "I'm looking for a bluetooth speaker",
+    "turn": 2
+  }
+]

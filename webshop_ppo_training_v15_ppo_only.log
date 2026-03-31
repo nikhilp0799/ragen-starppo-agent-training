@@ -1,0 +1,976 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-buAw41RWULCVlCrnwOw7rp
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_webshop_ppo.py
+└── 🔨 Created function train.
+
+📦 Packaging code...
+  Including items_shuffle_1000.json...
+  Including items_human_ins.json...
+  Including items_ins_v2_1000.json...
+✓ Code packaged: 2.3 MB
+
+🚀 Deploying to Modal (H100)...
+   Config: RAGEN WebShop PPO (Paper Specifications)
+   - Model: Qwen2.5-3B-Instruct
+   - Algorithm: PPO with GAE (γ=1.0, λ=1.0)
+   - Rollouts: 8 prompts × 16 rollouts per prompt
+   - Max turns: 5, Max actions: 10
+   - Steps: 100 iterations
+
+============================================================
+🤖 RAGEN WebShop PPO Training (RAGEN Paper Specs)
+============================================================
+
+📦 Extracting code...
+
+📦 Installing package...
+Obtaining file:///root/week_06
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/week_06 (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+📥 Setting up WebShop...
+  Cloning WebShop repository...
+Cloning into '/root/WebShop'...
+✓ Copied items_shuffle_1000.json
+✓ Copied items_human_ins.json
+✓ Copied items_ins_v2_1000.json
+  Building search indexes...
+WARNING: Using incubator modules: jdk.incubator.vector
+  Loading products...
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 85025.42it/s]
+  Creating index documents...
+  Building Lucene index...
+WARNING: Using incubator modules: jdk.incubator.vector
+2025-11-10 00:24:38,552 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:205) - Setting log level to INFO
+2025-11-10 00:24:38,556 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:208) - ============ Loading Index Configuration ============
+2025-11-10 00:24:38,556 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:209) - AbstractIndexer settings:
+2025-11-10 00:24:38,556 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:210) -  + DocumentCollection path: search_engine/resources_100
+2025-11-10 00:24:38,557 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:211) -  + CollectionClass: JsonCollection
+2025-11-10 00:24:38,557 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:212) -  + Index path: search_engine/indexes_100
+2025-11-10 00:24:38,557 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:213) -  + Threads: 1
+2025-11-10 00:24:38,558 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:214) -  + Optimize (merge segments)? false
+Nov 10, 2025 12:24:38 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+2025-11-10 00:24:38,581 INFO  [main] index.IndexCollection (IndexCollection.java:246) - Using DefaultEnglishAnalyzer
+2025-11-10 00:24:38,582 INFO  [main] index.IndexCollection (IndexCollection.java:247) - Stemmer: porter
+2025-11-10 00:24:38,582 INFO  [main] index.IndexCollection (IndexCollection.java:248) - Keep stopwords? false
+2025-11-10 00:24:38,582 INFO  [main] index.IndexCollection (IndexCollection.java:249) - Stopwords file: null
+2025-11-10 00:24:38,665 INFO  [main] index.IndexCollection (IndexCollection.java:197) - IndexCollection settings:
+2025-11-10 00:24:38,665 INFO  [main] index.IndexCollection (IndexCollection.java:198) -  + Generator: DefaultLuceneDocumentGenerator
+2025-11-10 00:24:38,665 INFO  [main] index.IndexCollection (IndexCollection.java:199) -  + Language: en
+2025-11-10 00:24:38,666 INFO  [main] index.IndexCollection (IndexCollection.java:200) -  + Stemmer: porter
+2025-11-10 00:24:38,666 INFO  [main] index.IndexCollection (IndexCollection.java:201) -  + Keep stopwords? false
+2025-11-10 00:24:38,666 INFO  [main] index.IndexCollection (IndexCollection.java:202) -  + Stopwords: null
+2025-11-10 00:24:38,666 INFO  [main] index.IndexCollection (IndexCollection.java:203) -  + Store positions? true
+2025-11-10 00:24:38,667 INFO  [main] index.IndexCollection (IndexCollection.java:204) -  + Store docvectors? true
+2025-11-10 00:24:38,667 INFO  [main] index.IndexCollection (IndexCollection.java:205) -  + Store document "contents" field? false
+2025-11-10 00:24:38,667 INFO  [main] index.IndexCollection (IndexCollection.java:206) -  + Store document "raw" field? true
+2025-11-10 00:24:38,667 INFO  [main] index.IndexCollection (IndexCollection.java:207) -  + Additional fields to index: []
+2025-11-10 00:24:38,667 INFO  [main] index.IndexCollection (IndexCollection.java:208) -  + Whitelist: null
+2025-11-10 00:24:38,668 INFO  [main] index.IndexCollection (IndexCollection.java:209) -  + Pretokenized?: false
+2025-11-10 00:24:38,668 INFO  [main] index.IndexCollection (IndexCollection.java:210) -  + Codec: Lucene99
+2025-11-10 00:24:38,668 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:238) - ============ Indexing Collection ============
+2025-11-10 00:24:38,670 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:247) - Thread pool with 1 threads initialized.
+2025-11-10 00:24:38,670 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:248) - 1 file found in search_engine/resources_100
+2025-11-10 00:24:38,670 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:249) - Starting to index...
+2025-11-10 00:24:38,983 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:307) - Indexing Complete! 100 documents indexed
+2025-11-10 00:24:38,984 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:308) - ============ Final Counter Values ============
+2025-11-10 00:24:38,984 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:309) - indexed:              100
+2025-11-10 00:24:38,984 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:310) - unindexable:            0
+2025-11-10 00:24:38,985 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:311) - empty:                  0
+2025-11-10 00:24:38,985 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:312) - skipped:                0
+2025-11-10 00:24:38,985 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:313) - errors:                 0
+2025-11-10 00:24:38,989 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:316) - Total 100 documents indexed in 00:00:00
+✓ Indexes built!
+
+🔍 Verifying environment...
+✓ Java: "21.0.9"
+
+============================================================
+🚀 STARTING RAGEN PPO TRAINING
+============================================================
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Warning: Gym version v0.24.0 has a number of critical issues with `gym.make` such that the `reset` and `step` functions are called before returning the environment. It is recommend to downgrading to v0.23.1 or upgrading to v0.25.1
+Additionally, Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/lib/python3.10/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+  from click.parser import split_arg_string
+Loading config from configs/ragen_webshop_ppo.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /root/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 100 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /root/WebShop/data/items_human_ins.json
+✓ Loaded 25 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 100
+Eval samples: 25
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:25<00:25, 25.23s/it]Fetching 2 files: 100%|██████████| 2/2 [00:25<00:00, 12.62s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.50s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.98s/it]
+Models loaded successfully!
+
+🎓 CURRICULUM LEARNING ENABLED
+   Stages: [25, 50, 100] products
+   Starting at: 25 products
+   Check every: 20 steps
+
+Initializing environment...
+Initializing REAL WebShop Environment...
+  Max turns: 5
+  Product count: 100
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 84341.52it/s]
+Nov 10, 2025 12:25:27 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Loaded 501 goals.
+/root/WebShop/web_agent_site/envs/web_agent_text_env.py:212: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+  texts = self._parse_html(html).findAll(text=True)
+/usr/local/lib/python3.10/site-packages/bs4/_deprecation.py:61: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  return getattr(self, new_name)(*args, **kwargs)
+✓ REAL WebShop Environment initialized!
+✓ WebShop environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-10 00:25:27] Starting RAGEN training...
+[2025-11-10 00:25:27] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0, 'format_penalty': -0.1}, 'rollout': {'prompts_per_batch': 8, 'rollouts_per_prompt': 16, 'max_turns': 5, 'max_actions_per_turn': 10}, 'sampling': {'temperature': 0.9, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 100, 'eval_every': 20, 'save_every': 20, 'batch_size': 8, 'num_update_loops': 1}, 'environment': {'type': 'webshop', 'max_turns': 5, 'num_products': 100}, 'evaluation': {'num_episodes': 256, 'temperature': 0.5, 'truncate_after_turns': 5}, 'uncertainty_filtering': {'enabled': False, 'keep_percent': 0.5, 'start_step': 20}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'curriculum': {'enabled': True, 'check_every': 20, 'stages': [{'products': 25, 'threshold': 0.15}, {'products': 50, 'threshold': 0.2}, {'products': 100, 'threshold': 0.25}]}}
+[2025-11-10 00:25:27] 
+⚡ Skipping behavior cloning - starting PPO training directly...
+[2025-11-10 00:25:27] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-10 00:25:27] 
+============================================================
+[2025-11-10 00:25:27] Starting Epoch 1/1
+[2025-11-10 00:25:27] ============================================================
+
+[2025-11-10 00:25:31] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:34] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   1%|          | 1/100 [00:03<06:20,  3.84s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:37] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   2%|▏         | 2/100 [00:07<05:44,  3.52s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:41] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   3%|▎         | 3/100 [00:10<05:18,  3.28s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:44] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   4%|▍         | 4/100 [00:13<05:11,  3.25s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:46] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   5%|▌         | 5/100 [00:16<05:06,  3.23s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:48] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   6%|▌         | 6/100 [00:18<04:34,  2.93s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:50] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   7%|▋         | 7/100 [00:20<03:49,  2.47s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:53] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   8%|▊         | 8/100 [00:22<03:44,  2.44s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:25:56] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:   9%|▉         | 9/100 [00:25<04:03,  2.68s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:00] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  10%|█         | 10/100 [00:29<04:17,  2.86s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:01] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  11%|█         | 11/100 [00:32<04:23,  2.96s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:04] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  12%|█▏        | 12/100 [00:33<03:33,  2.43s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[1AEpoch 0:  13%|█▎        | 13/100 [00:36<03:52,  2.67s/it][2025-11-10 00:26:07] Error in training step: name 'initial_prompt' is not defined
+Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:10] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  14%|█▍        | 14/100 [00:40<04:05,  2.86s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:11] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  15%|█▌        | 15/100 [00:42<03:49,  2.70s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:13] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  16%|█▌        | 16/100 [00:44<03:19,  2.38s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:16] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  17%|█▋        | 17/100 [00:45<02:58,  2.15s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:19] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  18%|█▊        | 18/100 [00:48<03:23,  2.48s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:21] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  19%|█▉        | 19/100 [00:52<03:40,  2.73s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:24] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  20%|██        | 20/100 [00:53<03:06,  2.33s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:27] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  21%|██        | 21/100 [00:56<03:26,  2.62s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:30] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  22%|██▏       | 22/100 [01:00<03:39,  2.81s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:32] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  23%|██▎       | 23/100 [01:02<03:28,  2.71s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:34] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  24%|██▍       | 24/100 [01:04<03:03,  2.41s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:37] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  25%|██▌       | 25/100 [01:06<03:01,  2.42s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:40] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  26%|██▌       | 26/100 [01:09<03:04,  2.49s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:43] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  27%|██▋       | 27/100 [01:12<03:22,  2.78s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:47] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  28%|██▊       | 28/100 [01:16<03:30,  2.92s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:50] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  29%|██▉       | 29/100 [01:19<03:39,  3.09s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:53] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  30%|███       | 30/100 [01:22<03:40,  3.14s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:57] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  31%|███       | 31/100 [01:26<03:39,  3.18s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:26:58] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  32%|███▏      | 32/100 [01:29<03:38,  3.21s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:02] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  33%|███▎      | 33/100 [01:31<03:04,  2.75s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[1AEpoch 0:  34%|███▍      | 34/100 [01:34<03:12,  2.91s/it][2025-11-10 00:27:05] Error in training step: name 'initial_prompt' is not defined
+Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:08] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  35%|███▌      | 35/100 [01:37<03:16,  3.02s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:11] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  36%|███▌      | 36/100 [01:41<03:19,  3.12s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:14] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  37%|███▋      | 37/100 [01:43<03:04,  2.93s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:16] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  38%|███▊      | 38/100 [01:46<03:03,  2.96s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:19] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  39%|███▉      | 39/100 [01:48<02:40,  2.63s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:22] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  40%|████      | 40/100 [01:51<02:49,  2.82s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:25] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  41%|████      | 41/100 [01:54<02:53,  2.95s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:29] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  42%|████▏     | 42/100 [01:58<02:56,  3.05s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:32] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  43%|████▎     | 43/100 [02:01<02:58,  3.13s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:36] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  44%|████▍     | 44/100 [02:04<02:58,  3.18s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:38] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  45%|████▌     | 45/100 [02:08<02:58,  3.25s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:42] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  46%|████▌     | 46/100 [02:11<02:48,  3.13s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:43] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  47%|████▋     | 47/100 [02:14<02:53,  3.28s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:45] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  48%|████▊     | 48/100 [02:16<02:18,  2.67s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:47] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  49%|████▉     | 49/100 [02:17<02:04,  2.44s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:50] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  50%|█████     | 50/100 [02:19<01:46,  2.12s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:51] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  51%|█████     | 51/100 [02:22<02:00,  2.45s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:54] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  52%|█████▏    | 52/100 [02:23<01:42,  2.13s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:27:55] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  53%|█████▎    | 53/100 [02:26<01:48,  2.31s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[1AEpoch 0:  54%|█████▍    | 54/100 [02:28<01:35,  2.07s/it][2025-11-10 00:27:58] Error in training step: name 'initial_prompt' is not defined
+Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:28:00] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  55%|█████▌    | 55/100 [02:30<01:39,  2.21s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:28:01] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  56%|█████▌    | 56/100 [02:32<01:29,  2.04s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:28:02] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  57%|█████▋    | 57/100 [02:33<01:19,  1.85s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:28:06] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  58%|█████▊    | 58/100 [02:35<01:10,  1.69s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+
+[2025-11-10 00:28:09] Error in training step: name 'initial_prompt' is not defined
+[1AEpoch 0:  59%|█████▉    | 59/100 [02:38<01:28,  2.16s/it]Traceback (most recent call last):
+  File "/root/week_06/ragen/train_ragen.py", line 390, in train_epoch
+    loss, metrics = self.apo_trainer.train_step_multiturn(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 268, in train_step_multiturn
+    return self.train_step(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 59, in train_step
+    rollout_batch = self._generate_rollouts(batch)
+  File "/root/week_06/ragen/multi_turn_ppo_trainer.py", line 195, in _generate_rollouts
+    'prompt': initial_prompt,  # Initial task prompt
+NameError: name 'initial_prompt' is not defined
+

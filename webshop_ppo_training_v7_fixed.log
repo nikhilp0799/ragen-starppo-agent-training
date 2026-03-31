@@ -1,0 +1,276 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-fyQCOc1dLJBp7n3Hbz1ahj
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_webshop_ppo.py
+└── 🔨 Created function train.
+
+📦 Packaging code...
+  Including items_shuffle_1000.json...
+  Including items_human_ins.json...
+  Including items_ins_v2_1000.json...
+✓ Code packaged: 2.3 MB
+
+🚀 Deploying to Modal (H100)...
+   Config: RAGEN WebShop PPO (Paper Specifications)
+   - Model: Qwen2.5-3B-Instruct
+   - Algorithm: PPO with GAE (γ=1.0, λ=1.0)
+   - Rollouts: 8 prompts × 16 rollouts per prompt
+   - Max turns: 5, Max actions: 10
+   - Steps: 100 iterations
+
+============================================================
+🤖 RAGEN WebShop PPO Training (RAGEN Paper Specs)
+============================================================
+
+📦 Extracting code...
+
+📦 Installing package...
+Obtaining file:///root/week_06
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/week_06 (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+📥 Setting up WebShop...
+  Cloning WebShop repository...
+Cloning into '/root/WebShop'...
+✓ Copied items_shuffle_1000.json
+✓ Copied items_human_ins.json
+✓ Copied items_ins_v2_1000.json
+  Building search indexes...
+WARNING: Using incubator modules: jdk.incubator.vector
+  Loading products...
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 66682.10it/s]
+  Creating index documents...
+  Building Lucene index...
+WARNING: Using incubator modules: jdk.incubator.vector
+2025-11-09 21:43:30,876 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:205) - Setting log level to INFO
+2025-11-09 21:43:30,881 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:208) - ============ Loading Index Configuration ============
+2025-11-09 21:43:30,882 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:209) - AbstractIndexer settings:
+2025-11-09 21:43:30,882 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:210) -  + DocumentCollection path: search_engine/resources_100
+2025-11-09 21:43:30,882 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:211) -  + CollectionClass: JsonCollection
+2025-11-09 21:43:30,883 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:212) -  + Index path: search_engine/indexes_100
+2025-11-09 21:43:30,883 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:213) -  + Threads: 1
+2025-11-09 21:43:30,884 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:214) -  + Optimize (merge segments)? false
+Nov 09, 2025 9:43:30 PM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+2025-11-09 21:43:30,919 INFO  [main] index.IndexCollection (IndexCollection.java:246) - Using DefaultEnglishAnalyzer
+2025-11-09 21:43:30,920 INFO  [main] index.IndexCollection (IndexCollection.java:247) - Stemmer: porter
+2025-11-09 21:43:30,920 INFO  [main] index.IndexCollection (IndexCollection.java:248) - Keep stopwords? false
+2025-11-09 21:43:30,920 INFO  [main] index.IndexCollection (IndexCollection.java:249) - Stopwords file: null
+2025-11-09 21:43:31,036 INFO  [main] index.IndexCollection (IndexCollection.java:197) - IndexCollection settings:
+2025-11-09 21:43:31,036 INFO  [main] index.IndexCollection (IndexCollection.java:198) -  + Generator: DefaultLuceneDocumentGenerator
+2025-11-09 21:43:31,037 INFO  [main] index.IndexCollection (IndexCollection.java:199) -  + Language: en
+2025-11-09 21:43:31,037 INFO  [main] index.IndexCollection (IndexCollection.java:200) -  + Stemmer: porter
+2025-11-09 21:43:31,037 INFO  [main] index.IndexCollection (IndexCollection.java:201) -  + Keep stopwords? false
+2025-11-09 21:43:31,038 INFO  [main] index.IndexCollection (IndexCollection.java:202) -  + Stopwords: null
+2025-11-09 21:43:31,038 INFO  [main] index.IndexCollection (IndexCollection.java:203) -  + Store positions? true
+2025-11-09 21:43:31,039 INFO  [main] index.IndexCollection (IndexCollection.java:204) -  + Store docvectors? true
+2025-11-09 21:43:31,039 INFO  [main] index.IndexCollection (IndexCollection.java:205) -  + Store document "contents" field? false
+2025-11-09 21:43:31,039 INFO  [main] index.IndexCollection (IndexCollection.java:206) -  + Store document "raw" field? true
+2025-11-09 21:43:31,039 INFO  [main] index.IndexCollection (IndexCollection.java:207) -  + Additional fields to index: []
+2025-11-09 21:43:31,039 INFO  [main] index.IndexCollection (IndexCollection.java:208) -  + Whitelist: null
+2025-11-09 21:43:31,040 INFO  [main] index.IndexCollection (IndexCollection.java:209) -  + Pretokenized?: false
+2025-11-09 21:43:31,040 INFO  [main] index.IndexCollection (IndexCollection.java:210) -  + Codec: Lucene99
+2025-11-09 21:43:31,040 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:238) - ============ Indexing Collection ============
+2025-11-09 21:43:31,044 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:247) - Thread pool with 1 threads initialized.
+2025-11-09 21:43:31,044 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:248) - 1 file found in search_engine/resources_100
+2025-11-09 21:43:31,044 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:249) - Starting to index...
+2025-11-09 21:43:31,465 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:307) - Indexing Complete! 100 documents indexed
+2025-11-09 21:43:31,465 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:308) - ============ Final Counter Values ============
+2025-11-09 21:43:31,465 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:309) - indexed:              100
+2025-11-09 21:43:31,465 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:310) - unindexable:            0
+2025-11-09 21:43:31,466 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:311) - empty:                  0
+2025-11-09 21:43:31,466 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:312) - skipped:                0
+2025-11-09 21:43:31,467 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:313) - errors:                 0
+2025-11-09 21:43:31,471 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:316) - Total 100 documents indexed in 00:00:00
+✓ Indexes built!
+
+🔍 Verifying environment...
+✓ Java: "21.0.9"
+
+============================================================
+🚀 STARTING RAGEN PPO TRAINING
+============================================================
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Warning: Gym version v0.24.0 has a number of critical issues with `gym.make` such that the `reset` and `step` functions are called before returning the environment. It is recommend to downgrading to v0.23.1 or upgrading to v0.25.1
+Additionally, Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/lib/python3.10/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+  from click.parser import split_arg_string
+Loading config from configs/ragen_webshop_ppo.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /root/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 100 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /root/WebShop/data/items_human_ins.json
+✓ Loaded 25 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 100
+Eval samples: 25
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:27<00:27, 27.01s/it]Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 13.51s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.37s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.38s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]
+Models loaded successfully!
+Initializing environment...
+Initializing REAL WebShop Environment...
+  Max turns: 5
+  Product count: 100
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 84189.16it/s]
+Nov 09, 2025 9:44:20 PM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Loaded 501 goals.
+/root/WebShop/web_agent_site/envs/web_agent_text_env.py:212: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+  texts = self._parse_html(html).findAll(text=True)
+/usr/local/lib/python3.10/site-packages/bs4/_deprecation.py:61: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  return getattr(self, new_name)(*args, **kwargs)
+✓ REAL WebShop Environment initialized!
+✓ WebShop environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-09 21:44:20] Starting RAGEN training...
+[2025-11-09 21:44:20] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0, 'format_penalty': -0.1}, 'rollout': {'prompts_per_batch': 8, 'rollouts_per_prompt': 16, 'max_turns': 5, 'max_actions_per_turn': 10}, 'sampling': {'temperature': 0.9, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 100, 'eval_every': 20, 'save_every': 20, 'batch_size': 8, 'num_update_loops': 1}, 'environment': {'type': 'webshop', 'max_turns': 5, 'num_products': 100}, 'evaluation': {'num_episodes': 256, 'temperature': 0.5, 'truncate_after_turns': 5}, 'uncertainty_filtering': {'enabled': False, 'keep_percent': 0.5, 'start_step': 20}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'curriculum': {'enabled': False}}
+[2025-11-09 21:44:20] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+============================================================
+  ⚠️  No expert demos for environment 'webshop', skipping warm-start
+[2025-11-09 21:44:20] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-09 21:44:20] 
+============================================================
+[2025-11-09 21:44:20] Starting Epoch 1/1
+[2025-11-09 21:44:20] ============================================================
+
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/100 [00:04<?, ?it/s, loss=0.0925, reward=0.000, success=0.00%, step=0]Epoch 0:   0%|          | 0/100 [00:04<?, ?it/s, loss=0.0925, reward=0.000, success=0.00%, step=0]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/local/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/week_06/ragen/train_ragen.py", line 714, in <module>
+    main()
+  File "/root/week_06/ragen/train_ragen.py", line 710, in main
+    trainer.train()
+  File "/root/week_06/ragen/train_ragen.py", line 624, in train
+    self.train_epoch(epoch)
+  File "/root/week_06/ragen/train_ragen.py", line 416, in train_epoch
+    f"Success={metrics['success_rate']:.2%}"
+KeyError: 'success_rate'
+
+❌ Training failed with code 1
+
+⚠️ Training failed: {'status': 'failed', 'exit_code': 1}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-fyQCOc1dLJBp7n3Hbz1ahj

@@ -1,0 +1,100 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-zhbOSVzWd8u7YGiopDUDJ6
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_multiturn_apo.py
+└── 🔨 Created function train_multiturn_apo.
+🚀 Starting BC + Multi-Turn APO training on Modal (H100 GPU)...
+Goal: Demonstrate RL works (even 1% improvement is success!)
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+================================================================================
+BC + MULTI-TURN APO TRAINING
+================================================================================
+
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 79.18 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:19<00:19, 19.74s/it]Downloading shards: 100%|██████████| 2/2 [00:30<00:00, 14.59s/it]Downloading shards: 100%|██████████| 2/2 [00:30<00:00, 15.36s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.07s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]
+Model loaded: 3.09B parameters
+
+Environment: 5 products
+Expert demos: 5
+
+--------------------------------------------------------------------------------
+Base Model Evaluation
+--------------------------------------------------------------------------------
+Base model - Success: 15.0%, Avg reward: 0.280
+
+--------------------------------------------------------------------------------
+BC Training (50 steps)
+--------------------------------------------------------------------------------
+BC Training: 15 examples
+  BC Step 10/50 - Loss: 0.5813
+  BC Step 20/50 - Loss: 0.6410
+  BC Step 30/50 - Loss: 0.4895
+  BC Step 40/50 - Loss: 0.3909
+  BC Step 50/50 - Loss: 0.3757
+BC training complete!
+
+After BC - Success: 0.0%, Avg reward: -0.295
+
+--------------------------------------------------------------------------------
+Multi-Turn APO Training (30 episodes)
+--------------------------------------------------------------------------------
+Creating reference model (frozen copy)...
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.30s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+  APO Episode 5/30 - Success: 0.0%, Avg reward: -0.100
+  APO Episode 10/30 - Success: 0.0%, Avg reward: -0.000
+  APO Episode 15/30 - Success: 0.0%, Avg reward: 0.033
+  APO Episode 20/30 - Success: 0.0%, Avg reward: -0.030
+  APO Episode 25/30 - Success: 0.0%, Avg reward: -0.084
+  APO Episode 30/30 - Success: 0.0%, Avg reward: -0.120
+APO training complete!
+
+After APO - Success: 0.0%, Avg reward: -0.300
+
+================================================================================
+TRAINING SUMMARY
+================================================================================
+Base:      15.0% success, 0.280 reward
+After BC:  0.0% success, -0.295 reward
+After APO: 0.0% success, -0.300 reward
+BC Improvement:  -15.0%
+APO Improvement: +0.0%
+
+APO did not improve, but training completed successfully
+
+Results summary:
+{
+  "base_success": 15.0,
+  "bc_success": 0.0,
+  "apo_success": 0.0,
+  "bc_improvement": -15.0,
+  "apo_improvement": 0.0
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-zhbOSVzWd8u7YGiopDUDJ6

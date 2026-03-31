@@ -1,0 +1,25 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+============================================================
+SimpleMockWebShop PPO Test
+============================================================
+
+Using device: cpu
+
+Loading Qwen2.5-3B-Instruct...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.08s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.04s/it]
+
+2025-11-10 13:36:37,972 - accelerate.big_modeling - WARNING - Some parameters are on the meta device because they were offloaded to the disk.
+Traceback (most recent call last):
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/test_simple_mock.py", line 180, in <module>
+    main()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/test_simple_mock.py", line 94, in main
+    policy = PolicyModel(model, tokenizer, device=device)
+TypeError: PolicyModel.__init__() got multiple values for argument 'device'

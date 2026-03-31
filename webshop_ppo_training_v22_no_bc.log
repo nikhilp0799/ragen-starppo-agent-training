@@ -1,0 +1,826 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-9RR4NEczXKMUAAN6xmf4sM
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_webshop_ppo.py
+└── 🔨 Created function train.
+
+📦 Packaging code...
+  Including items_shuffle_1000.json...
+  Including items_human_ins.json...
+  Including items_ins_v2_1000.json...
+✓ Code packaged: 2.3 MB
+
+🚀 Deploying to Modal (H100)...
+   Config: RAGEN WebShop PPO (Paper Specifications)
+   - Model: Qwen2.5-3B-Instruct
+   - Algorithm: PPO with GAE (γ=1.0, λ=1.0)
+   - Rollouts: 8 prompts × 16 rollouts per prompt
+   - Max turns: 5, Max actions: 10
+   - Steps: 100 iterations
+
+============================================================
+🤖 RAGEN WebShop PPO Training (RAGEN Paper Specs)
+============================================================
+
+📦 Extracting code...
+
+📦 Installing package...
+Obtaining file:///root/week_06
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/week_06 (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+📥 Setting up WebShop...
+  Cloning WebShop repository...
+Cloning into '/root/WebShop'...
+✓ Copied items_shuffle_1000.json
+✓ Copied items_human_ins.json
+✓ Copied items_ins_v2_1000.json
+  Building search indexes...
+WARNING: Using incubator modules: jdk.incubator.vector
+  Loading products...
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 88226.84it/s]
+  Creating index documents...
+  Building Lucene index...
+WARNING: Using incubator modules: jdk.incubator.vector
+2025-11-10 05:21:30,629 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:205) - Setting log level to INFO
+2025-11-10 05:21:30,633 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:208) - ============ Loading Index Configuration ============
+2025-11-10 05:21:30,633 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:209) - AbstractIndexer settings:
+2025-11-10 05:21:30,633 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:210) -  + DocumentCollection path: search_engine/resources_100
+2025-11-10 05:21:30,633 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:211) -  + CollectionClass: JsonCollection
+2025-11-10 05:21:30,633 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:212) -  + Index path: search_engine/indexes_100
+2025-11-10 05:21:30,634 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:213) -  + Threads: 1
+2025-11-10 05:21:30,634 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:214) -  + Optimize (merge segments)? false
+Nov 10, 2025 5:21:30 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+2025-11-10 05:21:30,658 INFO  [main] index.IndexCollection (IndexCollection.java:246) - Using DefaultEnglishAnalyzer
+2025-11-10 05:21:30,658 INFO  [main] index.IndexCollection (IndexCollection.java:247) - Stemmer: porter
+2025-11-10 05:21:30,659 INFO  [main] index.IndexCollection (IndexCollection.java:248) - Keep stopwords? false
+2025-11-10 05:21:30,659 INFO  [main] index.IndexCollection (IndexCollection.java:249) - Stopwords file: null
+2025-11-10 05:21:30,748 INFO  [main] index.IndexCollection (IndexCollection.java:197) - IndexCollection settings:
+2025-11-10 05:21:30,748 INFO  [main] index.IndexCollection (IndexCollection.java:198) -  + Generator: DefaultLuceneDocumentGenerator
+2025-11-10 05:21:30,748 INFO  [main] index.IndexCollection (IndexCollection.java:199) -  + Language: en
+2025-11-10 05:21:30,749 INFO  [main] index.IndexCollection (IndexCollection.java:200) -  + Stemmer: porter
+2025-11-10 05:21:30,749 INFO  [main] index.IndexCollection (IndexCollection.java:201) -  + Keep stopwords? false
+2025-11-10 05:21:30,749 INFO  [main] index.IndexCollection (IndexCollection.java:202) -  + Stopwords: null
+2025-11-10 05:21:30,749 INFO  [main] index.IndexCollection (IndexCollection.java:203) -  + Store positions? true
+2025-11-10 05:21:30,750 INFO  [main] index.IndexCollection (IndexCollection.java:204) -  + Store docvectors? true
+2025-11-10 05:21:30,750 INFO  [main] index.IndexCollection (IndexCollection.java:205) -  + Store document "contents" field? false
+2025-11-10 05:21:30,750 INFO  [main] index.IndexCollection (IndexCollection.java:206) -  + Store document "raw" field? true
+2025-11-10 05:21:30,750 INFO  [main] index.IndexCollection (IndexCollection.java:207) -  + Additional fields to index: []
+2025-11-10 05:21:30,750 INFO  [main] index.IndexCollection (IndexCollection.java:208) -  + Whitelist: null
+2025-11-10 05:21:30,751 INFO  [main] index.IndexCollection (IndexCollection.java:209) -  + Pretokenized?: false
+2025-11-10 05:21:30,751 INFO  [main] index.IndexCollection (IndexCollection.java:210) -  + Codec: Lucene99
+2025-11-10 05:21:30,751 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:238) - ============ Indexing Collection ============
+2025-11-10 05:21:30,753 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:247) - Thread pool with 1 threads initialized.
+2025-11-10 05:21:30,754 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:248) - 1 file found in search_engine/resources_100
+2025-11-10 05:21:30,754 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:249) - Starting to index...
+2025-11-10 05:21:31,073 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:307) - Indexing Complete! 100 documents indexed
+2025-11-10 05:21:31,074 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:308) - ============ Final Counter Values ============
+2025-11-10 05:21:31,074 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:309) - indexed:              100
+2025-11-10 05:21:31,074 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:310) - unindexable:            0
+2025-11-10 05:21:31,075 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:311) - empty:                  0
+2025-11-10 05:21:31,075 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:312) - skipped:                0
+2025-11-10 05:21:31,075 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:313) - errors:                 0
+2025-11-10 05:21:31,079 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:316) - Total 100 documents indexed in 00:00:00
+✓ Indexes built!
+
+🔍 Verifying environment...
+✓ Java: "21.0.9"
+
+============================================================
+🚀 STARTING RAGEN PPO TRAINING
+============================================================
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Warning: Gym version v0.24.0 has a number of critical issues with `gym.make` such that the `reset` and `step` functions are called before returning the environment. It is recommend to downgrading to v0.23.1 or upgrading to v0.25.1
+Additionally, Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/lib/python3.10/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+  from click.parser import split_arg_string
+Loading config from configs/ragen_webshop_ppo.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /root/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 100 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /root/WebShop/data/items_human_ins.json
+✓ Loaded 25 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 100
+Eval samples: 25
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:25<00:25, 25.13s/it]Fetching 2 files: 100%|██████████| 2/2 [00:25<00:00, 12.57s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.38s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
+Models loaded successfully!
+
+🎓 CURRICULUM LEARNING ENABLED
+   Stages: [25, 50, 100] products
+   Starting at: 25 products
+   Check every: 20 steps
+
+Initializing environment...
+Initializing REAL WebShop Environment...
+  Max turns: 5
+  Product count: 100
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 102100.88it/s]
+Nov 10, 2025 5:22:17 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Loaded 501 goals.
+/root/WebShop/web_agent_site/envs/web_agent_text_env.py:212: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+  texts = self._parse_html(html).findAll(text=True)
+/usr/local/lib/python3.10/site-packages/bs4/_deprecation.py:61: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  return getattr(self, new_name)(*args, **kwargs)
+✓ REAL WebShop Environment initialized!
+✓ WebShop environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+  - Trajectory filtering: ENABLED (start step 20, keep 50.0%)
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-10 05:22:17] Starting RAGEN training...
+[2025-11-10 05:22:18] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0, 'format_penalty': -0.1}, 'rollout': {'prompts_per_batch': 8, 'rollouts_per_prompt': 16, 'max_turns': 5, 'max_actions_per_turn': 10}, 'sampling': {'temperature': 0.9, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 100, 'eval_every': 20, 'save_every': 20, 'batch_size': 8, 'num_update_loops': 1}, 'environment': {'type': 'webshop', 'max_turns': 5, 'num_products': 100}, 'evaluation': {'num_episodes': 256, 'temperature': 0.5, 'truncate_after_turns': 5}, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 20}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'curriculum': {'enabled': True, 'check_every': 20, 'stages': [{'products': 25, 'threshold': 0.05}, {'products': 50, 'threshold': 0.1}, {'products': 100, 'threshold': 0.15}]}}
+[2025-11-10 05:22:18] 
+⚠️  SKIPPING BC warm-start (fake demos cause mode collapse)
+[2025-11-10 05:22:18] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-10 05:22:18] 
+============================================================
+[2025-11-10 05:22:18] Starting Epoch 1/1
+[2025-11-10 05:22:18] ============================================================
+
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/100 [00:04<?, ?it/s, loss=6.5389, reward=-0.200, success=0.00%, step=0]
+[2025-11-10 05:22:22] Step 0: Loss=6.5389, Reward=-0.200, Success=0.00%
+Step 2: Loss=1.1431 (Policy=0.0000, Value=2.2862, Entropy=0.0000), Reward=0.150, Advantage=0.000, Value=-1.362
+[1AEpoch 0:   1%|          | 1/100 [00:04<07:14,  4.39s/it, loss=6.5389, reward=-0.200, success=0.00%, step=0]Epoch 0:   1%|          | 1/100 [00:06<07:14,  4.39s/it, loss=1.1431, reward=0.150, success=0.00%, step=1]
+[2025-11-10 05:22:26] Step 2: Loss=0.6153, Reward=-0.025, Success=0.00%
+[1AEpoch 0:   2%|▏         | 2/100 [00:06<04:47,  2.94s/it, loss=1.1431, reward=0.150, success=0.00%, step=1]Epoch 0:   2%|▏         | 2/100 [00:08<04:47,  2.94s/it, loss=0.6153, reward=-0.025, success=0.00%, step=2]
+Step 4: Loss=2.8758 (Policy=-0.0000, Value=5.7525, Entropy=0.3921), Reward=-0.200, Advantage=0.000, Value=-1.291
+[1AEpoch 0:   3%|▎         | 3/100 [00:08<04:07,  2.55s/it, loss=0.6153, reward=-0.025, success=0.00%, step=2]Epoch 0:   3%|▎         | 3/100 [00:11<04:07,  2.55s/it, loss=2.8758, reward=-0.200, success=0.00%, step=3]
+[1AEpoch 0:   4%|▍         | 4/100 [00:11<04:27,  2.79s/it, loss=2.8758, reward=-0.200, success=0.00%, step=3]Epoch 0:   4%|▍         | 4/100 [00:13<04:27,  2.79s/it, loss=1.5454, reward=-0.200, success=0.00%, step=4]
+[2025-11-10 05:22:31] Step 4: Loss=1.5454, Reward=-0.200, Success=0.00%
+Step 6: Loss=0.2874 (Policy=0.0000, Value=0.5756, Entropy=0.4072), Reward=-0.200, Advantage=-0.000, Value=-1.572
+[1AEpoch 0:   5%|▌         | 5/100 [00:13<04:02,  2.55s/it, loss=1.5454, reward=-0.200, success=0.00%, step=4]Epoch 0:   5%|▌         | 5/100 [00:15<04:02,  2.55s/it, loss=0.2874, reward=-0.200, success=0.00%, step=5]
+[modal-client] 2025-11-10T00:37:56-0500 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/modal/_utils/async_utils.py", line 205, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/asyncio/tasks.py", line 445, in wait_for
+    return fut.result()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/modal/runner.py", line 57, in _heartbeat
+    await retry_transient_errors(client.stub.AppHeartbeat, request, attempt_timeout=HEARTBEAT_TIMEOUT)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/modal/_utils/grpc_utils.py", line 232, in retry_transient_errors
+    raise exc
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/modal/_utils/grpc_utils.py", line 226, in retry_transient_errors
+    return await fn(*args, metadata=attempt_metadata, timeout=timeout)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/modal/client.py", line 435, in __call__
+    with suppress_tb_frames(1), grpc_error_converter():
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/modal/client.py", line 388, in __exit__
+    raise exc from None  # from None to skip the grpc-internal cause
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/grpclib/client.py", line 346, in _raise_for_grpc_status
+    raise GRPCError(status, message, details)
+grpclib.exceptions.GRPCError: (<Status.FAILED_PRECONDITION: 9>, 'App state is APP_STATE_STOPPED', None)
+[2025-11-10 05:22:35] Step 6: Loss=1.1033, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   6%|▌         | 6/100 [00:15<03:27,  2.21s/it, loss=0.2874, reward=-0.200, success=0.00%, step=5]Epoch 0:   6%|▌         | 6/100 [00:17<03:27,  2.21s/it, loss=1.1033, reward=-0.200, success=0.00%, step=6]
+Step 8: Loss=0.8419 (Policy=0.0000, Value=1.6852, Entropy=0.6842), Reward=-0.200, Advantage=-0.000, Value=-1.849
+[1AEpoch 0:   7%|▋         | 7/100 [00:17<03:23,  2.19s/it, loss=1.1033, reward=-0.200, success=0.00%, step=6]Epoch 0:   7%|▋         | 7/100 [00:20<03:23,  2.19s/it, loss=0.8419, reward=-0.200, success=0.00%, step=7]
+[2025-11-10 05:22:42] Step 8: Loss=1.3823, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   8%|▊         | 8/100 [00:20<03:56,  2.57s/it, loss=0.8419, reward=-0.200, success=0.00%, step=7]Epoch 0:   8%|▊         | 8/100 [00:24<03:56,  2.57s/it, loss=1.3823, reward=-0.200, success=0.00%, step=8]
+Step 10: Loss=1.9708 (Policy=-0.0000, Value=3.9463, Entropy=2.3382), Reward=-0.200, Advantage=0.000, Value=-2.089
+[1AEpoch 0:   9%|▉         | 9/100 [00:24<04:20,  2.86s/it, loss=1.3823, reward=-0.200, success=0.00%, step=8]Epoch 0:   9%|▉         | 9/100 [00:27<04:20,  2.86s/it, loss=1.9708, reward=-0.200, success=0.00%, step=9]
+[2025-11-10 05:22:48] Step 10: Loss=1.3294, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  10%|█         | 10/100 [00:27<04:36,  3.08s/it, loss=1.9708, reward=-0.200, success=0.00%, step=9]Epoch 0:  10%|█         | 10/100 [00:30<04:36,  3.08s/it, loss=1.3294, reward=-0.200, success=0.00%, step=10]
+Step 12: Loss=1.5978 (Policy=0.0000, Value=3.1970, Entropy=0.7113), Reward=-0.200, Advantage=-0.000, Value=-2.466
+[1AEpoch 0:  11%|█         | 11/100 [00:30<04:22,  2.95s/it, loss=1.3294, reward=-0.200, success=0.00%, step=10]Epoch 0:  11%|█         | 11/100 [00:33<04:22,  2.95s/it, loss=1.5978, reward=-0.200, success=0.00%, step=11]
+[2025-11-10 05:22:54] Step 12: Loss=1.4999, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  12%|█▏        | 12/100 [00:33<04:26,  3.02s/it, loss=1.5978, reward=-0.200, success=0.00%, step=11]Epoch 0:  12%|█▏        | 12/100 [00:36<04:26,  3.02s/it, loss=1.4999, reward=-0.200, success=0.00%, step=12]
+Step 14: Loss=1.2965 (Policy=-0.0000, Value=2.5945, Entropy=0.6892), Reward=-0.200, Advantage=0.000, Value=-2.886
+[1AEpoch 0:  13%|█▎        | 13/100 [00:36<04:15,  2.94s/it, loss=1.4999, reward=-0.200, success=0.00%, step=12]Epoch 0:  13%|█▎        | 13/100 [00:39<04:15,  2.94s/it, loss=1.2965, reward=-0.200, success=0.00%, step=13]
+[1AEpoch 0:  14%|█▍        | 14/100 [00:39<04:16,  2.98s/it, loss=1.2965, reward=-0.200, success=0.00%, step=13]Epoch 0:  14%|█▍        | 14/100 [00:42<04:16,  2.98s/it, loss=1.4389, reward=-0.200, success=0.00%, step=14]
+[2025-11-10 05:23:00] Step 14: Loss=1.4389, Reward=-0.200, Success=0.00%
+Step 16: Loss=1.5939 (Policy=0.0000, Value=3.1892, Entropy=0.7377), Reward=-0.200, Advantage=0.000, Value=-3.221
+[1AEpoch 0:  15%|█▌        | 15/100 [00:42<04:21,  3.08s/it, loss=1.4389, reward=-0.200, success=0.00%, step=14]Epoch 0:  15%|█▌        | 15/100 [00:46<04:21,  3.08s/it, loss=1.5939, reward=-0.200, success=0.00%, step=15]
+[1AEpoch 0:  16%|█▌        | 16/100 [00:46<04:21,  3.12s/it, loss=1.5939, reward=-0.200, success=0.00%, step=15]Epoch 0:  16%|█▌        | 16/100 [00:49<04:21,  3.12s/it, loss=1.5321, reward=-0.200, success=0.00%, step=16]
+[2025-11-10 05:23:07] Step 16: Loss=1.5321, Reward=-0.200, Success=0.00%
+Step 18: Loss=0.6694 (Policy=0.0000, Value=1.3400, Entropy=0.5752), Reward=-0.200, Advantage=-0.000, Value=-3.185
+[1AEpoch 0:  17%|█▋        | 17/100 [00:49<04:29,  3.25s/it, loss=1.5321, reward=-0.200, success=0.00%, step=16]Epoch 0:  17%|█▋        | 17/100 [00:53<04:29,  3.25s/it, loss=0.6694, reward=-0.200, success=0.00%, step=17]
+[1AEpoch 0:  18%|█▊        | 18/100 [00:53<04:33,  3.34s/it, loss=0.6694, reward=-0.200, success=0.00%, step=17]Epoch 0:  18%|█▊        | 18/100 [00:56<04:33,  3.34s/it, loss=1.0276, reward=-0.200, success=0.00%, step=18]
+[2025-11-10 05:23:14] Step 18: Loss=1.0276, Reward=-0.200, Success=0.00%
+Step 20: Loss=2.2867 (Policy=0.0000, Value=4.5752, Entropy=0.9346), Reward=-0.200, Advantage=0.000, Value=-3.352
+[1AEpoch 0:  19%|█▉        | 19/100 [00:56<04:35,  3.40s/it, loss=1.0276, reward=-0.200, success=0.00%, step=18]Epoch 0:  19%|█▉        | 19/100 [01:00<04:35,  3.40s/it, loss=2.2867, reward=-0.200, success=0.00%, step=19]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  20%|██        | 20/100 [01:00<04:34,  3.43s/it, loss=2.2867, reward=-0.200, success=0.00%, step=19]Epoch 0:  20%|██        | 20/100 [01:03<04:34,  3.43s/it, loss=1.8310, reward=-0.200, success=0.00%, step=20]
+
+[2025-11-10 05:23:21] Step 20: Loss=1.8310, Reward=-0.200, Success=0.00%
+[2025-11-10 05:23:21] 
+==================================================
+[2025-11-10 05:23:21] Running evaluation at step 20...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for "color 3t34 hair loss treatment under $50
+Explore website offers like Amazon, Walmart, and drugstores for deals on prescription-st'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[ESC] Return the search results.
+
+None of the products meet your criteria. [SEP]
+Task: Back to Search
+
+Can you please show me hair loss'
+    Parsed Action: 'back'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[ESC] return null Page 2 (Total results: 0) [ESC] return null Page 3 (Total results: 0) [ESC'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, generate a relevant'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", 'back', "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): 'for "x-x" size t-shirts with long sleeves for $9.99
+Search for "x-xx" size t-shirts with long sleeves for'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, suggest an appropriate'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, suggest a suitable'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, generate a relevant'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Back to Search
+
+Please provide a list of'
+    Parsed Action: 'back'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", 'back']
+  ================================================================================
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:16,  3.19s/it][A
+
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 dollars
+
+Instruction
+    Model Output (raw): 'for men's burgundy memory foam sneakers under $75.00.
+
+These are the results:
+
+[$69.00 - "BROOK'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:13,  3.20s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for HDMI cables that are 75 feet in length and have a gold-plated connector.
+Compare prices from different sellers and look for any discounts or promotions.'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[ESC] Return to search
+
+It seems like there might be an issue with the search parameters or data availability. Typically, high-speed HDMI cables of 7'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+
+Sure, I can help you with that. Could you please specify the brand or any particular model you're interested in? Also, are there any'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[Skip]
+
+Sure, I can help you find some options! Please let me know if there are any specific brands or features you prefer. Otherwise, I'll'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:10,  3.20s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spandex with color: b
+    Model Output (raw): 'for "x-x women's short-sleeve button-up shirts" that are priced around $15.00.
+
+Search for "x-xx women'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:07,  3.20s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:04,  3.21s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<01:00,  3.20s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:22<00:57,  3.20s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:25<00:54,  3.22s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:28<00:51,  3.21s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:32<00:48,  3.21s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:35<00:45,  3.22s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:38<00:41,  3.22s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:41<00:38,  3.22s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:44<00:35,  3.22s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:48<00:32,  3.23s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:51<00:29,  3.25s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:54<00:25,  3.25s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:58<00:22,  3.25s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:01<00:19,  3.23s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:04<00:16,  3.23s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:07<00:13,  3.26s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:11<00:09,  3.29s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:14<00:06,  3.33s/it][A
+
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 05:24:43] Eval - Success Rate: 0.00%
+[2025-11-10 05:24:43]    Curriculum: Stage 1/3 (25 products, 0.0% success)
+[2025-11-10 05:24:43] ==================================================
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:17<00:03,  3.35s/it][A
+Evaluating: 100%|██████████| 25/25 [01:21<00:00,  3.32s/it][A
+
+Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.
+[1A                                                           [A╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai │
+│ n_webshop_ppo.py:274 in main                                                 │
+│                                                                              │
+│   273 │                                                                      │
+│ ❱ 274 │   result = train.remote(code_tar, config_yaml)                       │
+│   275                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_object.py:304 in wrapped                │
+│                                                                              │
+│   303 │   │   await self.hydrate()                                           │
+│ ❱ 304 │   │   return await method(self, *args, **kwargs)                     │
+│   305                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1741 in remote             │
+│                                                                              │
+│   1740 │   │                                                                 │
+│ ❱ 1741 │   │   return await self._call_function(args, kwargs)                │
+│   1742                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1685 in _call_function     │
+│                                                                              │
+│   1684 │   │                                                                 │
+│ ❱ 1685 │   │   return await invocation.run_function()                        │
+│   1686                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:297 in run_function        │
+│                                                                              │
+│    296 │   │   │   item = await self._get_single_output()                    │
+│ ❱  297 │   │   │   return await _process_result(item.result, item.data_forma │
+│    298                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_utils/function_utils.py:535 in          │
+│ _process_result                                                              │
+│                                                                              │
+│   534 │   │                                                                  │
+│ ❱ 535 │   │   raise RemoteError(result.exception)                            │
+│   536                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError

@@ -1,0 +1,110 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-8q1XCwr1FQDw3gxccIxs54
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_curriculum_multiturn_ppo.py
+└── 🔨 Created function train_curriculum_multiturn_ppo.
+🚀 Starting BC + MultiTurnPPO curriculum on Modal (H100 GPU)...
+Stage 0: SimpleMockWebShop (5 products) - 50 BC + 20 PPO
+Goal: Demonstrate RL works (even 1% improvement is success!)
+Environment: PyTorch 2.1.0 + CUDA 12.1
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+================================================================================
+CURRICULUM TRAINING - 3 STAGES (BC + MultiTurnPPO)
+================================================================================
+
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 79.18 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:14<00:14, 14.69s/it]Downloading shards: 100%|██████████| 2/2 [00:22<00:00, 10.68s/it]Downloading shards: 100%|██████████| 2/2 [00:22<00:00, 11.28s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.34it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.28it/s]
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 948, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 254, in run_input_sync
+    values = io_context.call_function_sync()
+  File "/pkg/modal/_runtime/container_io_manager.py", line 225, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+  File "/root/modal_train_curriculum_multiturn_ppo.py", line 280, in train_curriculum_multiturn_ppo
+    demos_stage0 = env_stage0.get_expert_demos()
+AttributeError: 'SimpleMockWebShop' object has no attribute 'get_expert_demos'
+
+Stopping app - uncaught exception raised locally: AttributeError("'SimpleMockWebShop' object has no attribute 'get_expert_demos'").
+Model loaded: 3.09B parameters
+
+================================================================================
+STAGE 0: SimpleMockWebShop (5 products)
+================================================================================
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai │
+│ n_curriculum_multiturn_ppo.py:365 in main                                    │
+│                                                                              │
+│   364 │   # Run training                                                     │
+│ ❱ 365 │   summary = train_curriculum_multiturn_ppo.remote(code_tar)          │
+│   366                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_object.py:304 in wrapped                │
+│                                                                              │
+│   303 │   │   await self.hydrate()                                           │
+│ ❱ 304 │   │   return await method(self, *args, **kwargs)                     │
+│   305                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1741 in remote             │
+│                                                                              │
+│   1740 │   │                                                                 │
+│ ❱ 1741 │   │   return await self._call_function(args, kwargs)                │
+│   1742                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1685 in _call_function     │
+│                                                                              │
+│   1684 │   │                                                                 │
+│ ❱ 1685 │   │   return await invocation.run_function()                        │
+│   1686                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:297 in run_function        │
+│                                                                              │
+│    296 │   │   │   item = await self._get_single_output()                    │
+│ ❱  297 │   │   │   return await _process_result(item.result, item.data_forma │
+│    298                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_utils/function_utils.py:533 in          │
+│ _process_result                                                              │
+│                                                                              │
+│   532 │   │   │                                                              │
+│ ❱ 533 │   │   │   raise exc_with_hints(exc)                                  │
+│   534                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01K9R5N5HR5XX1P7CK2VDX0FST)...      │
+│                                                                              │
+│ /root/modal_train_curriculum_multiturn_ppo.py:280 in                         │
+│ train_curriculum_multiturn_ppo                                               │
+│                                                                              │
+│ ❱ 280 demos_stage0 = env_stage0.get_expert_demos()                           │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+AttributeError: 'SimpleMockWebShop' object has no attribute 'get_expert_demos'

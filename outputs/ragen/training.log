@@ -1,0 +1,10 @@
+[2025-10-31 23:30:57] Starting RAGEN training...
+[2025-10-31 23:30:57] Config: {'model': {'name': 'Qwen/Qwen2.5-3B', 'ref_model': 'Qwen/Qwen2.5-3B', 'max_length': 512, 'sft_max_length': 1024, 'device': 'cuda'}, 'apo': {'beta': 0.5, 'v_star_samples': 3, 'adaptive_vstar': True, 'learning_rate': 3e-07, 'batch_size': 2, 'gradient_accumulation_steps': 8, 'kl_coef': 0.03, 'use_exp_weights': False, 'adv_clip': 2.0, 'clip_grad_norm': 1.0, 'weighting_scheme': 'normalized_advantage', 'log_intermediate_values': False}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 20, 'eval_every': 10, 'save_every': 10}, 'environment': {'type': 'webshop', 'max_turns': 10, 'reward_shaping': False}, 'data': {'train_size': 20, 'eval_size': 10, 'tasks': ['webshop']}, 'logging': {'use_wandb': False, 'log_every': 5}, 'seed': 42}
+[2025-10-31 23:30:57] Running initial evaluation...
+[2025-10-31 23:40:49] Starting RAGEN training...
+[2025-10-31 23:40:49] Config: {'model': {'name': 'Qwen/Qwen2.5-3B', 'ref_model': 'Qwen/Qwen2.5-3B', 'max_length': 256, 'sft_max_length': 512, 'device': 'cuda'}, 'apo': {'beta': 0.5, 'v_star_samples': 1, 'adaptive_vstar': False, 'learning_rate': 3e-07, 'batch_size': 2, 'gradient_accumulation_steps': 8, 'kl_coef': 0.03, 'use_exp_weights': False, 'adv_clip': 2.0, 'clip_grad_norm': 1.0, 'weighting_scheme': 'normalized_advantage', 'log_intermediate_values': False}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 10, 'eval_every': 999, 'save_every': 999}, 'environment': {'type': 'webshop', 'max_turns': 2, 'reward_shaping': False}, 'data': {'train_size': 4, 'eval_size': 2, 'tasks': ['webshop']}, 'logging': {'use_wandb': False, 'log_every': 5}, 'seed': 42}
+[2025-10-31 23:40:49] ⚡ Skipping initial evaluation (debug mode)
+[2025-10-31 23:40:49] 
+============================================================
+[2025-10-31 23:40:49] Starting Epoch 1/1
+[2025-10-31 23:40:49] ============================================================

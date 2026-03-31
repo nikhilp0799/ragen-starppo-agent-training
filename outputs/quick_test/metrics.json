@@ -1,0 +1,23 @@
+{
+  "train_loss": [
+    10.669544219970703,
+    6.317970275878906
+  ],
+  "train_reward": [
+    0.5,
+    0.4000000059604645
+  ],
+  "train_success_rate": [
+    0.0,
+    0.0
+  ],
+  "train_avg_turns": [
+    2.0,
+    2.0
+  ],
+  "eval_success_rate": [],
+  "steps": [
+    0,
+    1
+  ]
+}

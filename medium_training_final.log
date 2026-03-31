@@ -1,0 +1,1169 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-38FOwQrD8M5s972BmCZ8cb
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_medium.py
+└── 🔨 Created function train.
+📦 Packaging code...
+📦 Packaging data...
+📦 Reading config...
+🚀 Deploying to Modal...
+============================================================
+🤖 RAGEN + MEDIUM WEBSHOP ON H100
+============================================================
+
+📦 Extracting code...
+
+📦 Extracting data...
+
+📥 Installing RAGEN...
+Obtaining file:///root/work
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/work (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+============================================================
+🚀 STARTING TRAINING
+============================================================
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Loading config from /root/work/configs/ragen_medium_webshop.yaml
+Creating Medium WebShop dataloaders...
+Train samples: 100
+Eval samples: 25
+Train samples: 100
+Eval samples: 25
+Loading models...
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:23<00:23, 23.50s/it]Fetching 2 files: 100%|██████████| 2/2 [00:23<00:00, 11.75s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.72s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.91s/it]
+
+Models loaded successfully!
+Initializing environment...
+✓ MediumWebShop environment ready!
+✓ V* cache initialized at ./vstar_cache
+✓ V* caching enabled
+✓ Adaptive V* sampling enabled
+✓ Uncertainty filtering enabled (StarPO-S)
+✓ Multi-turn trainer initialized (max_turns=5)
+[2025-11-09 02:18:14] Starting RAGEN training...
+[2025-11-09 02:18:14] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'apo': {'beta': 0.5, 'v_star_samples': 2, 'adaptive_vstar': True, 'learning_rate': 1e-05, 'batch_size': 4, 'gradient_accumulation_steps': 8, 'kl_coef': 0.02, 'adv_clip': 2.0, 'clip_grad_norm': 1.0, 'weighting_scheme': 'exp', 'adaptive_clip': False}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0, 'use_min_new_tokens': False, 'min_new_tokens': 10}, 'training': {'num_epochs': 4, 'max_steps': 100, 'eval_every': 20, 'save_every': 20}, 'environment': {'type': 'medium', 'max_turns': 5}, 'curriculum': {'enabled': False}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 5}, 'seed': 42, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 30}}
+[2025-11-09 02:18:14] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+================================================================================
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+================================================================================
+
+✓ Loaded 168 expert demonstration examples
+  SFT Step 0/100: Loss=9.0455
+  SFT Step 5/100: Loss=1.7552
+  SFT Step 10/100: Loss=3.9294
+  SFT Step 15/100: Loss=0.6317
+  SFT Step 20/100: Loss=1.0838
+  SFT Step 25/100: Loss=0.9318
+  SFT Step 30/100: Loss=1.5515
+  SFT Step 35/100: Loss=0.7598
+  SFT Step 40/100: Loss=0.4001
+  SFT Step 45/100: Loss=0.4936
+  SFT Step 50/100: Loss=0.5069
+  SFT Step 55/100: Loss=0.1752
+  SFT Step 60/100: Loss=1.0438
+  SFT Step 65/100: Loss=1.0043
+  SFT Step 70/100: Loss=1.0075
+  SFT Step 75/100: Loss=1.2050
+  SFT Step 80/100: Loss=1.8190
+  SFT Step 85/100: Loss=0.2261
+  SFT Step 90/100: Loss=0.5327
+  SFT Step 95/100: Loss=0.7650
+
+✓ Behavior cloning complete! Model learned action format.
+
+[2025-11-09 02:19:00] Running initial evaluation...
+
+ Evaluating on 25 tasks...
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s]
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:27,  3.66s/it]
+[1AEvaluating:   8%|▊         | 2/25 [00:07<01:21,  3.54s/it]
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:15,  3.45s/it]
+[1AEvaluating:  16%|█▌        | 4/25 [00:13<01:12,  3.46s/it]
+[1AEvaluating:  20%|██        | 5/25 [00:17<01:09,  3.46s/it]
+[1AEvaluating:  24%|██▍       | 6/25 [00:20<01:05,  3.43s/it]
+[1AEvaluating:  28%|██▊       | 7/25 [00:24<01:01,  3.43s/it]
+[1AEvaluating:  32%|███▏      | 8/25 [00:27<00:58,  3.43s/it]
+[1AEvaluating:  36%|███▌      | 9/25 [00:31<00:54,  3.42s/it]
+[1AEvaluating:  40%|████      | 10/25 [00:34<00:51,  3.42s/it]
+[1AEvaluating:  44%|████▍     | 11/25 [00:37<00:47,  3.42s/it]
+[1AEvaluating:  48%|████▊     | 12/25 [00:41<00:44,  3.41s/it]
+[1AEvaluating:  52%|█████▏    | 13/25 [00:44<00:40,  3.40s/it]
+[1AEvaluating:  56%|█████▌    | 14/25 [00:48<00:37,  3.41s/it]
+[1AEvaluating:  60%|██████    | 15/25 [00:51<00:34,  3.42s/it]
+[1AEvaluating:  64%|██████▍   | 16/25 [00:55<00:30,  3.44s/it]
+[1AEvaluating:  68%|██████▊   | 17/25 [00:58<00:27,  3.45s/it]
+[1AEvaluating:  72%|███████▏  | 18/25 [01:01<00:24,  3.45s/it]
+[1AEvaluating:  76%|███████▌  | 19/25 [01:05<00:20,  3.47s/it]
+[1AEvaluating:  80%|████████  | 20/25 [01:08<00:17,  3.47s/it]
+[1AEvaluating:  84%|████████▍ | 21/25 [01:12<00:13,  3.48s/it]
+[1AEvaluating:  88%|████████▊ | 22/25 [01:15<00:10,  3.48s/it]
+[1AEvaluating:  92%|█████████▏| 23/25 [01:19<00:06,  3.46s/it]
+[1AEvaluating:  96%|█████████▌| 24/25 [01:22<00:03,  3.42s/it]Evaluating: 100%|██████████| 25/25 [01:26<00:00,  3.41s/it]
+[Eval] Obs: "Task: I'm looking for a backpack\n\nYou are shopping online. Use these commands:\n- search[keywords] - "
+[Eval] Raw: 'click[B07BACKPAK]SHOE88]SHOE8]BALL123]BALL123]BALL123]'  ->  Parsed: 'click[B07BACKPAK]'
+[Eval] Obs: "Task: I'm looking for a coffee maker\n\nYou are shopping online. Use these commands:\n- search[keywords"
+[Eval] Raw: 'buy now[coffee maker]buy now]click[B0COFFEE11]buy now]click[B0COFFEE7]buy now]'  ->  Parsed: 'click[B0COFFEE11]'
+[Eval] Obs: "Task: I'm looking for a phone charger\n\nYou are shopping online. Use these commands:\n- search[keyword"
+[Eval] Raw: 'buy now now]click[B08CHOC789]CHOC789]CHOC789]CHOC789]'  ->  Parsed: 'click[B08CHOC789]'
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 02:20:26] Initial success rate: 0.00%
+[2025-11-09 02:20:26] 
+============================================================
+[2025-11-09 02:20:26] Starting Epoch 1/4
+[2025-11-09 02:20:26] ============================================================
+[1A
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]/root/work/ragen/agent_trainer.py:724: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /pytorch/aten/src/ATen/native/ReduceOps.cpp:1857.)
+  w_std  = float(weights.std().item())
+Epoch 0:   0%|          | 0/100 [00:09<?, ?it/s, loss=2.3300, reward=0.850, success=0.00%, step=0]
+[1AEpoch 0:   1%|          | 1/100 [00:09<15:37,  9.47s/it, loss=2.3300, reward=0.850, success=0.00%, step=0]Epoch 0:   1%|          | 1/100 [00:18<15:37,  9.47s/it, loss=2.1333, reward=0.850, success=0.00%, step=1]
+[1AEpoch 0:   2%|▏         | 2/100 [00:18<15:13,  9.32s/it, loss=2.1333, reward=0.850, success=0.00%, step=1]Epoch 0:   2%|▏         | 2/100 [00:27<15:13,  9.32s/it, loss=2.7731, reward=0.725, success=0.00%, step=2]
+
+============================================================
+🔍 STEP 0 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a water bottle
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07WHITESH]buy now]click[B09HOSE56]buy now]buy now]buy'
+     PARSED: 'click[B07WHITESH]'
+
+    Step 0, Turn 0:
+     Task: find acrylic paint set
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07WHITESH]buy now]click[B09HOSE56]buy now]buy now]buy'
+     Final action: 'click[B07WHITESH]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['click[B07WHITESH]', 'click[B07WHITESHSH]', 'click[B07SHOEHOSE6]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, -0.1]
+     Total reward: -0.500
+  ⚡ Early V* warm-up (step 0) - using 1 sample...
+
+============================================================
+🔍 STEP 0 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a coffee maker
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07COFFEE]buy now]click[B07CHOC78]buy now]buy now]buy '
+     PARSED: 'buy now'
+
+    Step 0, Turn 0:
+     Task: find acrylic paint set
+     Observation: Task: I'm looking for a coffee maker
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07COFFEE]buy now]click[B07CHOC78]buy now]buy now]buy '
+     Final action: 'buy now'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['buy now', 'click[B07WHITESH]', 'click[B07WHITESH]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+   Rewards: [0.85]
+[2025-11-09 02:20:36] Step 0: Loss=2.3300, Reward=0.850, Success=0.00%
+
+============================================================
+🔍 STEP 1 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a phone charger
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07CHOC756]buy now]click[B08SHOECHOC75]buy now]buy now'
+     PARSED: 'click[B07CHOC756]'
+
+    Step 1, Turn 0:
+     Task: find suitcase hardside spinner
+     Observation: Task: I'm looking for a phone charger
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07CHOC756]buy now]click[B08SHOECHOC75]buy now]buy now'
+     Final action: 'click[B07CHOC756]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['click[B07CHOC756]', 'click[B07WHITESH]', 'click[B07HEADSHOE]']
+     Rewards: [-0.1, -0.1, -0.1, 0.05, -0.1]
+     Total reward: -0.350
+  ⚡ Early V* warm-up (step 1) - using 1 sample...
+
+============================================================
+🔍 STEP 1 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07WHITESH56]buy now]buy now]buy now]buy now]buy now]b'
+     PARSED: 'search[click B07WHITESH56]'
+
+    Step 1, Turn 0:
+     Task: find suitcase hardside spinner
+     Observation: Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these ...
+     Raw output: 'click[B07WHITESH56]buy now]buy now]buy now]buy now]buy now]b'
+     Final action: 'search[click B07WHITESH56]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[click B07WHITESH56]', 'click[B07WHITESH56]', 'buy now']
+     Rewards: [0.05, -0.1, -0.1]
+     Total reward: -0.150
+
+============================================================
+🔍 STEP 2 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a laptop stand
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07SHOEHOSE66]buy now]
+search[B08WHITESH55]
+buy now]bu'
+     PARSED: 'search[B08WHITESH55]'
+
+    Step 2, Turn 0:
+     Task: find cotton t-shirt
+     Observation: Task: I'm looking for a laptop stand
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07SHOEHOSE66]buy now]
+search[B08WHITESH55]
+buy now]bu'
+     Final action: 'search[B08WHITESH55]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[B08WHITESH55]', 'search[specific product]', 'click[B08WHITESH]']
+     Rewards: [0.05, 0.05, -0.1, 0.05, 0.05]
+     Total reward: 0.100
+  ⚡ Early V* warm-up (step 2) - using 1 sample...
+
+============================================================
+🔍 STEP 2 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a laptop stand
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07SHOEHOSE68]
+buy now now]buy now now]buy now now]buy'
+     PARSED: 'click[B07SHOEHOSE6]'
+
+    Step 2, Turn 0:
+     Task: find cotton t-shirt
+     Observation: Task: I'm looking for a laptop stand
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07SHOEHOSE68]
+buy now now]buy now now]buy now now]buy'
+     Final action: 'click[B07SHOEHOSE6]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07SHOEHOSE6]', 'buy now', 'click[B07WHITESH]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+
+============================================================
+🔍 STEP 3 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07YOGA]
+buy now]buy now]buy now56]buy now]buy now]buy'
+     PARSED: 'buy now'
+
+    Step 3, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07YOGA]
+buy now]buy now]buy now56]buy now]buy now]buy'
+     Final action: 'buy now'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['buy now', 'click[B07SHOEHOSE5]', 'click[B07WHITESH]']
+     Rewards: [-0.1, -0.1, -0.1, -0.1, 0.1]
+     Total reward: -0.300
+  ⚡ Early V* warm-up (step 3) - using 1 sample...
+
+============================================================
+🔍 STEP 3 - FULL PROMPT TO MODEL
+============================================================
+[1AEpoch 0:   3%|▎         | 3/100 [00:27<14:52,  9.20s/it, loss=2.7731, reward=0.725, success=0.00%, step=2]Epoch 0:   3%|▎         | 3/100 [00:36<14:52,  9.20s/it, loss=2.5685, reward=0.767, success=0.00%, step=3]
+[1AEpoch 0:   4%|▍         | 4/100 [00:36<14:39,  9.16s/it, loss=2.5685, reward=0.767, success=0.00%, step=3]Epoch 0:   4%|▍         | 4/100 [00:45<14:39,  9.16s/it, loss=2.3880, reward=0.788, success=0.00%, step=4]
+[1AEpoch 0:   5%|▌         | 5/100 [00:45<14:27,  9.13s/it, loss=2.3880, reward=0.788, success=0.00%, step=4]Epoch 0:   5%|▌         | 5/100 [00:55<14:27,  9.13s/it, loss=2.1970, reward=0.750, success=0.00%, step=5]
+[1AEpoch 0:   6%|▌         | 6/100 [00:55<14:19,  9.15s/it, loss=2.1970, reward=0.750, success=0.00%, step=5]Epoch 0:   6%|▌         | 6/100 [01:04<14:19,  9.15s/it, loss=1.7952, reward=0.850, success=0.00%, step=6]
+[1AEpoch 0:   7%|▋         | 7/100 [01:04<14:07,  9.11s/it, loss=1.7952, reward=0.850, success=0.00%, step=6]Epoch 0:   7%|▋         | 7/100 [01:13<14:07,  9.11s/it, loss=1.5602, reward=0.750, success=0.00%, step=7]
+[1AEpoch 0:   8%|▊         | 8/100 [01:13<13:55,  9.08s/it, loss=1.5602, reward=0.750, success=0.00%, step=7]Epoch 0:   8%|▊         | 8/100 [01:22<13:55,  9.08s/it, loss=1.5817, reward=0.800, success=0.00%, step=8]
+[1AEpoch 0:   9%|▉         | 9/100 [01:22<13:48,  9.10s/it, loss=1.5817, reward=0.800, success=0.00%, step=8]Task: I'm looking for a water bottle
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07WHITESHSH]
+buy now]buy now]buy now]buy now]buy now]'
+     PARSED: 'click[B07WHITESHSH]'
+
+    Step 3, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07WHITESHSH]
+buy now]buy now]buy now]buy now]buy now]'
+     Final action: 'click[B07WHITESHSH]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07WHITESHSH]', 'click[B07SHOEHOSE6]', 'click[B07WHITESH56]']
+     Rewards: [-0.1, -0.1, -0.1]
+     Total reward: -0.300
+     RAW: 'click[B07WHITESH]buy now]
+search[B08SHOE7]buy now]buy now]bu'
+     PARSED: 'search[B08SHOE7]'
+
+    Step 4, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a laptop stand
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07WHITESH]buy now]
+search[B08SHOE7]buy now]buy now]bu'
+     Final action: 'search[B08SHOE7]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[B08SHOE7]', 'search[click B07SHOEHOSE76]', 'search[click B07WHITESH]']
+     Rewards: [0.05, 0.05, 0.05, -0.1, -0.1]
+     Total reward: -0.050
+  ⚡ Early V* warm-up (step 4) - using 1 sample...
+     RAW: 'buy now]click[B07WHITESH]
+search[B07SHOEHOSE66]BUY NOWSHOEHE'
+     PARSED: 'search[B07SHOEHOSE66]'
+
+    Step 4, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these ...
+     Raw output: 'buy now]click[B07WHITESH]
+search[B07SHOEHOSE66]BUY NOWSHOEHE'
+     Final action: 'search[B07SHOEHOSE66]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[B07SHOEHOSE66]', 'search[keywordsclick B07WHITES...', 'click[B07WHITESH]']
+     Rewards: [0.05, 0.05, -0.1]
+     Total reward: 0.000
+Step 5: Loss=1.8464 (KL=-0.0353), Reward=0.850, Success=0.00%
+     RAW: 'click[B07WHITESH]
+buy now]click[B05CHOC7]
+search[B08WHITESHS'
+     PARSED: 'search[B08WHITESHSH]'
+
+    Step 5, Turn 0:
+     Task: find diaper bag large
+     Observation: Task: I'm looking for a phone charger
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07WHITESH]
+buy now]click[B05CHOC7]
+search[B08WHITESHS'
+     Final action: 'search[B08WHITESHSH]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[B08WHITESHSH]', 'search[click B07SHOEHOSE7]', 'search[B07WHITESH]']
+     Rewards: [0.05, 0.05, 0.05, 0.05, -0.1]
+     Total reward: 0.100
+  ⚡ Early V* warm-up (step 5) - using 1 sample...
+     RAW: 'buy nowclick[B07YOGA56]
+search[yoga mat]
+
+
+click[B08SHOEHOSE'
+     PARSED: 'search[yoga mat]'
+
+    Step 5, Turn 0:
+     Task: find diaper bag large
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'buy nowclick[B07YOGA56]
+search[yoga mat]
+
+
+click[B08SHOEHOSE'
+     Final action: 'search[yoga mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[yoga mat]', 'search[yoga mat]', 'search[cotton headphones]']
+     Rewards: [0.4, -0.1, -0.1]
+     Total reward: 0.200
+   Rewards: [0.6]
+[2025-11-09 02:21:22] Step 5: Loss=2.1970, Reward=0.750, Success=0.00%
+
+    Step 6, Turn 0:
+     Task: find coffee maker black
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07WHITESH]
+buy now]buy now]
+click[B07WHITESHSH156]
+se'
+     Final action: 'search[click B08WHITESHSH156]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[click B08WHITESHSH156]', 'search[B07WHITESHSH]', 'search[Cotton headphones]']
+     Rewards: [0.05, 0.05, 0.1, 0.1, 0.05]
+     Total reward: 0.350
+  ⚡ Early V* warm-up (step 6) - using 1 sample...
+
+    Step 6, Turn 0:
+     Task: find coffee maker black
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07WHITESH]
+buy now[makeup matyhical]buy now]buy now[y'
+     Final action: 'click[B07WHITESH]'
+     Valid format: True
+     Env reward: -0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['click[B07WHITESH]', 'search[CottonHeadPhones]', 'search[keywords]']
+     Rewards: [-0.1, 0.05, 0.05]
+     Total reward: 0.000
+
+    Step 7, Turn 0:
+     Task: find baby bottles bpa free
+     Observation: Task: I'm looking for a backpack
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07SHOEHOSE56]
+buy now]buy now]click[B07WHITESHSH]
+buy'
+     Final action: 'search[cotton headphones]'
+     Valid format: True
+     Env reward: 0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[cotton headphones]', 'search[b08WHITESHSH]', 'search[click B06WHITESHSH]']
+     Rewards: [0.1, 0.05, 0.05, -0.1, 0.05]
+     Total reward: 0.150
+  ⚡ Early V* warm-up (step 7) - using 1 sample...
+
+    Step 7, Turn 0:
+     Task: find baby bottles bpa free
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07WHITESH]
+buy now[yoga mat]click[B07SHOEHOSE66]
+sear'
+     Final action: 'search[cotton headphones mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[cotton headphones mat]', 'search[buy nowSHOEHOSE777]', 'search[cotton headphones]']
+     Rewards: [0.4, -0.1, -0.1]
+     Total reward: 0.200
+
+    Step 8, Turn 0:
+     Task: find iphone charging cable
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07WHITESHSH]
+buy now[click[B06WHITESHSH756]WHITESHSH]'
+     Final action: 'search[cotton headphones]'
+     Valid format: True
+     Env reward: 0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[cotton headphones]', 'search[click B07WHITESHSH]', 'search[b08WHITESHSH18]']
+     Rewards: [0.1, 0.05, 0.05, 0.1, 0.1]
+     Total reward: 0.400
+  ⚡ Early V* warm-up (step 8) - using 1 sample...
+
+    Step 8, Turn 0:
+     Task: find iphone charging cable
+     Observation: Task: I'm looking for a coffee maker
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07WHITESH]
+buy now coffee beans black headphones]
+sea'
+     Final action: 'search[cotton headphones]'
+     Valid format: True
+     Env reward: 0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[cotton headphones]', 'search[buy now]', 'search[b06WHITESHSH]']
+     Rewards: [0.1, 0.05, 0.05]
+     Total reward: 0.200
+
+    Step 9, Turn 0:
+     Task: find resistance bands workout
+     Observation: Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these ...
+     Raw output: 'click[B07WHITESHSH]
+search[cotton headphones]buy now]
+search'
+     Final action: 'search[cotton headphones]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[cotton headphones]', 'search[cotton headphones blue ...', 'search[Cotton headphones68]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.1]
+     Total reward: 0.000
+  ⚡ Early V* warm-up (step 9) - using 1 sample...
+Epoch 0:   9%|▉         | 9/100 [01:31<13:48,  9.10s/it, loss=1.6012, reward=0.725, success=0.00%, step=9]
+[1AEpoch 0:  10%|█         | 10/100 [01:31<13:41,  9.12s/it, loss=1.6012, reward=0.725, success=0.00%, step=9]Epoch 0:  10%|█         | 10/100 [01:48<13:41,  9.12s/it, loss=1.6522, reward=0.770, success=0.00%, step=10]
+[1AEpoch 0:  11%|█         | 11/100 [01:48<17:06, 11.54s/it, loss=1.6522, reward=0.770, success=0.00%, step=10]Epoch 0:  11%|█         | 11/100 [01:54<17:06, 11.54s/it, loss=1.3216, reward=0.800, success=0.00%, step=11]
+[1AEpoch 0:  12%|█▏        | 12/100 [01:54<14:22,  9.80s/it, loss=1.3216, reward=0.800, success=0.00%, step=11]Epoch 0:  12%|█▏        | 12/100 [02:11<14:22,  9.80s/it, loss=1.2536, reward=0.800, success=0.00%, step=12]
+[1AEpoch 0:  13%|█▎        | 13/100 [02:11<17:20, 11.96s/it, loss=1.2536, reward=0.800, success=0.00%, step=12]Epoch 0:  13%|█▎        | 13/100 [02:28<17:20, 11.96s/it, loss=1.2853, reward=0.833, success=0.00%, step=13]
+[1AEpoch 0:  14%|█▍        | 14/100 [02:28<19:15, 13.44s/it, loss=1.2853, reward=0.833, success=0.00%, step=13]Epoch 0:  14%|█▍        | 14/100 [02:45<19:15, 13.44s/it, loss=1.2794, reward=0.825, success=100.00%, step=14]
+[1AEpoch 0:  15%|█▌        | 15/100 [02:45<20:33, 14.51s/it, loss=1.2794, reward=0.825, success=100.00%, step=14]Epoch 0:  15%|█▌        | 15/100 [03:01<20:33, 14.51s/it, loss=1.1617, reward=0.840, success=0.00%, step=15]
+[1AEpoch 0:  16%|█▌        | 16/100 [03:01<21:14, 15.18s/it, loss=1.1617, reward=0.840, success=0.00%, step=15]Epoch 0:  16%|█▌        | 16/100 [03:18<21:14, 15.18s/it, loss=0.3640, reward=0.850, success=0.00%, step=16]
+[1AEpoch 0:  17%|█▋        | 17/100 [03:18<21:48, 15.77s/it, loss=0.3640, reward=0.850, success=0.00%, step=16]Epoch 0:  17%|█▋        | 17/100 [03:38<21:48, 15.77s/it, loss=0.2729, reward=0.875, success=0.00%, step=17]
+[1AEpoch 0:  18%|█▊        | 18/100 [03:38<22:55, 16.78s/it, loss=0.2729, reward=0.875, success=0.00%, step=17]Epoch 0:  18%|█▊        | 18/100 [03:44<22:55, 16.78s/it, loss=0.2589, reward=0.867, success=0.00%, step=18]
+[1AEpoch 0:  19%|█▉        | 19/100 [03:44<18:19, 13.58s/it, loss=0.2589, reward=0.867, success=0.00%, step=18]Epoch 0:  19%|█▉        | 19/100 [04:02<18:19, 13.58s/it, loss=0.3073, reward=0.863, success=0.00%, step=19]
+[1AEpoch 0:  20%|██        | 20/100 [04:02<20:02, 15.03s/it, loss=0.3073, reward=0.863, success=0.00%, step=19]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+
+[1AEpoch 0:  20%|██        | 20/100 [04:08<20:02, 15.03s/it, loss=0.2458, reward=0.690, success=0.00%, step=20]
+
+
+    Step 9, Turn 0:
+     Task: find resistance bands workout
+     Observation: Task: I'm looking for a running shoes
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07SHOEHOSE65]
+buy now SHOEHOSE7SHOEHOSE7SHOEHOSE7WHIT'
+     Final action: 'search[running shoes7SHOEHOSE]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[running shoes7SHOEHOSE]', 'search[click B07WHITESHSH]', 'search[cotton headphones]']
+     Rewards: [0.4, -0.1, -0.1]
+     Total reward: 0.200
+Step 10: Loss=1.6597 (KL=0.0004), Reward=0.500, Success=0.00%
+
+    Step 10, Turn 0:
+     Task: find protein powder chocolate
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'search[youtube video56]
+buy nowclick[B07WHITESHSH789Y],
+sear'
+     Final action: 'search[youtube video56]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[youtube video56]', 'search[Cotton headphones blue]', 'search[cotton headphones black...']
+     Rewards: [0.05, 0.1, 0.1, 0.1, 0.1]
+     Total reward: 0.450
+  Computing V* for 1 prompts (2 samples each)...
+
+    Step 10, Turn 0:
+     Task: find protein powder chocolate
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07WHITESHSH]
+search[ybuy now]click[B05WHITESHSH]
+sear'
+     Final action: 'search[ybuy now]'
+     Valid format: True
+     Env reward: 0.050
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[ybuy now]', 'search[b07WHITESHSH]', 'search[cotton headphones blueh...']
+     Rewards: [0.05, 0.05, 0.1, 0.1, 0.05]
+     Total reward: 0.350
+
+    Step 10, Turn 0:
+     Task: find protein powder chocolate
+     Observation: Task: I'm looking for a phone charger
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07WHITESHSH]
+search[cotton headphones]
+buy nowclick[B'
+     Final action: 'search[cotton headphones]'
+     Valid format: True
+     Env reward: 0.100
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[cotton headphones]', 'search[cotton headphones]', 'search[cotton headphones]']
+     Rewards: [0.1, 0.1, 0.1, 0.1, 0.1]
+     Total reward: 0.500
+   Rewards: [0.95]
+[2025-11-09 02:22:15] Step 10: Loss=1.6522, Reward=0.770, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+Step 15: Loss=1.2619 (KL=-0.0253), Reward=0.800, Success=100.00%
+  Computing V* for 1 prompts (2 samples each)...
+   Rewards: [0.9]
+[2025-11-09 02:23:28] Step 15: Loss=1.1617, Reward=0.840, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+  Computing V* for 1 prompts (2 samples each)...
+Step 20: Loss=0.4525 (KL=-0.2258), Reward=0.850, Success=0.00%
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+[2025-11-09 02:24:35] Step 20: Loss=0.2458, Reward=0.690, Success=0.00%
+[2025-11-09 02:24:35] 
+==================================================
+[2025-11-09 02:24:35] Running evaluation at step 20...
+
+ Evaluating on 25 tasks...
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:33,  3.89s/it][A
+
+[1AEvaluating:   8%|▊         | 2/25 [00:07<01:31,  3.99s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:11<01:26,  3.92s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:15<01:21,  3.88s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:19<01:18,  3.91s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:23<01:14,  3.94s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:27<01:12,  4.01s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:31<01:07,  3.98s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:35<01:03,  3.97s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:39<00:58,  3.92s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:43<00:54,  3.89s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:47<00:50,  3.89s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:50<00:46,  3.84s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:54<00:41,  3.80s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:58<00:37,  3.76s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [01:01<00:33,  3.77s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [01:05<00:30,  3.78s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [01:09<00:26,  3.78s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:13<00:22,  3.77s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:17<00:19,  3.84s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:21<00:15,  3.82s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:24<00:11,  3.83s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:28<00:07,  3.79s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:32<00:03,  3.74s/it][A
+Evaluating: 100%|██████████| 25/25 [01:35<00:00,  3.72s/it][A
+
+[1A                                                           [A
+[1AEpoch 0:  21%|██        | 21/100 [06:57<1:22:58, 63.02s/it, loss=0.2458, reward=0.690, success=0.00%, step=20]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  21%|██        | 21/100 [07:03<1:22:58, 63.02s/it, loss=0.0000, reward=0.000, success=0.00%, step=21]
+[1AEpoch 0:  22%|██▏       | 22/100 [07:03<59:28, 45.75s/it, loss=0.0000, reward=0.000, success=0.00%, step=21]  Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  22%|██▏       | 22/100 [07:08<59:28, 45.75s/it, loss=0.0000, reward=0.000, success=0.00%, step=22]
+[1AEpoch 0:  23%|██▎       | 23/100 [07:08<43:14, 33.70s/it, loss=0.0000, reward=0.000, success=0.00%, step=22]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  23%|██▎       | 23/100 [07:14<43:14, 33.70s/it, loss=0.0000, reward=0.000, success=0.00%, step=23]
+[1AEpoch 0:  24%|██▍       | 24/100 [07:14<32:01, 25.28s/it, loss=0.0000, reward=0.000, success=0.00%, step=23]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  24%|██▍       | 24/100 [07:19<32:01, 25.28s/it, loss=0.0000, reward=0.000, success=0.00%, step=24]
+[1AEpoch 0:  25%|██▌       | 25/100 [07:19<24:14, 19.39s/it, loss=0.0000, reward=0.000, success=0.00%, step=24]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+
+[1AEpoch 0:  25%|██▌       | 25/100 [07:25<24:14, 19.39s/it, loss=0.0000, reward=0.000, success=0.00%, step=25]
+[1AEpoch 0:  26%|██▌       | 26/100 [07:25<18:53, 15.31s/it, loss=0.0000, reward=0.000, success=0.00%, step=25]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  26%|██▌       | 26/100 [07:31<18:53, 15.31s/it, loss=0.0000, reward=0.000, success=0.00%, step=26]
+[1AEpoch 0:  27%|██▋       | 27/100 [07:31<15:08, 12.45s/it, loss=0.0000, reward=0.000, success=0.00%, step=26]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  27%|██▋       | 27/100 [07:37<15:08, 12.45s/it, loss=0.0000, reward=0.000, success=0.00%, step=27]
+[1AEpoch 0:  28%|██▊       | 28/100 [07:37<12:32, 10.45s/it, loss=0.0000, reward=0.000, success=0.00%, step=27]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  28%|██▊       | 28/100 [07:43<12:32, 10.45s/it, loss=0.0000, reward=0.000, success=0.00%, step=28]
+[1AEpoch 0:  29%|██▉       | 29/100 [07:43<10:58,  9.27s/it, loss=0.0000, reward=0.000, success=0.00%, step=28]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  29%|██▉       | 29/100 [07:50<10:58,  9.27s/it, loss=0.0000, reward=0.000, success=0.00%, step=29]
+[1AEpoch 0:  30%|███       | 30/100 [07:50<09:59,  8.56s/it, loss=0.0000, reward=0.000, success=0.00%, step=29]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+
+[1AEpoch 0:  30%|███       | 30/100 [07:56<09:59,  8.56s/it, loss=0.0000, reward=0.000, success=0.00%, step=30]
+[1AEpoch 0:  31%|███       | 31/100 [07:56<09:01,  7.86s/it, loss=0.0000, reward=0.000, success=0.00%, step=30]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  31%|███       | 31/100 [08:02<09:01,  7.86s/it, loss=0.0000, reward=0.000, success=0.00%, step=31]
+[1AEpoch 0:  32%|███▏      | 32/100 [08:02<08:01,  7.07s/it, loss=0.0000, reward=0.000, success=0.00%, step=31]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  32%|███▏      | 32/100 [08:07<08:01,  7.07s/it, loss=0.0000, reward=0.000, success=0.00%, step=32]
+[1AEpoch 0:  33%|███▎      | 33/100 [08:07<07:24,  6.63s/it, loss=0.0000, reward=0.000, success=0.00%, step=32]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  33%|███▎      | 33/100 [08:12<07:24,  6.63s/it, loss=0.0000, reward=0.000, success=0.00%, step=33]
+[1AEpoch 0:  34%|███▍      | 34/100 [08:12<06:47,  6.18s/it, loss=0.0000, reward=0.000, success=0.00%, step=33]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  34%|███▍      | 34/100 [08:18<06:47,  6.18s/it, loss=0.0000, reward=0.000, success=0.00%, step=34]
+[1AEpoch 0:  35%|███▌      | 35/100 [08:18<06:22,  5.88s/it, loss=0.0000, reward=0.000, success=0.00%, step=34]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  35%|███▌      | 35/100 [08:23<06:22,  5.88s/it, loss=0.0000, reward=0.000, success=0.00%, step=35]
+[1AEpoch 0:  36%|███▌      | 36/100 [08:23<06:04,  5.70s/it, loss=0.0000, reward=0.000, success=0.00%, step=35]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  36%|███▌      | 36/100 [08:28<06:04,  5.70s/it, loss=0.0000, reward=0.000, success=0.00%, step=36]
+[1AEpoch 0:  37%|███▋      | 37/100 [08:28<05:55,  5.64s/it, loss=0.0000, reward=0.000, success=0.00%, step=36]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  37%|███▋      | 37/100 [08:34<05:55,  5.64s/it, loss=0.0000, reward=0.000, success=0.00%, step=37]
+[1AEpoch 0:  38%|███▊      | 38/100 [08:34<05:45,  5.58s/it, loss=0.0000, reward=0.000, success=0.00%, step=37]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  38%|███▊      | 38/100 [08:39<05:45,  5.58s/it, loss=0.0000, reward=0.000, success=0.00%, step=38]
+[1AEpoch 0:  39%|███▉      | 39/100 [08:39<05:39,  5.56s/it, loss=0.0000, reward=0.000, success=0.00%, step=38]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  39%|███▉      | 39/100 [08:45<05:39,  5.56s/it, loss=0.0000, reward=0.000, success=0.00%, step=39]
+[1AEpoch 0:  40%|████      | 40/100 [08:45<05:33,  5.55s/it, loss=0.0000, reward=0.000, success=0.00%, step=39]Traceback (most recent call last):
+  File "/root/work/ragen/agent_trainer.py", line 595, in train_step_multiturn
+    f"({filter_stats['keep_ratio']*100:.0f}%) high-variance prompts")
+KeyError: 'keep_ratio'
+Epoch 0:  40%|████      | 40/100 [08:50<05:33,  5.55s/it, loss=0.0000, reward=0.000, success=0.00%, step=40]
+
+[Eval] Obs: "Task: I'm looking for a desk lamp\n\nYou are shopping online. Use these commands:\n- search[keywords] -"
+[Eval] Raw: 'search[cotton headphones]buy now]search[cotton headphones]buy now]\nsearch[cotton headphones]buy now]search[cotton headphones]buy now]'  ->  Parsed: 'search[cotton headphones]'
+[Eval] Obs: "Task: I'm looking for a desk lamp\n\nYou are shopping online. Use these commands:\n- search[keywords] -"
+[Eval] Raw: 'search[cotton headphones]buy now]\nsearch[cotton headphones]buy now]\nsearch[cotton headphones]search[cotton headphones]buy now]search[cotton'  ->  Parsed: 'search[cotton headphones]'
+[Eval] Obs: "Task: I'm looking for a laptop stand\n\nYou are shopping online. Use these commands:\n- search[keywords"
+[Eval] Raw: 'buy now]click[B07WHITESHSH]\nsearch[cotton headphones]\nsearch[cotton headphones]\nsearch[cotton headphones]search[cotton headphones]'  ->  Parsed: 'search[cotton headphones]'
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 02:26:11] Eval - Success Rate: 0.00%
+[2025-11-09 02:26:11]    Curriculum: Disabled (None products)
+[2025-11-09 02:26:11] ==================================================
+
+Checkpoint saved to /outputs/medium_webshop/checkpoint_20.pt/checkpoint_20.pt
+[2025-11-09 02:27:24] Saved checkpoint to /outputs/medium_webshop/checkpoint_20.pt
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+[2025-11-09 02:27:52] Step 25: Loss=0.0000, Reward=0.000, Success=0.00%
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+[2025-11-09 02:28:23] Step 30: Loss=0.0000, Reward=0.000, Success=0.00%
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+[2025-11-09 02:28:50] Step 35: Loss=0.0000, Reward=0.000, Success=0.00%
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+
+--- Error in train_step_multiturn ---
+KeyError: 'keep_ratio'
+[2025-11-09 02:29:17] Step 40: Loss=0.0000, Reward=0.000, Success=0.00%
+[2025-11-09 02:29:17] 
+==================================================
+[2025-11-09 02:29:17] Running evaluation at step 40...
+
+ Evaluating on 25 tasks...
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:22,  3.44s/it][A
+
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:18,  3.41s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:15,  3.44s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:13<01:11,  3.40s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:07,  3.36s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:20<01:04,  3.39s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:23<01:01,  3.40s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:27<00:58,  3.46s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:30<00:55,  3.45s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:34<00:51,  3.46s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:37<00:48,  3.46s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:41<00:45,  3.46s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:44<00:41,  3.45s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:48<00:38,  3.49s/it][A[modal-client] 2025-11-09T02:30:08+0000 Received a cancellation signal while processing input ('in-01K9K6EPEGMTHYGT4W3P341CED:1762654640596-0',)
+Stopping app - uncaught exception raised locally: RemoteError('Function call was cancelled by user.').
+[modal-client] 2025-11-09T02:30:08+0000 Successfully canceled input ('in-01K9K6EPEGMTHYGT4W3P341CED:1762654640596-0',)
+Runner terminated.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai │
+│ n_medium.py:108 in main                                                      │
+│                                                                              │
+│   107 │   print("🚀 Deploying to Modal...")                                  │
+│ ❱ 108 │   train.remote(code_buffer.getvalue(), data_buffer.getvalue(), confi │
+│   109                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_object.py:304 in wrapped                │
+│                                                                              │
+│   303 │   │   await self.hydrate()                                           │
+│ ❱ 304 │   │   return await method(self, *args, **kwargs)                     │
+│   305                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1741 in remote             │
+│                                                                              │
+│   1740 │   │                                                                 │
+│ ❱ 1741 │   │   return await self._call_function(args, kwargs)                │
+│   1742                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1685 in _call_function     │
+│                                                                              │
+│   1684 │   │                                                                 │
+│ ❱ 1685 │   │   return await invocation.run_function()                        │
+│   1686                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:297 in run_function        │
+│                                                                              │
+│    296 │   │   │   item = await self._get_single_output()                    │
+│ ❱  297 │   │   │   return await _process_result(item.result, item.data_forma │
+│    298                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_utils/function_utils.py:535 in          │
+│ _process_result                                                              │
+│                                                                              │
+│   534 │   │                                                                  │
+│ ❱ 535 │   │   raise RemoteError(result.exception)                            │
+│   536                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError: Function call was cancelled by user.

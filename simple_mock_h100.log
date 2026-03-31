@@ -1,0 +1,171 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-EHvoUbV5agQnG12Pi0XfZa
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_test
+│   _simple_mock.py
+└── 🔨 Created function run_simple_mock_test.
+
+📦 Packaging code...
+✓ Code packaged (229.7 KB)
+
+Starting SimpleMockWebShop BC test on Modal (GPU)...
+
+
+📦 Extracting code...
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+============================================================
+SimpleMockWebShop BC Test on GPU
+============================================================
+
+Using device: cuda
+
+Loading Qwen2.5-3B-Instruct...
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:15<00:15, 15.82s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 11.60s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 12.23s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.15s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.44s/it]
+/usr/local/lib/python3.10/site-packages/torch/cuda/__init__.py:173: UserWarning:
+NVIDIA H100 80GB HBM3 with CUDA capability sm_90 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_70 sm_75 sm_80 sm_86.
+If you want to use the NVIDIA H100 80GB HBM3 GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(incompatible_device_warn.format(device_name, capability, " ".join(arch_list), device_name))
+Environment: 5 products, simple actions
+
+------------------------------------------------------------
+Evaluating BASE model (before training)...
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 948, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 254, in run_input_sync
+    values = io_context.call_function_sync()
+  File "/pkg/modal/_runtime/container_io_manager.py", line 225, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+  File "/root/modal_test_simple_mock.py", line 140, in run_simple_mock_test
+    base_success, base_reward = evaluate_model(num_episodes=10)
+  File "/root/modal_test_simple_mock.py", line 93, in evaluate_model
+    actions = policy.generate([prompt], max_new_tokens=10, temperature=0.7)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1355, in generate
+    and torch.sum(inputs_tensor[:, -1] == generation_config.pad_token_id) > 0
+RuntimeError: CUDA error: no kernel image is available for execution on the device
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+Stopping app - uncaught exception raised locally: RuntimeError('CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n\nHINT: This error usually indicates an outdated CUDA version. Older versions of torch (<=1.12)\ncome with CUDA 10.2 by default. If pinning to an older torch version, you can specify a CUDA version\nmanually, for example:\n-  image.pip_install("torch==1.12.1+cu116", find_links="https://download.pytorch.org/whl/torch_stable.html")\n').
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_test │
+│ _simple_mock.py:255 in main                                                  │
+│                                                                              │
+│   254 │   # Run the test                                                     │
+│ ❱ 255 │   result = run_simple_mock_test.remote(code_tar)                     │
+│   256                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_object.py:304 in wrapped                │
+│                                                                              │
+│   303 │   │   await self.hydrate()                                           │
+│ ❱ 304 │   │   return await method(self, *args, **kwargs)                     │
+│   305                                                                        │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1741 in remote             │
+│                                                                              │
+│   1740 │   │                                                                 │
+│ ❱ 1741 │   │   return await self._call_function(args, kwargs)                │
+│   1742                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:1685 in _call_function     │
+│                                                                              │
+│   1684 │   │                                                                 │
+│ ❱ 1685 │   │   return await invocation.run_function()                        │
+│   1686                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_functions.py:297 in run_function        │
+│                                                                              │
+│    296 │   │   │   item = await self._get_single_output()                    │
+│ ❱  297 │   │   │   return await _process_result(item.result, item.data_forma │
+│    298                                                                       │
+│                                                                              │
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean │
+│ /lib/python3.10/site-packages/modal/_utils/function_utils.py:533 in          │
+│ _process_result                                                              │
+│                                                                              │
+│   532 │   │   │                                                              │
+│ ❱ 533 │   │   │   raise exc_with_hints(exc)                                  │
+│   534                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01K9QJ2CM9TGQ5SXH0MYDVXQJ7)...      │
+│                                                                              │
+│ /root/modal_test_simple_mock.py:140 in run_simple_mock_test                  │
+│                                                                              │
+│ ❱ 140 base_success, base_reward = evaluate_model(num_episodes=10)            │
+│                                                                              │
+│                                                                              │
+│ /root/modal_test_simple_mock.py:93 in evaluate_model                         │
+│                                                                              │
+│ ❱ 93 actions = policy.generate([prompt], max_new_tokens=10, temperature=0.7) │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py:115 in    │
+│ decorate_context                                                             │
+│                                                                              │
+│ ❱ 115 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /root/week_06/tinyzero/models.py:133 in generate                             │
+│                                                                              │
+│ ❱ 133 outputs = self.model.generate(                                         │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py:115 in    │
+│ decorate_context                                                             │
+│                                                                              │
+│ ❱ 115 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.10/site-packages/transformers/generation/utils.py:135 │
+│ 5 in generate                                                                │
+│                                                                              │
+│ ❱ 1355 and torch.sum(inputs_tensor[:, -1] == generation_config.pad_token_id) │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: CUDA error: no kernel image is available for execution on the 
+device
+CUDA kernel errors might be asynchronously reported at some other API call, so 
+the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+HINT: This error usually indicates an outdated CUDA version. Older versions of 
+torch (<=1.12)
+come with CUDA 10.2 by default. If pinning to an older torch version, you can 
+specify a CUDA version
+manually, for example:
+-  image.pip_install("torch==1.12.1+cu116", 
+find_links="https://download.pytorch.org/whl/torch_stable.html")
+

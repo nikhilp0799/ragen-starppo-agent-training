@@ -1,0 +1,26 @@
+[2025-11-08 16:17:24] Starting RAGEN training...
+[2025-11-08 16:17:24] Config: {'apo': {'adaptive_vstar': False, 'adv_clip': 2.0, 'batch_size': 2, 'beta': 0.5, 'clip_grad_norm': 1.0, 'gradient_accumulation_steps': 1, 'kl_coef': 0.02, 'learning_rate': 1e-05, 'v_star_samples': 1, 'weighting_scheme': 'exp'}, 'data': {'eval_size': 2, 'tasks': ['webshop'], 'train_size': 4}, 'environment': {'max_turns': 2, 'num_products': 100, 'type': 'webshop'}, 'logging': {'log_every': 1, 'use_wandb': False}, 'model': {'device': 'cpu', 'max_length': 256, 'name': 'Qwen/Qwen2.5-0.5B-Instruct', 'ref_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'sft_max_length': 512}, 'sampling': {'temperature': 0.5, 'top_k': 0, 'top_p': 0.9, 'use_min_new_tokens': False}, 'seed': 42, 'training': {'eval_every': 999, 'max_steps': 10, 'num_epochs': 1, 'save_every': 999}, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 999}}
+[2025-11-08 16:17:24] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-08 16:17:24] 
+============================================================
+[2025-11-08 16:17:24] Starting Epoch 1/1
+[2025-11-08 16:17:24] ============================================================
+[2025-11-08 16:22:42] Starting RAGEN training...
+[2025-11-08 16:22:42] Config: {'apo': {'adaptive_vstar': False, 'adv_clip': 2.0, 'batch_size': 2, 'beta': 0.5, 'clip_grad_norm': 1.0, 'gradient_accumulation_steps': 1, 'kl_coef': 0.02, 'learning_rate': 1e-05, 'v_star_samples': 1, 'weighting_scheme': 'exp'}, 'data': {'eval_size': 2, 'tasks': ['webshop'], 'train_size': 4}, 'environment': {'max_turns': 2, 'num_products': 100, 'type': 'webshop'}, 'logging': {'log_every': 1, 'use_wandb': False}, 'model': {'device': 'cpu', 'max_length': 256, 'name': 'Qwen/Qwen2.5-0.5B-Instruct', 'ref_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'sft_max_length': 512}, 'sampling': {'temperature': 0.5, 'top_k': 0, 'top_p': 0.9, 'use_min_new_tokens': False}, 'seed': 42, 'training': {'eval_every': 999, 'max_steps': 10, 'num_epochs': 1, 'save_every': 999}, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 999}}
+[2025-11-08 16:22:42] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-08 16:22:42] 
+============================================================
+[2025-11-08 16:22:42] Starting Epoch 1/1
+[2025-11-08 16:22:42] ============================================================
+[2025-11-08 16:22:55] Step 0: Loss=10.6695, Reward=0.500, Success=0.00%
+[2025-11-08 16:23:03] Step 1: Loss=6.3180, Reward=0.400, Success=0.00%
+[2025-11-08 16:23:03] 
+============================================================
+[2025-11-08 16:23:03] Running final evaluation...
+[2025-11-08 16:23:08] 
+============================================================
+[2025-11-08 16:23:08] TRAINING COMPLETE!
+[2025-11-08 16:23:08] Initial success rate: 0.00%
+[2025-11-08 16:23:08] Final success rate: 0.00%
+[2025-11-08 16:23:08] Best success rate: 0.00%
+[2025-11-08 16:23:08] ============================================================

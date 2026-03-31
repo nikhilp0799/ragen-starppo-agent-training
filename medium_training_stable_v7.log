@@ -1,0 +1,1011 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-KV6g4RAVIDUHHl5NUUoJaA
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_medium.py
+└── 🔨 Created function train.
+📦 Packaging code...
+📦 Packaging data...
+📦 Reading config...
+🚀 Deploying to Modal...
+============================================================
+🤖 RAGEN + MEDIUM WEBSHOP ON H100
+============================================================
+
+📦 Extracting code...
+
+📦 Extracting data...
+
+📥 Installing RAGEN...
+Obtaining file:///root/work
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/work (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+============================================================
+🚀 STARTING TRAINING
+============================================================
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Loading config from /root/work/configs/ragen_medium_webshop.yaml
+Creating Medium WebShop dataloaders...
+Train samples: 100
+Eval samples: 25
+Train samples: 100
+Eval samples: 25
+Loading models...
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:23<00:23, 23.21s/it]Fetching 2 files: 100%|██████████| 2/2 [00:23<00:00, 11.60s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.22s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+
+Models loaded successfully!
+Initializing environment...
+✓ MediumWebShop environment ready!
+✓ V* cache initialized at ./vstar_cache
+✓ V* caching enabled
+✓ Adaptive V* sampling enabled
+✓ Uncertainty filtering enabled (StarPO-S)
+✓ Multi-turn trainer initialized (max_turns=5)
+[2025-11-09 06:24:33] Starting RAGEN training...
+[2025-11-09 06:24:33] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'apo': {'beta': 0.5, 'v_star_samples': 2, 'adaptive_vstar': True, 'learning_rate': 3e-06, 'batch_size': 4, 'gradient_accumulation_steps': 8, 'kl_coef': 0.1, 'adv_clip': 1.0, 'clip_grad_norm': 0.5, 'weighting_scheme': 'exp', 'adaptive_clip': False}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0, 'use_min_new_tokens': False, 'min_new_tokens': 10}, 'training': {'num_epochs': 4, 'max_steps': 100, 'eval_every': 20, 'save_every': 20}, 'environment': {'type': 'medium', 'max_turns': 5}, 'curriculum': {'enabled': False}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 5}, 'seed': 42, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 30}}
+[2025-11-09 06:24:33] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+================================================================================
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+================================================================================
+
+✓ Loaded 168 expert demonstration examples
+  SFT Step 0/100: Loss=9.0455
+  SFT Step 5/100: Loss=0.6120
+  SFT Step 10/100: Loss=0.7020
+  SFT Step 15/100: Loss=0.3987
+  SFT Step 20/100: Loss=0.4437
+  SFT Step 25/100: Loss=0.2326
+  SFT Step 30/100: Loss=0.4437
+  SFT Step 35/100: Loss=0.5712
+  SFT Step 40/100: Loss=0.0151
+  SFT Step 45/100: Loss=0.2308
+  SFT Step 50/100: Loss=0.0689
+  SFT Step 55/100: Loss=0.0447
+  SFT Step 60/100: Loss=0.8657
+  SFT Step 65/100: Loss=0.1491
+  SFT Step 70/100: Loss=0.6975
+  SFT Step 75/100: Loss=0.0588
+  SFT Step 80/100: Loss=0.4029
+  SFT Step 85/100: Loss=0.0148
+  SFT Step 90/100: Loss=0.0029
+  SFT Step 95/100: Loss=1.0686
+
+✓ Behavior cloning complete! Model learned action format.
+
+[2025-11-09 06:25:17] Running initial evaluation...
+
+ Evaluating on 25 tasks...
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s]
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:19,  3.33s/it]
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:14,  3.25s/it]
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:11,  3.24s/it]
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:07,  3.20s/it]
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:03,  3.17s/it]
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<00:59,  3.14s/it]
+[1AEvaluating:  28%|██▊       | 7/25 [00:22<00:56,  3.14s/it]
+[1AEvaluating:  32%|███▏      | 8/25 [00:25<00:53,  3.14s/it]
+[1AEvaluating:  36%|███▌      | 9/25 [00:28<00:50,  3.14s/it]
+[1AEvaluating:  40%|████      | 10/25 [00:31<00:47,  3.14s/it]
+[1AEvaluating:  44%|████▍     | 11/25 [00:34<00:43,  3.13s/it]
+[1AEvaluating:  48%|████▊     | 12/25 [00:37<00:40,  3.14s/it]
+[1AEvaluating:  52%|█████▏    | 13/25 [00:41<00:37,  3.14s/it]
+[1AEvaluating:  56%|█████▌    | 14/25 [00:44<00:34,  3.14s/it]
+[1AEvaluating:  60%|██████    | 15/25 [00:47<00:31,  3.13s/it]
+[1AEvaluating:  64%|██████▍   | 16/25 [00:50<00:28,  3.13s/it]
+[1AEvaluating:  68%|██████▊   | 17/25 [00:53<00:25,  3.13s/it]
+[1AEvaluating:  72%|███████▏  | 18/25 [00:56<00:21,  3.13s/it]
+[1AEvaluating:  76%|███████▌  | 19/25 [00:59<00:18,  3.13s/it]
+[1AEvaluating:  80%|████████  | 20/25 [01:02<00:15,  3.13s/it]
+[1AEvaluating:  84%|████████▍ | 21/25 [01:06<00:12,  3.13s/it]
+[1AEvaluating:  88%|████████▊ | 22/25 [01:09<00:09,  3.12s/it]
+[1AEvaluating:  92%|█████████▏| 23/25 [01:12<00:06,  3.12s/it]
+[1AEvaluating:  96%|█████████▌| 24/25 [01:15<00:03,  3.12s/it]Evaluating: 100%|██████████| 25/25 [01:18<00:00,  3.12s/it]
+[Eval] Obs: "Task: I'm looking for a backpack\n\nYou are shopping online. Use these commands:\n- search[keywords] - "
+[Eval] Raw: 'search[keywords[backpaK]]search[keywords[backpaK]]search[backpaK]search[backpaK]click[index]buy'  ->  Parsed: 'search[keywords backpaK]'
+[Eval] Obs: "Task: I'm looking for a coffee maker\n\nYou are shopping online. Use these commands:\n- search[keywords"
+[Eval] Raw: 'search[coffee maker]click[B07COFFEE1]buy now[B07COFFEE1]buy now[B08COFFEE'  ->  Parsed: 'search[coffee maker]'
+[Eval] Obs: "Task: I'm looking for a phone charger\n\nYou are shopping online. Use these commands:\n- search[keyword"
+[Eval] Raw: 'search[phone charger]click[B08CHARGER1]buy now[B07CHARGER99]buy now[B09CHARG3]'  ->  Parsed: 'search[phone charger]'
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 06:26:35] Initial success rate: 0.00%
+[2025-11-09 06:26:35] 
+============================================================
+[2025-11-09 06:26:35] Starting Epoch 1/4
+[2025-11-09 06:26:35] ============================================================
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]/root/work/ragen/agent_trainer.py:727: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /pytorch/aten/src/ATen/native/ReduceOps.cpp:1857.)
+  w_std  = float(weights.std().item())
+Epoch 0:   0%|          | 0/100 [00:08<?, ?it/s, loss=4.9730, reward=0.500, success=0.00%, step=0]
+[1AEpoch 0:   1%|          | 1/100 [00:08<14:42,  8.92s/it, loss=4.9730, reward=0.500, success=0.00%, step=0]Epoch 0:   1%|          | 1/100 [00:17<14:42,  8.92s/it, loss=3.1293, reward=0.150, success=0.00%, step=1]
+[1AEpoch 0:   2%|▏         | 2/100 [00:17<14:04,  8.62s/it, loss=3.1293, reward=0.150, success=0.00%, step=1]Epoch 0:   2%|▏         | 2/100 [00:25<14:04,  8.62s/it, loss=3.3827, reward=0.150, success=0.00%, step=2]
+
+============================================================
+🔍 STEP 0 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a water bottle
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07BOTTLE abierto]buy now[B09BOTTLEstderr]search[bottl'
+     PARSED: 'search[bottle]'
+
+    Step 0, Turn 0:
+     Task: find acrylic paint set
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07BOTTLE abierto]buy now[B09BOTTLEstderr]search[bottl'
+     Final action: 'search[bottle]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[bottle]', 'search[click B07BOTTLE ster56]', 'search[product ID]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.1]
+     Total reward: 0.000
+  ⚡ Early V* warm-up (step 0) - using 1 sample...
+
+============================================================
+🔍 STEP 0 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a coffee maker
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07COFFEE1]search[coffee maker]buy now[coffee maker]cl'
+     PARSED: 'search[coffee maker]'
+
+    Step 0, Turn 0:
+     Task: find acrylic paint set
+     Observation: Task: I'm looking for a coffee maker
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07COFFEE1]search[coffee maker]buy now[coffee maker]cl'
+     Final action: 'search[coffee maker]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[coffee maker]', 'search[coffee maker]', 'search[b07QKP56QL]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+   Rewards: [0.5]
+[2025-11-09 06:26:44] Step 0: Loss=4.9730, Reward=0.500, Success=0.00%
+
+============================================================
+🔍 STEP 1 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a phone charger
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07CHARG56]search[phone charger]buy now[B08CHARGER]buy'
+     PARSED: 'search[phone charger]'
+
+    Step 1, Turn 0:
+     Task: find suitcase hardside spinner
+     Observation: Task: I'm looking for a phone charger
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07CHARG56]search[phone charger]buy now[B08CHARGER]buy'
+     Final action: 'search[phone charger]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[phone charger]', 'search[keywords]', 'search[keywords]']
+     Rewards: [0.4, -0.1, -0.15000000000000002, -0.1, -0.1]
+     Total reward: -0.050
+  ⚡ Early V* warm-up (step 1) - using 1 sample...
+
+============================================================
+🔍 STEP 1 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07QKP7QLY56]search[wireless headphones]buy now[qKPQLT'
+     PARSED: 'search[wireless headphones]'
+
+    Step 1, Turn 0:
+     Task: find suitcase hardside spinner
+     Observation: Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these ...
+     Raw output: 'click[B07QKP7QLY56]search[wireless headphones]buy now[qKPQLT'
+     Final action: 'search[wireless headphones]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[wireless headphones]', 'search[wireless headphones]', 'search[shoe999]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+
+============================================================
+🔍 STEP 2 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a laptop stand
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07LAP56] search[laptop stand]buy now[B08BACKPAK]buy n'
+     PARSED: 'search[laptop stand]'
+
+    Step 2, Turn 0:
+     Task: find cotton t-shirt
+     Observation: Task: I'm looking for a laptop stand
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07LAP56] search[laptop stand]buy now[B08BACKPAK]buy n'
+     Final action: 'search[laptop stand]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[laptop stand]', 'search[laptop stand]', 'search[keywords]']
+     Rewards: [0.4, -0.15000000000000002, -0.1, -0.1, -0.1]
+     Total reward: -0.050
+  ⚡ Early V* warm-up (step 2) - using 1 sample...
+
+============================================================
+🔍 STEP 2 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a laptop stand
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07LAP56]search[laptop stand]buy now[b07STAND56]click['
+     PARSED: 'search[laptop stand]'
+
+    Step 2, Turn 0:
+     Task: find cotton t-shirt
+     Observation: Task: I'm looking for a laptop stand
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07LAP56]search[laptop stand]buy now[b07STAND56]click['
+     Final action: 'search[laptop stand]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[laptop stand]', 'search[laptop stand]', 'search[qkqlkpq]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+
+============================================================
+🔍 STEP 3 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07Y56QKP78]search[yoga mat]
+buy now[YOGA MATT]search['
+     PARSED: 'search[yoga mat]'
+
+    Step 3, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07Y56QKP78]search[yoga mat]
+buy now[YOGA MATT]search['
+     Final action: 'search[yoga mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[yoga mat]', 'search[yoga mat]', 'search[qkp56qltyy]']
+     Rewards: [0.4, -0.15000000000000002, -0.1, -0.1, -0.1]
+     Total reward: -0.050
+[1AEpoch 0:   3%|▎         | 3/100 [00:25<13:44,  8.50s/it, loss=3.3827, reward=0.150, success=0.00%, step=2]Epoch 0:   3%|▎         | 3/100 [00:34<13:44,  8.50s/it, loss=3.3688, reward=0.150, success=0.00%, step=3]
+[1AEpoch 0:   4%|▍         | 4/100 [00:34<13:41,  8.55s/it, loss=3.3688, reward=0.150, success=0.00%, step=3]Epoch 0:   4%|▍         | 4/100 [00:42<13:41,  8.55s/it, loss=3.1806, reward=0.238, success=0.00%, step=4]
+[1AEpoch 0:   5%|▌         | 5/100 [00:42<13:31,  8.54s/it, loss=3.1806, reward=0.238, success=0.00%, step=4]Epoch 0:   5%|▌         | 5/100 [00:51<13:31,  8.54s/it, loss=3.0147, reward=0.290, success=0.00%, step=5]
+[1AEpoch 0:   6%|▌         | 6/100 [00:51<13:25,  8.57s/it, loss=3.0147, reward=0.290, success=0.00%, step=5]Epoch 0:   6%|▌         | 6/100 [01:00<13:25,  8.57s/it, loss=3.0579, reward=0.550, success=0.00%, step=6]
+[1AEpoch 0:   7%|▋         | 7/100 [01:00<13:21,  8.61s/it, loss=3.0579, reward=0.550, success=0.00%, step=6]Epoch 0:   7%|▋         | 7/100 [01:08<13:21,  8.61s/it, loss=2.8375, reward=0.350, success=0.00%, step=7]
+[1AEpoch 0:   8%|▊         | 8/100 [01:08<13:07,  8.56s/it, loss=2.8375, reward=0.350, success=0.00%, step=7]Epoch 0:   8%|▊         | 8/100 [01:17<13:07,  8.56s/it, loss=2.8471, reward=0.417, success=0.00%, step=8]
+  ⚡ Early V* warm-up (step 3) - using 1 sample...
+
+============================================================
+🔍 STEP 3 - FULL PROMPT TO MODEL
+============================================================
+Task: I'm looking for a water bottle
+
+You are shopping online. Use these commands:
+- search[keywords] - Search for products
+- click[index] - Select a product from results (0, 1, 2)
+- buy now - Purchase the selected product
+
+>
+============================================================
+
+     RAW: 'click[B07BOTTLE abierto/bottles56]search[bottle8]buy now[b07'
+     PARSED: 'search[bottle8]'
+
+    Step 3, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07BOTTLE abierto/bottles56]search[bottle8]buy now[b07'
+     Final action: 'search[bottle8]'
+     Valid format: True
+     Env reward: 0.010
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[bottle8]', 'search[shoe999]', 'search[keywords]']
+     Rewards: [0.01, 0.01, 0.01]
+     Total reward: 0.030
+     RAW: 'click[B07DESK999]buy now[search[laptop stand]]search[search['
+     PARSED: 'search[laptop stand]'
+
+    Step 4, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a laptop stand
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07DESK999]buy now[search[laptop stand]]search[search['
+     Final action: 'search[laptop stand]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[laptop stand]', 'search[laptop stand backpaqk]', 'search[SHOE999]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.1]
+     Total reward: 0.000
+  ⚡ Early V* warm-up (step 4) - using 1 sample...
+     RAW: 'search[wireless headphones]click[B07QKP7QLA56]buy[B08QKP7QLA'
+     PARSED: 'search[wireless headphones]'
+
+    Step 4, Turn 0:
+     Task: find sketchbook drawing
+     Observation: Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these ...
+     Raw output: 'search[wireless headphones]click[B07QKP7QLA56]buy[B08QKP7QLA'
+     Final action: 'search[wireless headphones]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[wireless headphones]', 'search[wireless headphones]', 'search[shoe999]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+Step 5: Loss=2.6162 (KL=-0.1626), Reward=0.500, Success=0.00%
+     RAW: 'click[B07CHARGER56]search[phone charger]buy now[charger]sear'
+     PARSED: 'search[phone charger]'
+
+    Step 5, Turn 0:
+     Task: find diaper bag large
+     Observation: Task: I'm looking for a phone charger
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07CHARGER56]search[phone charger]buy now[charger]sear'
+     Final action: 'search[phone charger]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[phone charger]', 'search[click B08CHARGER]', 'search[B07SHOE99]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.1]
+     Total reward: 0.000
+  ⚡ Early V* warm-up (step 5) - using 1 sample...
+     RAW: 'search[yoga mat]
+click[Y7Y6QKPQLP56]buy now[click[B07YOGA56]'
+     PARSED: 'search[yoga mat]'
+
+    Step 5, Turn 0:
+     Task: find diaper bag large
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'search[yoga mat]
+click[Y7Y6QKPQLP56]buy now[click[B07YOGA56]'
+     Final action: 'search[yoga mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[yoga mat]', 'search[yoga mat]', 'search[shoe999]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+   Rewards: [0.5]
+[2025-11-09 06:27:27] Step 5: Loss=3.0147, Reward=0.290, Success=0.00%
+
+    Step 6, Turn 0:
+     Task: find coffee maker black
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'search[bottle8]click[B07BOTTLE stermlite]
+buy[B08BOTTLE胆瓶8]c'
+     Final action: 'search[bottle8]'
+     Valid format: True
+     Env reward: 0.010
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[bottle8]', 'search[keyword]', 'search[b07QKP56QL]']
+     Rewards: [0.01, 0.01, 0.01, 0.01, 0.01]
+     Total reward: 0.050
+  ⚡ Early V* warm-up (step 6) - using 1 sample...
+
+    Step 6, Turn 0:
+     Task: find coffee maker black
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'search[yoga mat]
+click[B07Y6TQLQMY]buy now[click[B07Y5HTQLP7'
+     Final action: 'search[yoga mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[yoga mat]', 'search[yoga mat]', 'search[shoe9]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+
+    Step 7, Turn 0:
+     Task: find baby bottles bpa free
+     Observation: Task: I'm looking for a backpack
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'search[b07BACKPAK]click[B07BACKPAK]buy now[B07BACKPAK]buy no'
+     Final action: 'search[b07BACKPAK]'
+     Valid format: True
+     Env reward: 0.010
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[b07BACKPAK]', 'search[keywords]', 'search[keywords]']
+     Rewards: [0.01, 0.01, -0.04, 0.01, 0.01]
+     Total reward: 0.000
+  ⚡ Early V* warm-up (step 7) - using 1 sample...
+
+    Step 7, Turn 0:
+     Task: find baby bottles bpa free
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'search[yoga mat]
+click[Y7Y6Y5QKP789]buy now[click[B08Y7Y7QLT'
+     Final action: 'search[yoga mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[yoga mat]', 'search[yoga mat]', 'search[keyword]']
+     Rewards: [0.4, -0.15000000000000002, -0.1]
+     Total reward: 0.150
+
+    Step 8, Turn 0:
+     Task: find iphone charging cable
+     Observation: Task: I'm looking for a water bottle
+
+You are shopping online. Use these command...
+     Raw output: 'click[B07BOTTLE singlesearch[B08BOTTLE abi56]ottle78]buy now'
+     Final action: 'search[B08BOTTLE abi56]'
+     Valid format: True
+     Env reward: 0.010
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[B08BOTTLE abi56]', 'search[keywords]', 'search[B07QKP56QL]']
+     Rewards: [0.01, 0.01, 0.01, 0.01, 0.01]
+     Total reward: 0.050
+  ⚡ Early V* warm-up (step 8) - using 1 sample...
+
+    Step 8, Turn 0:
+     Task: find iphone charging cable
+     Observation: Task: I'm looking for a coffee maker
+
+You are shopping online. Use these command...
+     Raw output: 'search[coffee maker]
+click[B07COFFEE1]buy now[B07COFFEE56]bu'
+     Final action: 'search[coffee maker]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[coffee maker]', 'search[B07COFFEE123]', 'search[keyword]']
+     Rewards: [0.4, -0.1, -0.1]
+     Total reward: 0.200
+
+    Step 9, Turn 0:
+     Task: find resistance bands workout
+     Observation: Task: I'm looking for a wireless headphones
+
+You are shopping online. Use these ...
+     Raw output: 'click[B07QKP7QLY56]
+search[wireless headphones]buy now[b07QK'
+     Final action: 'search[wireless headphones]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[wireless headphones]', 'search[XQLTP56QKPQLTY]', 'search[B07SHOE99]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.1]
+[1AEpoch 0:   9%|▉         | 9/100 [01:17<12:57,  8.54s/it, loss=2.8471, reward=0.417, success=0.00%, step=8]Epoch 0:   9%|▉         | 9/100 [01:25<12:57,  8.54s/it, loss=2.5595, reward=0.438, success=0.00%, step=9]
+[1AEpoch 0:  10%|█         | 10/100 [01:25<12:45,  8.50s/it, loss=2.5595, reward=0.438, success=0.00%, step=9]Epoch 0:  10%|█         | 10/100 [01:41<12:45,  8.50s/it, loss=2.3022, reward=0.380, success=0.00%, step=10]
+[1AEpoch 0:  11%|█         | 11/100 [01:41<15:56, 10.75s/it, loss=2.3022, reward=0.380, success=0.00%, step=10]Epoch 0:  11%|█         | 11/100 [01:46<15:56, 10.75s/it, loss=1.4709, reward=0.150, success=0.00%, step=11]
+[1AEpoch 0:  12%|█▏        | 12/100 [01:46<13:25,  9.15s/it, loss=1.4709, reward=0.150, success=0.00%, step=11]Epoch 0:  12%|█▏        | 12/100 [02:02<13:25,  9.15s/it, loss=1.3554, reward=0.150, success=0.00%, step=12]
+[1AEpoch 0:  13%|█▎        | 13/100 [02:02<16:03, 11.07s/it, loss=1.3554, reward=0.150, success=0.00%, step=12]Epoch 0:  13%|█▎        | 13/100 [02:17<16:03, 11.07s/it, loss=1.1067, reward=0.267, success=0.00%, step=13]
+[1AEpoch 0:  14%|█▍        | 14/100 [02:17<17:46, 12.40s/it, loss=1.1067, reward=0.267, success=0.00%, step=13]Epoch 0:  14%|█▍        | 14/100 [02:33<17:46, 12.40s/it, loss=0.8383, reward=0.238, success=0.00%, step=14]
+[1AEpoch 0:  15%|█▌        | 15/100 [02:33<18:52, 13.33s/it, loss=0.8383, reward=0.238, success=0.00%, step=14]Epoch 0:  15%|█▌        | 15/100 [02:48<18:52, 13.33s/it, loss=0.7080, reward=0.300, success=0.00%, step=15]
+[1AEpoch 0:  16%|█▌        | 16/100 [02:48<19:33, 13.97s/it, loss=0.7080, reward=0.300, success=0.00%, step=15]Epoch 0:  16%|█▌        | 16/100 [03:04<19:33, 13.97s/it, loss=-0.2380, reward=0.150, success=0.00%, step=16]
+[1AEpoch 0:  17%|█▋        | 17/100 [03:04<20:00, 14.46s/it, loss=-0.2380, reward=0.150, success=0.00%, step=16]Epoch 0:  17%|█▋        | 17/100 [03:19<20:00, 14.46s/it, loss=-0.4492, reward=0.150, success=0.00%, step=17]
+[1AEpoch 0:  18%|█▊        | 18/100 [03:19<19:58, 14.61s/it, loss=-0.4492, reward=0.150, success=0.00%, step=17]Epoch 0:  18%|█▊        | 18/100 [03:24<19:58, 14.61s/it, loss=-0.6398, reward=0.150, success=0.00%, step=18]
+[1AEpoch 0:  19%|█▉        | 19/100 [03:24<15:58, 11.84s/it, loss=-0.6398, reward=0.150, success=0.00%, step=18]Epoch 0:  19%|█▉        | 19/100 [03:40<15:58, 11.84s/it, loss=-0.7300, reward=0.150, success=0.00%, step=19]
+[1AEpoch 0:  20%|██        | 20/100 [03:40<17:15, 12.95s/it, loss=-0.7300, reward=0.150, success=0.00%, step=19]Epoch 0:  20%|██        | 20/100 [03:55<17:15, 12.95s/it, loss=-0.8853, reward=0.150, success=0.00%, step=20]
+
+     Total reward: 0.000
+  ⚡ Early V* warm-up (step 9) - using 1 sample...
+
+    Step 9, Turn 0:
+     Task: find resistance bands workout
+     Observation: Task: I'm looking for a running shoes
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07SHOE999]buy nowclick[B07RUNSHOE999]search[shoe999]c'
+     Final action: 'search[shoe999]'
+     Valid format: True
+     Env reward: 0.010
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 3
+     Actions: ['search[shoe999]', 'search[B09SHOE999]', 'search[click B07QKP56QL]']
+     Rewards: [0.01, 0.01, 0.01]
+     Total reward: 0.030
+Step 10: Loss=1.6969 (KL=-0.2800), Reward=0.500, Success=0.00%
+
+    Step 10, Turn 0:
+     Task: find protein powder chocolate
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'search[yoga mat]click[Y7Y65MAT56]
+buy now[B07Y7Y6QKP9QL]clic'
+     Final action: 'search[yoga mat]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[yoga mat]', 'search[yoga mats]', 'search[B08HEADPHONES]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.15000000000000002]
+     Total reward: -0.050
+  Computing V* for 1 prompts (2 samples each)...
+
+    Step 10, Turn 0:
+     Task: find protein powder chocolate
+     Observation: Task: I'm looking for a yoga mat
+
+You are shopping online. Use these commands:
+-...
+     Raw output: 'click[B07Y65QLTY]search[yoga mats]
+buy now[click[B07Y7YOGA99'
+     Final action: 'search[yoga mats]'
+     Valid format: True
+     Env reward: 0.400
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[yoga mats]', 'search[yoga mat]', 'search[Shoe999]']
+     Rewards: [0.4, -0.1, -0.1, -0.1, -0.1]
+     Total reward: 0.000
+
+    Step 10, Turn 0:
+     Task: find protein powder chocolate
+     Observation: Task: I'm looking for a phone charger
+
+You are shopping online. Use these comman...
+     Raw output: 'click[B07CHARGER56]search[charger56]
+buy now[B07QKP7QLXY]cli'
+     Final action: 'search[charger56]'
+     Valid format: True
+     Env reward: 0.010
+     Done: False
+     Success: False
+   📊 Trajectory Summary:
+     Total turns: 5
+     Actions: ['search[charger56]', 'search[keywords]', 'search[keyword]']
+     Rewards: [0.01, 0.01, 0.01, 0.01, 0.01]
+     Total reward: 0.050
+   Rewards: [0.15]
+[2025-11-09 06:28:17] Step 10: Loss=2.3022, Reward=0.380, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+Step 15: Loss=0.0330 (KL=-0.9697), Reward=0.150, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+   Rewards: [0.55]
+[2025-11-09 06:29:24] Step 15: Loss=0.7080, Reward=0.300, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+  Computing V* for 1 prompts (2 samples each)...
+Step 20: Loss=-1.0004 (KL=-2.5709), Reward=0.150, Success=0.00%
+  🔍 Filtered: kept 1/1 (100%) high-variance prompts
+  Computing V* for 1 prompts (2 samples each)...
+   Rewards: [0.15]
+[2025-11-09 06:30:31] Step 20: Loss=-0.8853, Reward=0.150, Success=0.00%
+[2025-11-09 06:30:31] 
+==================================================
+[2025-11-09 06:30:31] Running evaluation at step 20...
+
+ Evaluating on 25 tasks...
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:15,  3.15s/it][A
+
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:12,  3.16s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:09,  3.15s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:06,  3.18s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:15<01:03,  3.18s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<01:00,  3.17s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:22<00:56,  3.16s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:25<00:53,  3.15s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:28<00:50,  3.14s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:31<00:47,  3.14s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:34<00:43,  3.14s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:37<00:40,  3.14s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:40<00:37,  3.14s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:44<00:34,  3.15s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:47<00:31,  3.15s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:50<00:28,  3.18s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:53<00:25,  3.18s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:56<00:22,  3.18s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:00<00:19,  3.17s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:03<00:15,  3.16s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:06<00:12,  3.16s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:09<00:09,  3.15s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:12<00:06,  3.15s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:15<00:03,  3.16s/it][A
+Evaluating: 100%|██████████| 25/25 [01:18<00:00,  3.16s/it][A
+
+[1A                                                           [A
+[1AEpoch 0:  21%|██        | 21/100 [06:24<1:16:44, 58.28s/it, loss=-0.8853, reward=0.150, success=0.00%, step=20]Epoch 0:  21%|██        | 21/100 [06:40<1:16:44, 58.28s/it, loss=-1.0481, reward=0.150, success=0.00%, step=21]
+[1AEpoch 0:  22%|██▏       | 22/100 [06:40<59:16, 45.60s/it, loss=-1.0481, reward=0.150, success=0.00%, step=21]  Epoch 0:  22%|██▏       | 22/100 [06:55<59:16, 45.60s/it, loss=-1.3472, reward=0.150, success=0.00%, step=22]
+[1AEpoch 0:  23%|██▎       | 23/100 [06:55<46:48, 36.48s/it, loss=-1.3472, reward=0.150, success=0.00%, step=22]Epoch 0:  23%|██▎       | 23/100 [07:11<46:48, 36.48s/it, loss=-1.4170, reward=0.267, success=0.00%, step=23]
+[1AEpoch 0:  24%|██▍       | 24/100 [07:11<38:16, 30.22s/it, loss=-1.4170, reward=0.267, success=0.00%, step=23]Epoch 0:  24%|██▍       | 24/100 [07:26<38:16, 30.22s/it, loss=-1.4301, reward=0.238, success=0.00%, step=24]
+[1AEpoch 0:  25%|██▌       | 25/100 [07:26<32:18, 25.85s/it, loss=-1.4301, reward=0.238, success=0.00%, step=24]Epoch 0:  25%|██▌       | 25/100 [07:32<32:18, 25.85s/it, loss=-1.5433, reward=0.300, success=0.00%, step=25]
+[1AEpoch 0:  26%|██▌       | 26/100 [07:32<24:24, 19.79s/it, loss=-1.5433, reward=0.300, success=0.00%, step=25]Epoch 0:  26%|██▌       | 26/100 [07:47<24:24, 19.79s/it, loss=-3.1023, reward=0.150, success=0.00%, step=26]
+[1AEpoch 0:  27%|██▋       | 27/100 [07:47<22:20, 18.37s/it, loss=-3.1023, reward=0.150, success=0.00%, step=26]Epoch 0:  27%|██▋       | 27/100 [08:02<22:20, 18.37s/it, loss=-2.6183, reward=0.150, success=0.00%, step=27]
+[1AEpoch 0:  28%|██▊       | 28/100 [08:02<21:00, 17.51s/it, loss=-2.6183, reward=0.150, success=0.00%, step=27]Epoch 0:  28%|██▊       | 28/100 [08:18<21:00, 17.51s/it, loss=-2.8689, reward=0.150, success=0.00%, step=28]
+[1AEpoch 0:  29%|██▉       | 29/100 [08:18<19:59, 16.90s/it, loss=-2.8689, reward=0.150, success=0.00%, step=28]Epoch 0:  29%|██▉       | 29/100 [08:33<19:59, 16.90s/it, loss=-2.8202, reward=0.150, success=0.00%, step=29]
+[1AEpoch 0:  30%|███       | 30/100 [08:33<19:04, 16.35s/it, loss=-2.8202, reward=0.150, success=0.00%, step=29]Epoch 0:  30%|███       | 30/100 [08:38<19:04, 16.35s/it, loss=-2.9363, reward=0.120, success=0.00%, step=30]
+[1AEpoch 0:  31%|███       | 31/100 [08:38<15:00, 13.05s/it, loss=-2.9363, reward=0.120, success=0.00%, step=30]Epoch 0:  31%|███       | 31/100 [08:49<15:00, 13.05s/it, loss=-3.7936, reward=0.000, success=0.00%, step=31]
+[1AEpoch 0:  32%|███▏      | 32/100 [08:49<13:53, 12.26s/it, loss=-3.7936, reward=0.000, success=0.00%, step=31]Epoch 0:  32%|███▏      | 32/100 [08:59<13:53, 12.26s/it, loss=-3.3982, reward=0.275, success=0.00%, step=32]
+[1AEpoch 0:  33%|███▎      | 33/100 [08:59<13:03, 11.70s/it, loss=-3.3982, reward=0.275, success=0.00%, step=32]Epoch 0:  33%|███▎      | 33/100 [09:10<13:03, 11.70s/it, loss=-3.2321, reward=0.183, success=0.00%, step=33]
+[1AEpoch 0:  34%|███▍      | 34/100 [09:10<12:31, 11.38s/it, loss=-3.2321, reward=0.183, success=0.00%, step=33]Epoch 0:  34%|███▍      | 34/100 [09:15<12:31, 11.38s/it, loss=-3.6488, reward=0.138, success=0.00%, step=34]
+[1AEpoch 0:  35%|███▌      | 35/100 [09:15<10:21,  9.56s/it, loss=-3.6488, reward=0.138, success=0.00%, step=34]Epoch 0:  35%|███▌      | 35/100 [09:25<10:21,  9.56s/it, loss=-3.9000, reward=0.110, success=0.00%, step=35]
+[1AEpoch 0:  36%|███▌      | 36/100 [09:25<10:14,  9.59s/it, loss=-3.9000, reward=0.110, success=0.00%, step=35]Epoch 0:  36%|███▌      | 36/100 [09:35<10:14,  9.59s/it, loss=-4.9228, reward=0.000, success=0.00%, step=36]
+[1AEpoch 0:  37%|███▋      | 37/100 [09:35<10:15,  9.77s/it, loss=-4.9228, reward=0.000, success=0.00%, step=36]Epoch 0:  37%|███▋      | 37/100 [09:46<10:15,  9.77s/it, loss=-4.3825, reward=0.250, success=0.00%, step=37]
+[1AEpoch 0:  38%|███▊      | 38/100 [09:46<10:25, 10.09s/it, loss=-4.3825, reward=0.250, success=0.00%, step=37]Epoch 0:  38%|███▊      | 38/100 [09:56<10:25, 10.09s/it, loss=-4.6836, reward=0.167, success=0.00%, step=38]
+[1AEpoch 0:  39%|███▉      | 39/100 [09:56<10:25, 10.25s/it, loss=-4.6836, reward=0.167, success=0.00%, step=38]Epoch 0:  39%|███▉      | 39/100 [10:02<10:25, 10.25s/it, loss=-4.6905, reward=0.125, success=0.00%, step=39]
+[1AEpoch 0:  40%|████      | 40/100 [10:02<08:48,  8.81s/it, loss=-4.6905, reward=0.125, success=0.00%, step=39]Epoch 0:  40%|████      | 40/100 [10:07<08:48,  8.81s/it, loss=-4.8453, reward=0.100, success=0.00%, step=40]
+
+[Eval] Obs: "Task: I'm looking for a laptop stand\n\nYou are shopping online. Use these commands:\n- search[keywords"
+[Eval] Raw: 'search[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]'  ->  Parsed: 'search[keywords]'
+[Eval] Obs: "Task: I'm looking for a backpack\n\nYou are shopping online. Use these commands:\n- search[keywords] - "
+[Eval] Raw: 'search[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]'  ->  Parsed: 'search[keywords]'
+[Eval] Obs: "Task: I'm looking for a desk lamp\n\nYou are shopping online. Use these commands:\n- search[keywords] -"
+[Eval] Raw: 'search[keywords]\nsearch[keywords]search[keywords]\nsearch[keywords]\nsearch[keywords]\nsearch[keywords]search[keywords]\nsearch[keywords]'  ->  Parsed: 'search[keywords]'
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 06:31:50] Eval - Success Rate: 0.00%
+[2025-11-09 06:31:50]    Curriculum: Disabled (None products)
+[2025-11-09 06:31:50] ==================================================
+
+Checkpoint saved to /outputs/medium_webshop/checkpoint_20.pt/checkpoint_20.pt
+[2025-11-09 06:33:00] Saved checkpoint to /outputs/medium_webshop/checkpoint_20.pt
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+Step 25: Loss=-1.4697 (KL=-3.0667), Reward=0.150, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+   Rewards: [0.55]
+[2025-11-09 06:34:08] Step 25: Loss=-1.5433, Reward=0.300, Success=0.00%
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+  Computing V* for 1 prompts (2 samples each)...
+Step 30: Loss=-2.6743 (KL=-3.2752), Reward=0.150, Success=0.00%
+  🔍 Filtered: kept 1/1 (100%) high-variance prompts
+  Computing V* for 1 prompts (1 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+   Rewards: [0.0]
+[2025-11-09 06:35:14] Step 30: Loss=-2.9363, Reward=0.120, Success=0.00%
+  Computing V* for 1 prompts (1 samples each)...
+  Computing V* for 1 prompts (1 samples each)...
+  Computing V* for 1 prompts (1 samples each)...
+  Computing V* for 1 prompts (1 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+Step 35: Loss=-4.8989 (KL=-5.3456), Reward=0.000, Success=0.00%
+  Computing V* for 1 prompts (1 samples each)...
+   Rewards: [0.0]
+[2025-11-09 06:36:01] Step 35: Loss=-3.9000, Reward=0.110, Success=0.00%
+  Computing V* for 1 prompts (1 samples each)...
+  Computing V* for 1 prompts (1 samples each)...
+  Computing V* for 1 prompts (1 samples each)...
+  Computing V* for 1 prompts (1 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+Step 40: Loss=-4.7113 (KL=-5.7225), Reward=0.000, Success=0.00%
+  🔍 Filtered: kept 1/1 (100%) high-variance prompts
+  Computing V* for 1 prompts (1 samples each)...
+  ✓ V* cache: 1/1 hits (100.0%)
+   Rewards: [0.0]
+[2025-11-09 06:36:43] Step 40: Loss=-4.8453, Reward=0.100, Success=0.00%
+[2025-11-09 06:36:43] 
+==================================================
+[2025-11-09 06:36:43] Running evaluation at step 40...
+
+ Evaluating on 25 tasks...
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:15,  3.15s/it][A
+
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:12,  3.16s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:09,  3.18s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:06,  3.18s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:15<01:03,  3.17s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:18<01:00,  3.16s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:22<00:56,  3.16s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:25<00:53,  3.16s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:28<00:50,  3.16s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:31<00:47,  3.16s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:34<00:44,  3.16s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:37<00:40,  3.15s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:41<00:37,  3.16s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:44<00:34,  3.18s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:47<00:31,  3.18s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:50<00:28,  3.17s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:53<00:25,  3.16s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:56<00:22,  3.16s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:00<00:18,  3.16s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:03<00:15,  3.15s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:06<00:12,  3.16s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:09<00:09,  3.16s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:12<00:06,  3.16s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:15<00:03,  3.15s/it][A
+Evaluating: 100%|██████████| 25/25 [01:18<00:00,  3.15s/it][A
+
+[1A                                                           [A
+[1AEpoch 0:  41%|████      | 41/100 [12:37<51:50, 52.72s/it, loss=-4.8453, reward=0.100, success=0.00%, step=40]Epoch 0:  41%|████      | 41/100 [12:47<51:50, 52.72s/it, loss=-5.2906, reward=0.000, success=0.00%, step=41]
+[1AEpoch 0:  42%|████▏     | 42/100 [12:47<38:36, 39.95s/it, loss=-5.2906, reward=0.000, success=0.00%, step=41]Epoch 0:  42%|████▏     | 42/100 [12:53<38:36, 39.95s/it, loss=-5.5476, reward=0.000, success=0.00%, step=42]
+[1AEpoch 0:  43%|████▎     | 43/100 [12:53<28:05, 29.57s/it, loss=-5.5476, reward=0.000, success=0.00%, step=42]Epoch 0:  43%|████▎     | 43/100 [12:58<28:05, 29.57s/it, loss=-5.8050, reward=0.000, success=0.00%, step=43]
+[1AEpoch 0:  44%|████▍     | 44/100 [12:58<20:52, 22.37s/it, loss=-5.8050, reward=0.000, success=0.00%, step=43]Epoch 0:  44%|████▍     | 44/100 [13:09<20:52, 22.37s/it, loss=-5.8474, reward=0.000, success=0.00%, step=44]
+[1AEpoch 0:  45%|████▌     | 45/100 [13:09<17:17, 18.86s/it, loss=-5.8474, reward=0.000, success=0.00%, step=44]Epoch 0:  45%|████▌     | 45/100 [13:20<17:17, 18.86s/it, loss=-6.0765, reward=0.000, success=0.00%, step=45]
+[1AEpoch 0:  46%|████▌     | 46/100 [13:20<14:49, 16.47s/it, loss=-6.0765, reward=0.000, success=0.00%, step=45]Epoch 0:  46%|████▌     | 46/100 [13:31<14:49, 16.47s/it, loss=-7.3553, reward=0.000, success=0.00%, step=46]
+[1AEpoch 0:  47%|████▋     | 47/100 [13:31<13:10, 14.92s/it, loss=-7.3553, reward=0.000, success=0.00%, step=46]Epoch 0:  47%|████▋     | 47/100 [13:36<13:10, 14.92s/it, loss=-7.5944, reward=0.000, success=0.00%, step=47]
+[1AEpoch 0:  48%|████▊     | 48/100 [13:36<10:26, 12.05s/it, loss=-7.5944, reward=0.000, success=0.00%, step=47]Epoch 0:  48%|████▊     | 48/100 [13:42<10:26, 12.05s/it, loss=-7.3112, reward=0.000, success=0.00%, step=48]
+[1AEpoch 0:  49%|████▉     | 49/100 [13:42<08:32, 10.05s/it, loss=-7.3112, reward=0.000, success=0.00%, step=48]Epoch 0:  49%|████▉     | 49/100 [13:52<08:32, 10.05s/it, loss=-7.5902, reward=0.000, success=0.00%, step=49]
+[1AEpoch 0:  50%|█████     | 50/100 [13:52<08:27, 10.15s/it, loss=-7.5902, reward=0.000, success=0.00%, step=49]Epoch 0:  50%|█████     | 50/100 [14:02<08:27, 10.15s/it, loss=-7.5617, reward=0.000, success=0.00%, step=50]
+[1AEpoch 0:  51%|█████     | 51/100 [14:02<08:20, 10.20s/it, loss=-7.5617, reward=0.000, success=0.00%, step=50]Epoch 0:  51%|█████     | 51/100 [14:13<08:20, 10.20s/it, loss=-6.1336, reward=0.000, success=0.00%, step=51]
+[1AEpoch 0:  52%|█████▏    | 52/100 [14:13<08:12, 10.25s/it, loss=-6.1336, reward=0.000, success=0.00%, step=51]Epoch 0:  52%|█████▏    | 52/100 [14:23<08:12, 10.25s/it, loss=-7.1482, reward=0.000, success=0.00%, step=52]
+[1AEpoch 0:  53%|█████▎    | 53/100 [14:23<08:03, 10.29s/it, loss=-7.1482, reward=0.000, success=0.00%, step=52]Epoch 0:  53%|█████▎    | 53/100 [14:29<08:03, 10.29s/it, loss=-7.4660, reward=0.000, success=0.00%, step=53]
+[1AEpoch 0:  54%|█████▍    | 54/100 [14:29<06:45,  8.82s/it, loss=-7.4660, reward=0.000, success=0.00%, step=53]Epoch 0:  54%|█████▍    | 54/100 [14:39<06:45,  8.82s/it, loss=-7.1303, reward=0.000, success=0.00%, step=54]

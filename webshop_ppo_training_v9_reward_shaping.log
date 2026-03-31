@@ -1,0 +1,796 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-B31DiCb0RgjWQNS86zPw2k
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_webshop_ppo.py
+└── 🔨 Created function train.
+
+📦 Packaging code...
+  Including items_shuffle_1000.json...
+  Including items_human_ins.json...
+  Including items_ins_v2_1000.json...
+✓ Code packaged: 2.3 MB
+
+🚀 Deploying to Modal (H100)...
+   Config: RAGEN WebShop PPO (Paper Specifications)
+   - Model: Qwen2.5-3B-Instruct
+   - Algorithm: PPO with GAE (γ=1.0, λ=1.0)
+   - Rollouts: 8 prompts × 16 rollouts per prompt
+   - Max turns: 5, Max actions: 10
+   - Steps: 100 iterations
+
+============================================================
+🤖 RAGEN WebShop PPO Training (RAGEN Paper Specs)
+============================================================
+
+📦 Extracting code...
+
+📦 Installing package...
+Obtaining file:///root/week_06
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/week_06 (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+📥 Setting up WebShop...
+  Cloning WebShop repository...
+Cloning into '/root/WebShop'...
+✓ Copied items_shuffle_1000.json
+✓ Copied items_human_ins.json
+✓ Copied items_ins_v2_1000.json
+  Building search indexes...
+WARNING: Using incubator modules: jdk.incubator.vector
+  Loading products...
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 79815.49it/s]
+  Creating index documents...
+  Building Lucene index...
+WARNING: Using incubator modules: jdk.incubator.vector
+2025-11-09 22:00:11,065 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:205) - Setting log level to INFO
+2025-11-09 22:00:11,070 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:208) - ============ Loading Index Configuration ============
+2025-11-09 22:00:11,070 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:209) - AbstractIndexer settings:
+2025-11-09 22:00:11,070 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:210) -  + DocumentCollection path: search_engine/resources_100
+2025-11-09 22:00:11,070 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:211) -  + CollectionClass: JsonCollection
+2025-11-09 22:00:11,071 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:212) -  + Index path: search_engine/indexes_100
+2025-11-09 22:00:11,071 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:213) -  + Threads: 1
+2025-11-09 22:00:11,072 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:214) -  + Optimize (merge segments)? false
+Nov 09, 2025 10:00:11 PM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+2025-11-09 22:00:11,098 INFO  [main] index.IndexCollection (IndexCollection.java:246) - Using DefaultEnglishAnalyzer
+2025-11-09 22:00:11,098 INFO  [main] index.IndexCollection (IndexCollection.java:247) - Stemmer: porter
+2025-11-09 22:00:11,098 INFO  [main] index.IndexCollection (IndexCollection.java:248) - Keep stopwords? false
+2025-11-09 22:00:11,099 INFO  [main] index.IndexCollection (IndexCollection.java:249) - Stopwords file: null
+2025-11-09 22:00:11,191 INFO  [main] index.IndexCollection (IndexCollection.java:197) - IndexCollection settings:
+2025-11-09 22:00:11,191 INFO  [main] index.IndexCollection (IndexCollection.java:198) -  + Generator: DefaultLuceneDocumentGenerator
+2025-11-09 22:00:11,191 INFO  [main] index.IndexCollection (IndexCollection.java:199) -  + Language: en
+2025-11-09 22:00:11,191 INFO  [main] index.IndexCollection (IndexCollection.java:200) -  + Stemmer: porter
+2025-11-09 22:00:11,192 INFO  [main] index.IndexCollection (IndexCollection.java:201) -  + Keep stopwords? false
+2025-11-09 22:00:11,192 INFO  [main] index.IndexCollection (IndexCollection.java:202) -  + Stopwords: null
+2025-11-09 22:00:11,192 INFO  [main] index.IndexCollection (IndexCollection.java:203) -  + Store positions? true
+2025-11-09 22:00:11,193 INFO  [main] index.IndexCollection (IndexCollection.java:204) -  + Store docvectors? true
+2025-11-09 22:00:11,193 INFO  [main] index.IndexCollection (IndexCollection.java:205) -  + Store document "contents" field? false
+2025-11-09 22:00:11,193 INFO  [main] index.IndexCollection (IndexCollection.java:206) -  + Store document "raw" field? true
+2025-11-09 22:00:11,193 INFO  [main] index.IndexCollection (IndexCollection.java:207) -  + Additional fields to index: []
+2025-11-09 22:00:11,193 INFO  [main] index.IndexCollection (IndexCollection.java:208) -  + Whitelist: null
+2025-11-09 22:00:11,194 INFO  [main] index.IndexCollection (IndexCollection.java:209) -  + Pretokenized?: false
+2025-11-09 22:00:11,194 INFO  [main] index.IndexCollection (IndexCollection.java:210) -  + Codec: Lucene99
+2025-11-09 22:00:11,194 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:238) - ============ Indexing Collection ============
+2025-11-09 22:00:11,196 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:247) - Thread pool with 1 threads initialized.
+2025-11-09 22:00:11,197 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:248) - 1 file found in search_engine/resources_100
+2025-11-09 22:00:11,197 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:249) - Starting to index...
+2025-11-09 22:00:11,512 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:307) - Indexing Complete! 100 documents indexed
+2025-11-09 22:00:11,513 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:308) - ============ Final Counter Values ============
+2025-11-09 22:00:11,513 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:309) - indexed:              100
+2025-11-09 22:00:11,513 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:310) - unindexable:            0
+2025-11-09 22:00:11,513 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:311) - empty:                  0
+2025-11-09 22:00:11,514 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:312) - skipped:                0
+2025-11-09 22:00:11,514 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:313) - errors:                 0
+2025-11-09 22:00:11,517 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:316) - Total 100 documents indexed in 00:00:00
+✓ Indexes built!
+
+🔍 Verifying environment...
+✓ Java: "21.0.9"
+
+============================================================
+🚀 STARTING RAGEN PPO TRAINING
+============================================================
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Warning: Gym version v0.24.0 has a number of critical issues with `gym.make` such that the `reset` and `step` functions are called before returning the environment. It is recommend to downgrading to v0.23.1 or upgrading to v0.25.1
+Additionally, Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/lib/python3.10/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+  from click.parser import split_arg_string
+Loading config from configs/ragen_webshop_ppo.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /root/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 100 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /root/WebShop/data/items_human_ins.json
+✓ Loaded 25 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 100
+Eval samples: 25
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:24<00:24, 24.14s/it]Fetching 2 files: 100%|██████████| 2/2 [00:24<00:00, 12.07s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.98s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.75s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.14s/it]
+Models loaded successfully!
+Initializing environment...
+Initializing REAL WebShop Environment...
+  Max turns: 5
+  Product count: 100
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 107079.50it/s]
+Nov 09, 2025 10:00:59 PM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Loaded 501 goals.
+/root/WebShop/web_agent_site/envs/web_agent_text_env.py:212: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+  texts = self._parse_html(html).findAll(text=True)
+/usr/local/lib/python3.10/site-packages/bs4/_deprecation.py:61: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  return getattr(self, new_name)(*args, **kwargs)
+✓ REAL WebShop Environment initialized!
+✓ WebShop environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-09 22:00:59] Starting RAGEN training...
+[2025-11-09 22:00:59] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0, 'format_penalty': -0.1}, 'rollout': {'prompts_per_batch': 8, 'rollouts_per_prompt': 16, 'max_turns': 5, 'max_actions_per_turn': 10}, 'sampling': {'temperature': 0.9, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 100, 'eval_every': 20, 'save_every': 20, 'batch_size': 8, 'num_update_loops': 1}, 'environment': {'type': 'webshop', 'max_turns': 5, 'num_products': 100}, 'evaluation': {'num_episodes': 256, 'temperature': 0.5, 'truncate_after_turns': 5}, 'uncertainty_filtering': {'enabled': False, 'keep_percent': 0.5, 'start_step': 20}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'curriculum': {'enabled': False}}
+[2025-11-09 22:00:59] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+============================================================
+  ⚠️  No expert demos for environment 'webshop', skipping warm-start
+[2025-11-09 22:00:59] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-09 22:00:59] 
+============================================================
+[2025-11-09 22:00:59] Starting Epoch 1/1
+[2025-11-09 22:00:59] ============================================================
+
+[2025-11-09 22:01:03] Step 0: Loss=3.6786, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/100 [00:03<?, ?it/s, loss=3.6786, reward=-0.200, success=0.00%, step=0]
+Step 2: Loss=1.8264 (Policy=-0.0000, Value=3.6535, Entropy=0.3839), Reward=-0.200, Advantage=0.000, Value=-0.566
+[1AEpoch 0:   1%|          | 1/100 [00:03<05:59,  3.63s/it, loss=3.6786, reward=-0.200, success=0.00%, step=0]Epoch 0:   1%|          | 1/100 [00:06<05:59,  3.63s/it, loss=1.8264, reward=-0.200, success=0.00%, step=1]
+[1AEpoch 0:   2%|▏         | 2/100 [00:06<04:49,  2.96s/it, loss=1.8264, reward=-0.200, success=0.00%, step=1]Epoch 0:   2%|▏         | 2/100 [00:08<04:49,  2.96s/it, loss=1.6643, reward=-0.200, success=0.00%, step=2]
+[2025-11-09 22:01:08] Step 2: Loss=1.6643, Reward=-0.200, Success=0.00%
+Step 4: Loss=1.0414 (Policy=0.0000, Value=2.0866, Entropy=1.9612), Reward=-0.200, Advantage=-0.000, Value=-1.347
+[1AEpoch 0:   3%|▎         | 3/100 [00:08<04:22,  2.71s/it, loss=1.6643, reward=-0.200, success=0.00%, step=2]Epoch 0:   3%|▎         | 3/100 [00:11<04:22,  2.71s/it, loss=1.0414, reward=-0.200, success=0.00%, step=3]
+[1AEpoch 0:   4%|▍         | 4/100 [00:11<04:43,  2.96s/it, loss=1.0414, reward=-0.200, success=0.00%, step=3]Epoch 0:   4%|▍         | 4/100 [00:14<04:43,  2.96s/it, loss=0.8965, reward=-0.200, success=0.00%, step=4]
+[2025-11-09 22:01:14] Step 4: Loss=0.8965, Reward=-0.200, Success=0.00%
+Step 6: Loss=0.6448 (Policy=-0.0000, Value=1.2915, Entropy=0.9617), Reward=-0.200, Advantage=0.000, Value=-2.407
+[1AEpoch 0:   5%|▌         | 5/100 [00:14<04:21,  2.75s/it, loss=0.8965, reward=-0.200, success=0.00%, step=4]Epoch 0:   5%|▌         | 5/100 [00:16<04:21,  2.75s/it, loss=0.6448, reward=-0.200, success=0.00%, step=5]
+[1AEpoch 0:   6%|▌         | 6/100 [00:16<04:08,  2.64s/it, loss=0.6448, reward=-0.200, success=0.00%, step=5]Epoch 0:   6%|▌         | 6/100 [00:19<04:08,  2.64s/it, loss=0.7227, reward=-0.200, success=0.00%, step=6]
+[2025-11-09 22:01:19] Step 6: Loss=0.7227, Reward=-0.200, Success=0.00%
+Step 8: Loss=1.2290 (Policy=-0.0000, Value=2.4587, Entropy=0.3201), Reward=-0.200, Advantage=0.000, Value=-2.992
+[1AEpoch 0:   7%|▋         | 7/100 [00:19<04:04,  2.63s/it, loss=0.7227, reward=-0.200, success=0.00%, step=6]Epoch 0:   7%|▋         | 7/100 [00:21<04:04,  2.63s/it, loss=1.2290, reward=-0.200, success=0.00%, step=7]
+[2025-11-09 22:01:23] Step 8: Loss=1.1589, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   8%|▊         | 8/100 [00:21<03:53,  2.54s/it, loss=1.2290, reward=-0.200, success=0.00%, step=7]Epoch 0:   8%|▊         | 8/100 [00:24<03:53,  2.54s/it, loss=1.1589, reward=-0.200, success=0.00%, step=8]
+Step 10: Loss=1.1060 (Policy=-0.0000, Value=2.2144, Entropy=1.2090), Reward=-0.200, Advantage=0.000, Value=-3.143
+[1AEpoch 0:   9%|▉         | 9/100 [00:24<03:46,  2.49s/it, loss=1.1589, reward=-0.200, success=0.00%, step=8]Epoch 0:   9%|▉         | 9/100 [00:26<03:46,  2.49s/it, loss=1.1060, reward=-0.200, success=0.00%, step=9]
+[1AEpoch 0:  10%|█         | 10/100 [00:26<03:41,  2.46s/it, loss=1.1060, reward=-0.200, success=0.00%, step=9]Epoch 0:  10%|█         | 10/100 [00:28<03:41,  2.46s/it, loss=1.2993, reward=-0.200, success=0.00%, step=10]
+[2025-11-09 22:01:28] Step 10: Loss=1.2993, Reward=-0.200, Success=0.00%
+Step 12: Loss=0.6415 (Policy=0.0000, Value=1.2855, Entropy=1.2663), Reward=-0.200, Advantage=-0.000, Value=-2.647
+[1AEpoch 0:  11%|█         | 11/100 [00:28<03:37,  2.45s/it, loss=1.2993, reward=-0.200, success=0.00%, step=10]Epoch 0:  11%|█         | 11/100 [00:31<03:37,  2.45s/it, loss=0.6415, reward=-0.200, success=0.00%, step=11]
+[1AEpoch 0:  12%|█▏        | 12/100 [00:31<03:35,  2.45s/it, loss=0.6415, reward=-0.200, success=0.00%, step=11]Epoch 0:  12%|█▏        | 12/100 [00:33<03:35,  2.45s/it, loss=0.6128, reward=-0.200, success=0.00%, step=12]
+[2025-11-09 22:01:33] Step 12: Loss=0.6128, Reward=-0.200, Success=0.00%
+Step 14: Loss=0.6655 (Policy=-0.0000, Value=1.3314, Entropy=0.2387), Reward=-0.200, Advantage=0.000, Value=-2.701
+[1AEpoch 0:  13%|█▎        | 13/100 [00:33<03:27,  2.39s/it, loss=0.6128, reward=-0.200, success=0.00%, step=12]Epoch 0:  13%|█▎        | 13/100 [00:35<03:27,  2.39s/it, loss=0.6655, reward=-0.200, success=0.00%, step=13]
+[1AEpoch 0:  14%|█▍        | 14/100 [00:35<03:25,  2.39s/it, loss=0.6655, reward=-0.200, success=0.00%, step=13]Epoch 0:  14%|█▍        | 14/100 [00:38<03:25,  2.39s/it, loss=0.6281, reward=-0.200, success=0.00%, step=14]
+[2025-11-09 22:01:38] Step 14: Loss=0.6281, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  15%|█▌        | 15/100 [00:38<03:25,  2.41s/it, loss=0.6281, reward=-0.200, success=0.00%, step=14]Step 16: Loss=0.3894 (Policy=-0.0000, Value=0.7816, Entropy=1.3699), Reward=-0.200, Advantage=0.000, Value=-2.213
+Epoch 0:  15%|█▌        | 15/100 [00:40<03:25,  2.41s/it, loss=0.3894, reward=-0.200, success=0.00%, step=15]
+[1AEpoch 0:  16%|█▌        | 16/100 [00:40<03:22,  2.42s/it, loss=0.3894, reward=-0.200, success=0.00%, step=15]Epoch 0:  16%|█▌        | 16/100 [00:43<03:22,  2.42s/it, loss=0.3283, reward=-0.200, success=0.00%, step=16]
+[2025-11-09 22:01:43] Step 16: Loss=0.3283, Reward=-0.200, Success=0.00%
+Step 18: Loss=0.2094 (Policy=0.0000, Value=0.4223, Entropy=1.7963), Reward=-0.200, Advantage=0.000, Value=-1.979
+[1AEpoch 0:  17%|█▋        | 17/100 [00:43<03:21,  2.43s/it, loss=0.3283, reward=-0.200, success=0.00%, step=16]Epoch 0:  17%|█▋        | 17/100 [00:45<03:21,  2.43s/it, loss=0.2094, reward=-0.200, success=0.00%, step=17]
+[2025-11-09 22:01:47] Step 18: Loss=0.3667, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  18%|█▊        | 18/100 [00:45<03:17,  2.41s/it, loss=0.2094, reward=-0.200, success=0.00%, step=17]Epoch 0:  18%|█▊        | 18/100 [00:48<03:17,  2.41s/it, loss=0.3667, reward=-0.200, success=0.00%, step=18]
+Step 20: Loss=0.4187 (Policy=0.0000, Value=0.8384, Entropy=0.4671), Reward=-0.200, Advantage=-0.000, Value=-2.143
+[1AEpoch 0:  19%|█▉        | 19/100 [00:48<03:15,  2.41s/it, loss=0.3667, reward=-0.200, success=0.00%, step=18]Epoch 0:  19%|█▉        | 19/100 [00:50<03:15,  2.41s/it, loss=0.4187, reward=-0.200, success=0.00%, step=19]
+[2025-11-09 22:01:52] Step 20: Loss=0.3990, Reward=-0.200, Success=0.00%
+[2025-11-09 22:01:52] 
+==================================================
+[2025-11-09 22:01:52] Running evaluation at step 20...
+
+ Evaluating on 25 tasks...
+[1AEpoch 0:  20%|██        | 20/100 [00:50<03:13,  2.42s/it, loss=0.4187, reward=-0.200, success=0.00%, step=19]Epoch 0:  20%|██        | 20/100 [00:52<03:13,  2.42s/it, loss=0.3990, reward=-0.200, success=0.00%, step=20]
+
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: "the information provided and extract the colors and sizes available for slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color,"  ->  Parsed: "search[{'asin': 'b09qkp7xql',]"
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[Eval] Obs: "Task: Find me women's dresses with polyester spandex for daily wear with color: plain black, and siz"
+[Eval] Raw: 'the catalog link provided and find the dresses that fit the given specifications. Then, create a spreadsheet listing those dresses including product name, price, size, and color'  ->  Parsed: "search[{'asin': 'b08y865mtq',]"
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:21,  3.40s/it][A
+
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'the information carefully and retrieve the details of the tuxedo shirts which match all the specified criteria. Write them down in a list format.\n\nNote: Assume that'  ->  Parsed: "search[{'asin': 'b01louy5m8',]"
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:17,  3.37s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:14,  3.38s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:13<01:11,  3.38s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:07,  3.37s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:20<01:03,  3.34s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:23<00:59,  3.30s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:26<00:55,  3.27s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:29<00:51,  3.23s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:33<00:49,  3.30s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:36<00:45,  3.28s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:39<00:42,  3.25s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:42<00:38,  3.22s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:45<00:35,  3.23s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:49<00:32,  3.27s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:52<00:30,  3.33s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:56<00:26,  3.34s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:59<00:23,  3.34s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:02<00:20,  3.35s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:06<00:16,  3.35s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:09<00:13,  3.35s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:12<00:10,  3.36s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:16<00:06,  3.35s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:19<00:03,  3.35s/it][A
+Evaluating: 100%|██████████| 25/25 [01:23<00:00,  3.35s/it][A
+
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 22:03:15] Eval - Success Rate: 0.00%
+[2025-11-09 22:03:15]    Curriculum: Disabled (100 products)
+[2025-11-09 22:03:15] ==================================================
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_20.pt/checkpoint_20.pt
+[2025-11-09 22:04:35] Saved checkpoint to /outputs/webshop_ppo/checkpoint_20.pt
+
+Step 22: Loss=0.2766 (Policy=0.0000, Value=0.5569, Entropy=1.8510), Reward=-0.200, Advantage=-0.000, Value=-1.670
+[1AEpoch 0:  21%|██        | 21/100 [03:35<1:07:30, 51.27s/it, loss=0.3990, reward=-0.200, success=0.00%, step=20]Epoch 0:  21%|██        | 21/100 [03:38<1:07:30, 51.27s/it, loss=0.2766, reward=-0.200, success=0.00%, step=21]
+[2025-11-09 22:04:40] Step 22: Loss=0.3879, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  22%|██▏       | 22/100 [03:38<47:34, 36.59s/it, loss=0.2766, reward=-0.200, success=0.00%, step=21]  Epoch 0:  22%|██▏       | 22/100 [03:40<47:34, 36.59s/it, loss=0.3879, reward=-0.200, success=0.00%, step=22]
+Step 24: Loss=0.4935 (Policy=0.0000, Value=0.9902, Entropy=1.6078), Reward=-0.200, Advantage=0.000, Value=-1.408
+[1AEpoch 0:  23%|██▎       | 23/100 [03:40<33:45, 26.31s/it, loss=0.3879, reward=-0.200, success=0.00%, step=22]Epoch 0:  23%|██▎       | 23/100 [03:42<33:45, 26.31s/it, loss=0.4935, reward=-0.200, success=0.00%, step=23]
+[2025-11-09 22:04:44] Step 24: Loss=0.4517, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  24%|██▍       | 24/100 [03:42<24:11, 19.10s/it, loss=0.4935, reward=-0.200, success=0.00%, step=23]Epoch 0:  24%|██▍       | 24/100 [03:44<24:11, 19.10s/it, loss=0.4517, reward=-0.200, success=0.00%, step=24]
+Step 26: Loss=0.2320 (Policy=-0.0000, Value=0.4656, Entropy=0.8271), Reward=-0.200, Advantage=0.000, Value=-1.789
+[1AEpoch 0:  25%|██▌       | 25/100 [03:44<17:33, 14.04s/it, loss=0.4517, reward=-0.200, success=0.00%, step=24]Epoch 0:  25%|██▌       | 25/100 [03:47<17:33, 14.04s/it, loss=0.2320, reward=-0.200, success=0.00%, step=25]
+[1AEpoch 0:  26%|██▌       | 26/100 [03:47<12:59, 10.53s/it, loss=0.2320, reward=-0.200, success=0.00%, step=25]Epoch 0:  26%|██▌       | 26/100 [03:49<12:59, 10.53s/it, loss=0.2586, reward=-0.200, success=0.00%, step=26]
+[2025-11-09 22:04:49] Step 26: Loss=0.2586, Reward=-0.200, Success=0.00%
+Step 28: Loss=0.2148 (Policy=-0.0000, Value=0.4308, Entropy=0.5844), Reward=-0.200, Advantage=0.000, Value=-2.244
+[1AEpoch 0:  27%|██▋       | 27/100 [03:49<09:48,  8.07s/it, loss=0.2586, reward=-0.200, success=0.00%, step=26]Epoch 0:  27%|██▋       | 27/100 [03:51<09:48,  8.07s/it, loss=0.2148, reward=-0.200, success=0.00%, step=27]
+[2025-11-09 22:04:53] Step 28: Loss=0.2115, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  28%|██▊       | 28/100 [03:51<07:36,  6.34s/it, loss=0.2148, reward=-0.200, success=0.00%, step=27]Epoch 0:  28%|██▊       | 28/100 [03:54<07:36,  6.34s/it, loss=0.2115, reward=-0.200, success=0.00%, step=28]
+Step 30: Loss=0.6271 (Policy=-0.0000, Value=1.2551, Entropy=0.4589), Reward=-0.200, Advantage=0.000, Value=-2.905
+[1AEpoch 0:  29%|██▉       | 29/100 [03:54<06:02,  5.10s/it, loss=0.2115, reward=-0.200, success=0.00%, step=28]Epoch 0:  29%|██▉       | 29/100 [03:56<06:02,  5.10s/it, loss=0.6271, reward=-0.200, success=0.00%, step=29]
+[1AEpoch 0:  30%|███       | 30/100 [03:56<04:56,  4.24s/it, loss=0.6271, reward=-0.200, success=0.00%, step=29]Epoch 0:  30%|███       | 30/100 [03:58<04:56,  4.24s/it, loss=1.3825, reward=-0.200, success=0.00%, step=30]
+[2025-11-09 22:04:58] Step 30: Loss=1.3825, Reward=-0.200, Success=0.00%
+Step 32: Loss=1.8385 (Policy=-0.0000, Value=3.6773, Entropy=0.1659), Reward=-0.200, Advantage=0.000, Value=-3.741
+[1AEpoch 0:  31%|███       | 31/100 [03:58<04:10,  3.63s/it, loss=1.3825, reward=-0.200, success=0.00%, step=30]Epoch 0:  31%|███       | 31/100 [04:00<04:10,  3.63s/it, loss=1.8385, reward=-0.200, success=0.00%, step=31]
+[1AEpoch 0:  32%|███▏      | 32/100 [04:00<03:39,  3.23s/it, loss=1.8385, reward=-0.200, success=0.00%, step=31]Epoch 0:  32%|███▏      | 32/100 [04:03<03:39,  3.23s/it, loss=1.3115, reward=-0.200, success=0.00%, step=32]
+[2025-11-09 22:05:02] Step 32: Loss=1.3115, Reward=-0.200, Success=0.00%
+Step 34: Loss=1.0960 (Policy=-0.0000, Value=2.1921, Entropy=0.0732), Reward=-0.200, Advantage=0.000, Value=-3.220
+[1AEpoch 0:  33%|███▎      | 33/100 [04:03<03:19,  2.97s/it, loss=1.3115, reward=-0.200, success=0.00%, step=32]Epoch 0:  33%|███▎      | 33/100 [04:05<03:19,  2.97s/it, loss=1.0960, reward=-0.200, success=0.00%, step=33]
+[2025-11-09 22:05:07] Step 34: Loss=1.1218, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  34%|███▍      | 34/100 [04:05<03:01,  2.76s/it, loss=1.0960, reward=-0.200, success=0.00%, step=33]Epoch 0:  34%|███▍      | 34/100 [04:07<03:01,  2.76s/it, loss=1.1218, reward=-0.200, success=0.00%, step=34]
+Step 36: Loss=1.1343 (Policy=0.0000, Value=2.2689, Entropy=0.1554), Reward=-0.200, Advantage=-0.000, Value=-3.092
+[1AEpoch 0:  35%|███▌      | 35/100 [04:07<02:51,  2.63s/it, loss=1.1218, reward=-0.200, success=0.00%, step=34]Epoch 0:  35%|███▌      | 35/100 [04:09<02:51,  2.63s/it, loss=1.1343, reward=-0.200, success=0.00%, step=35]
+[1AEpoch 0:  36%|███▌      | 36/100 [04:09<02:40,  2.51s/it, loss=1.1343, reward=-0.200, success=0.00%, step=35]Epoch 0:  36%|███▌      | 36/100 [04:12<02:40,  2.51s/it, loss=0.8620, reward=-0.200, success=0.00%, step=36]
+[2025-11-09 22:05:12] Step 36: Loss=0.8620, Reward=-0.200, Success=0.00%
+Step 38: Loss=0.4938 (Policy=0.0000, Value=0.9877, Entropy=0.0349), Reward=-0.200, Advantage=-0.000, Value=-2.266
+[1AEpoch 0:  37%|███▋      | 37/100 [04:12<02:33,  2.44s/it, loss=0.8620, reward=-0.200, success=0.00%, step=36]Epoch 0:  37%|███▋      | 37/100 [04:14<02:33,  2.44s/it, loss=0.4938, reward=-0.200, success=0.00%, step=37]
+[1AEpoch 0:  38%|███▊      | 38/100 [04:14<02:27,  2.38s/it, loss=0.4938, reward=-0.200, success=0.00%, step=37]Epoch 0:  38%|███▊      | 38/100 [04:16<02:27,  2.38s/it, loss=0.4459, reward=-0.200, success=0.00%, step=38]
+[2025-11-09 22:05:16] Step 38: Loss=0.4459, Reward=-0.200, Success=0.00%
+Step 40: Loss=0.7342 (Policy=0.0000, Value=1.4730, Entropy=2.3288), Reward=-0.200, Advantage=0.000, Value=-1.283
+[1AEpoch 0:  39%|███▉      | 39/100 [04:16<02:24,  2.37s/it, loss=0.4459, reward=-0.200, success=0.00%, step=38]Epoch 0:  39%|███▉      | 39/100 [04:19<02:24,  2.37s/it, loss=0.7342, reward=-0.200, success=0.00%, step=39]
+[1AEpoch 0:  40%|████      | 40/100 [04:19<02:22,  2.37s/it, loss=0.7342, reward=-0.200, success=0.00%, step=39]Epoch 0:  40%|████      | 40/100 [04:21<02:22,  2.37s/it, loss=0.5400, reward=-0.200, success=0.00%, step=40]
+
+[2025-11-09 22:05:21] Step 40: Loss=0.5400, Reward=-0.200, Success=0.00%
+[2025-11-09 22:05:21] 
+==================================================
+[2025-11-09 22:05:21] Running evaluation at step 40...
+
+ Evaluating on 25 tasks...
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'Task Task Task\n------- Task Task Task\nTask Task Task\n------- Task Task Task\n------- \nTask Task Task\n------- Task Task Task\n------- \n-------'  ->  Parsed: "search[{'asin': 'b09qkp7xql',]"
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[Eval] Obs: "Task: Find me women's dresses with polyester spandex for daily wear with color: plain black, and siz"
+[Eval] Raw: 'Task Task Task\n-------\nTask Task Task\n###### The Task\nTask Task Task\n###### Your Task\nYour Task Task Task\n###### Constraints\nTask Task Task'  ->  Parsed: "search[{'asin': 'b08y865mtq',]"
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:17,  3.25s/it][A
+
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'Task Task Task\n-------\nTask Task Task\n###### Task Task\n```csv\nColor,Fit,Size,Price\nb-bk5,slim fit'  ->  Parsed: "search[{'asin': 'b01louy5m8',]"
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:17,  3.36s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:16,  3.48s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:13<01:10,  3.36s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:05,  3.28s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<01:01,  3.25s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:23<00:58,  3.23s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:26<00:54,  3.23s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:29<00:51,  3.20s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:32<00:47,  3.17s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:35<00:44,  3.16s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:38<00:40,  3.14s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:41<00:37,  3.16s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:45<00:34,  3.15s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:48<00:31,  3.15s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:51<00:28,  3.18s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:54<00:25,  3.21s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:57<00:22,  3.19s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:01<00:19,  3.21s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:04<00:16,  3.23s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:07<00:13,  3.27s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:11<00:09,  3.29s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:14<00:06,  3.32s/it][A
+
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 22:06:42] Eval - Success Rate: 0.00%
+[2025-11-09 22:06:42]    Curriculum: Disabled (100 products)
+[2025-11-09 22:06:42] ==================================================
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:17<00:03,  3.33s/it][A
+Evaluating: 100%|██████████| 25/25 [01:21<00:00,  3.28s/it][A
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_40.pt/checkpoint_40.pt
+[2025-11-09 22:07:58] Saved checkpoint to /outputs/webshop_ppo/checkpoint_40.pt
+
+Step 42: Loss=0.3157 (Policy=0.0000, Value=0.6349, Entropy=1.7074), Reward=-0.200, Advantage=-0.000, Value=-1.621
+[1AEpoch 0:  41%|████      | 41/100 [06:58<48:39, 49.48s/it, loss=0.5400, reward=-0.200, success=0.00%, step=40]Epoch 0:  41%|████      | 41/100 [07:00<48:39, 49.48s/it, loss=0.3157, reward=-0.200, success=0.00%, step=41]
+[2025-11-09 22:08:03] Step 42: Loss=0.3209, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  42%|████▏     | 42/100 [07:00<34:08, 35.31s/it, loss=0.3157, reward=-0.200, success=0.00%, step=41]Epoch 0:  42%|████▏     | 42/100 [07:03<34:08, 35.31s/it, loss=0.3209, reward=-0.200, success=0.00%, step=42]
+Step 44: Loss=0.1856 (Policy=0.0000, Value=0.3742, Entropy=1.5115), Reward=-0.200, Advantage=-0.000, Value=-2.051
+[1AEpoch 0:  43%|████▎     | 43/100 [07:03<24:10, 25.45s/it, loss=0.3209, reward=-0.200, success=0.00%, step=42]Epoch 0:  43%|████▎     | 43/100 [07:05<24:10, 25.45s/it, loss=0.1856, reward=-0.200, success=0.00%, step=43]
+[1AEpoch 0:  44%|████▍     | 44/100 [07:05<17:15, 18.50s/it, loss=0.1856, reward=-0.200, success=0.00%, step=43]Epoch 0:  44%|████▍     | 44/100 [07:07<17:15, 18.50s/it, loss=0.2221, reward=-0.200, success=0.00%, step=44]
+[2025-11-09 22:08:07] Step 44: Loss=0.2221, Reward=-0.200, Success=0.00%
+Step 46: Loss=0.9062 (Policy=0.0000, Value=1.8130, Entropy=0.3668), Reward=-0.200, Advantage=-0.000, Value=-3.048
+[1AEpoch 0:  45%|████▌     | 45/100 [07:07<12:29, 13.63s/it, loss=0.2221, reward=-0.200, success=0.00%, step=44]Epoch 0:  45%|████▌     | 45/100 [07:10<12:29, 13.63s/it, loss=0.9062, reward=-0.200, success=0.00%, step=45]
+[1AEpoch 0:  46%|████▌     | 46/100 [07:10<09:11, 10.22s/it, loss=0.9062, reward=-0.200, success=0.00%, step=45]Epoch 0:  46%|████▌     | 46/100 [07:12<09:11, 10.22s/it, loss=0.6739, reward=-0.200, success=0.00%, step=46]
+[2025-11-09 22:08:12] Step 46: Loss=0.6739, Reward=-0.200, Success=0.00%
+Step 48: Loss=0.9384 (Policy=0.0000, Value=1.8783, Entropy=0.7412), Reward=-0.200, Advantage=-0.000, Value=-3.136
+[1AEpoch 0:  47%|████▋     | 47/100 [07:12<06:54,  7.82s/it, loss=0.6739, reward=-0.200, success=0.00%, step=46]Epoch 0:  47%|████▋     | 47/100 [07:14<06:54,  7.82s/it, loss=0.9384, reward=-0.200, success=0.00%, step=47]
+[1AEpoch 0:  48%|████▊     | 48/100 [07:14<05:20,  6.17s/it, loss=0.9384, reward=-0.200, success=0.00%, step=47]Epoch 0:  48%|████▊     | 48/100 [07:17<05:20,  6.17s/it, loss=0.6655, reward=-0.200, success=0.00%, step=48]
+[2025-11-09 22:08:16] Step 48: Loss=0.6655, Reward=-0.200, Success=0.00%
+Step 50: Loss=0.1593 (Policy=0.0000, Value=0.3200, Entropy=0.6920), Reward=-0.200, Advantage=0.000, Value=-2.215
+[1AEpoch 0:  49%|████▉     | 49/100 [07:17<04:16,  5.04s/it, loss=0.6655, reward=-0.200, success=0.00%, step=48]Epoch 0:  49%|████▉     | 49/100 [07:19<04:16,  5.04s/it, loss=0.1593, reward=-0.200, success=0.00%, step=49]
+[2025-11-09 22:08:21] Step 50: Loss=0.1693, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  50%|█████     | 50/100 [07:19<03:32,  4.24s/it, loss=0.1593, reward=-0.200, success=0.00%, step=49]Epoch 0:  50%|█████     | 50/100 [07:21<03:32,  4.24s/it, loss=0.1693, reward=-0.200, success=0.00%, step=50]
+Step 52: Loss=0.1586 (Policy=-0.0000, Value=0.3182, Entropy=0.4303), Reward=-0.200, Advantage=0.000, Value=-2.136
+[1AEpoch 0:  51%|█████     | 51/100 [07:21<02:59,  3.67s/it, loss=0.1693, reward=-0.200, success=0.00%, step=50]Epoch 0:  51%|█████     | 51/100 [07:23<02:59,  3.67s/it, loss=0.1586, reward=-0.200, success=0.00%, step=51]
+[1AEpoch 0:  52%|█████▏    | 52/100 [07:23<02:35,  3.24s/it, loss=0.1586, reward=-0.200, success=0.00%, step=51]Epoch 0:  52%|█████▏    | 52/100 [07:26<02:35,  3.24s/it, loss=0.1281, reward=-0.200, success=0.00%, step=52]
+[2025-11-09 22:08:25] Step 52: Loss=0.1281, Reward=-0.200, Success=0.00%
+Step 54: Loss=0.0757 (Policy=-0.0000, Value=0.1519, Entropy=0.2701), Reward=-0.200, Advantage=0.000, Value=-1.876
+[1AEpoch 0:  53%|█████▎    | 53/100 [07:26<02:18,  2.94s/it, loss=0.1281, reward=-0.200, success=0.00%, step=52]Epoch 0:  53%|█████▎    | 53/100 [07:28<02:18,  2.94s/it, loss=0.0757, reward=-0.200, success=0.00%, step=53]
+[1AEpoch 0:  54%|█████▍    | 54/100 [07:28<02:05,  2.72s/it, loss=0.0757, reward=-0.200, success=0.00%, step=53]Epoch 0:  54%|█████▍    | 54/100 [07:30<02:05,  2.72s/it, loss=0.0971, reward=-0.200, success=0.00%, step=54]
+[2025-11-09 22:08:30] Step 54: Loss=0.0971, Reward=-0.200, Success=0.00%
+Step 56: Loss=0.0611 (Policy=-0.0000, Value=0.1248, Entropy=1.3139), Reward=-0.200, Advantage=0.000, Value=-2.008
+[1AEpoch 0:  55%|█████▌    | 55/100 [07:30<01:57,  2.60s/it, loss=0.0971, reward=-0.200, success=0.00%, step=54]Epoch 0:  55%|█████▌    | 55/100 [07:33<01:57,  2.60s/it, loss=0.0611, reward=-0.200, success=0.00%, step=55]
+[1AEpoch 0:  56%|█████▌    | 56/100 [07:33<01:50,  2.51s/it, loss=0.0611, reward=-0.200, success=0.00%, step=55]Epoch 0:  56%|█████▌    | 56/100 [07:35<01:50,  2.51s/it, loss=0.1090, reward=-0.200, success=0.00%, step=56]
+[2025-11-09 22:08:35] Step 56: Loss=0.1090, Reward=-0.200, Success=0.00%
+Step 58: Loss=0.4722 (Policy=0.0000, Value=0.9444, Entropy=0.0000), Reward=-0.200, Advantage=-0.000, Value=-2.890
+[1AEpoch 0:  57%|█████▋    | 57/100 [07:35<01:44,  2.43s/it, loss=0.1090, reward=-0.200, success=0.00%, step=56]Epoch 0:  57%|█████▋    | 57/100 [07:37<01:44,  2.43s/it, loss=0.4722, reward=-0.200, success=0.00%, step=57]
+[2025-11-09 22:08:39] Step 58: Loss=0.3527, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  58%|█████▊    | 58/100 [07:37<01:40,  2.38s/it, loss=0.4722, reward=-0.200, success=0.00%, step=57]Epoch 0:  58%|█████▊    | 58/100 [07:39<01:40,  2.38s/it, loss=0.3527, reward=-0.200, success=0.00%, step=58]
+Step 60: Loss=0.2423 (Policy=0.0000, Value=0.4846, Entropy=0.0003), Reward=-0.200, Advantage=0.000, Value=-2.459
+[1AEpoch 0:  59%|█████▉    | 59/100 [07:39<01:36,  2.35s/it, loss=0.3527, reward=-0.200, success=0.00%, step=58]Epoch 0:  59%|█████▉    | 59/100 [07:42<01:36,  2.35s/it, loss=0.2423, reward=-0.200, success=0.00%, step=59]
+[1AEpoch 0:  60%|██████    | 60/100 [07:42<01:33,  2.33s/it, loss=0.2423, reward=-0.200, success=0.00%, step=59]Epoch 0:  60%|██████    | 60/100 [07:44<01:33,  2.33s/it, loss=0.2704, reward=-0.200, success=0.00%, step=60]
+[2025-11-09 22:08:44] Step 60: Loss=0.2704, Reward=-0.200, Success=0.00%
+[2025-11-09 22:08:44] 
+==================================================
+[2025-11-09 22:08:44] Running evaluation at step 60...
+
+ Evaluating on 25 tasks...
+
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'Task Task Task Task Task Task Task Task:\nTask Task Task Task Task Task: Task Task Task Task Task Task Task Task.\nTask Task Task Task: Task Task'  ->  Parsed: "search[{'asin': 'b09qkp7xql',]"
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[Eval] Obs: "Task: Find me women's dresses with polyester spandex for daily wear with color: plain black, and siz"
+[Eval] Raw: 'Task: Task Task Task Task Task task Task Task:\nTask Task Task Task Task task Task:\nTask Task Task Task Task task Task:\nTask Task Task Task Task'  ->  Parsed: "search[{'asin': 'b08y865mtq',]"
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:29,  3.72s/it][A
+
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'Task Task Task Task Task Task Task Task:\nTask Task Task Task Task Task: Task Task Task Task Task Task Task Task.\nTask Task Task Task Task Task:'  ->  Parsed: "search[{'asin': 'b01louy5m8',]"
+[1AEvaluating:   8%|▊         | 2/25 [00:07<01:20,  3.52s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:15,  3.44s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:13<01:10,  3.35s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:05,  3.27s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<01:01,  3.23s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:23<00:57,  3.22s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:26<00:54,  3.18s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:29<00:50,  3.17s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:32<00:47,  3.16s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:35<00:44,  3.15s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:38<00:40,  3.15s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:42<00:38,  3.19s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:45<00:34,  3.17s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:48<00:31,  3.16s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:51<00:28,  3.15s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:54<00:25,  3.15s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:57<00:22,  3.17s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:00<00:18,  3.15s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:04<00:15,  3.14s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:07<00:12,  3.13s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:10<00:09,  3.12s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:13<00:06,  3.11s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:16<00:03,  3.11s/it][A
+Evaluating: 100%|██████████| 25/25 [01:19<00:00,  3.11s/it][A
+
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 22:10:03] Eval - Success Rate: 0.00%
+[2025-11-09 22:10:03]    Curriculum: Disabled (100 products)
+[2025-11-09 22:10:03] ==================================================
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_60.pt/checkpoint_60.pt
+[2025-11-09 22:11:22] Saved checkpoint to /outputs/webshop_ppo/checkpoint_60.pt
+
+Step 62: Loss=0.2360 (Policy=-0.0000, Value=0.4721, Entropy=0.0004), Reward=-0.200, Advantage=0.000, Value=-2.113
+[1AEpoch 0:  61%|██████    | 61/100 [10:22<32:17, 49.67s/it, loss=0.2704, reward=-0.200, success=0.00%, step=60]Epoch 0:  61%|██████    | 61/100 [10:24<32:17, 49.67s/it, loss=0.2360, reward=-0.200, success=0.00%, step=61]
+[1AEpoch 0:  62%|██████▏   | 62/100 [10:24<22:26, 35.44s/it, loss=0.2360, reward=-0.200, success=0.00%, step=61]Epoch 0:  62%|██████▏   | 62/100 [10:26<22:26, 35.44s/it, loss=0.2178, reward=-0.200, success=0.00%, step=62]
+[2025-11-09 22:11:26] Step 62: Loss=0.2178, Reward=-0.200, Success=0.00%
+Step 64: Loss=0.3310 (Policy=-0.0000, Value=0.6619, Entropy=0.0004), Reward=-0.200, Advantage=0.000, Value=-2.421
+[1AEpoch 0:  63%|██████▎   | 63/100 [10:26<15:44, 25.53s/it, loss=0.2178, reward=-0.200, success=0.00%, step=62]Epoch 0:  63%|██████▎   | 63/100 [10:29<15:44, 25.53s/it, loss=0.3310, reward=-0.200, success=0.00%, step=63]
+[1AEpoch 0:  64%|██████▍   | 64/100 [10:29<11:08, 18.57s/it, loss=0.3310, reward=-0.200, success=0.00%, step=63]Epoch 0:  64%|██████▍   | 64/100 [10:31<11:08, 18.57s/it, loss=0.2329, reward=-0.200, success=0.00%, step=64]
+[2025-11-09 22:11:31] Step 64: Loss=0.2329, Reward=-0.200, Success=0.00%
+Step 66: Loss=0.3522 (Policy=0.0000, Value=0.7048, Entropy=0.1886), Reward=-0.200, Advantage=-0.000, Value=-2.135
+[1AEpoch 0:  65%|██████▌   | 65/100 [10:31<08:02, 13.79s/it, loss=0.2329, reward=-0.200, success=0.00%, step=64]Epoch 0:  65%|██████▌   | 65/100 [10:34<08:02, 13.79s/it, loss=0.3522, reward=-0.200, success=0.00%, step=65]
+[1AEpoch 0:  66%|██████▌   | 66/100 [10:34<05:53, 10.39s/it, loss=0.3522, reward=-0.200, success=0.00%, step=65]Epoch 0:  66%|██████▌   | 66/100 [10:36<05:53, 10.39s/it, loss=0.2901, reward=-0.200, success=0.00%, step=66]
+[2025-11-09 22:11:36] Step 66: Loss=0.2901, Reward=-0.200, Success=0.00%
+Step 68: Loss=0.2804 (Policy=0.0000, Value=0.5615, Entropy=0.3513), Reward=-0.200, Advantage=0.000, Value=-1.815
+[1AEpoch 0:  67%|██████▋   | 67/100 [10:36<04:24,  8.01s/it, loss=0.2901, reward=-0.200, success=0.00%, step=66]Epoch 0:  67%|██████▋   | 67/100 [10:39<04:24,  8.01s/it, loss=0.2804, reward=-0.200, success=0.00%, step=67]
+[1AEpoch 0:  68%|██████▊   | 68/100 [10:39<03:23,  6.36s/it, loss=0.2804, reward=-0.200, success=0.00%, step=67]Epoch 0:  68%|██████▊   | 68/100 [10:41<03:23,  6.36s/it, loss=0.3288, reward=-0.200, success=0.00%, step=68]
+[2025-11-09 22:11:41] Step 68: Loss=0.3288, Reward=-0.200, Success=0.00%
+Step 70: Loss=0.3876 (Policy=-0.0000, Value=0.7755, Entropy=0.1924), Reward=-0.200, Advantage=0.000, Value=-1.748
+[1AEpoch 0:  69%|██████▉   | 69/100 [10:41<02:40,  5.17s/it, loss=0.3288, reward=-0.200, success=0.00%, step=68]Epoch 0:  69%|██████▉   | 69/100 [10:43<02:40,  5.17s/it, loss=0.3876, reward=-0.200, success=0.00%, step=69]
+[1AEpoch 0:  70%|███████   | 70/100 [10:43<02:08,  4.29s/it, loss=0.3876, reward=-0.200, success=0.00%, step=69]Epoch 0:  70%|███████   | 70/100 [10:46<02:08,  4.29s/it, loss=0.2738, reward=-0.200, success=0.00%, step=70]
+[2025-11-09 22:11:45] Step 70: Loss=0.2738, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  71%|███████   | 71/100 [10:46<01:47,  3.69s/it, loss=0.2738, reward=-0.200, success=0.00%, step=70]Step 72: Loss=0.4092 (Policy=-0.0000, Value=0.8187, Entropy=0.1187), Reward=-0.200, Advantage=0.000, Value=-2.217
+Epoch 0:  71%|███████   | 71/100 [10:48<01:47,  3.69s/it, loss=0.4092, reward=-0.200, success=0.00%, step=71]
+[1AEpoch 0:  72%|███████▏  | 72/100 [10:48<01:31,  3.26s/it, loss=0.4092, reward=-0.200, success=0.00%, step=71]Epoch 0:  72%|███████▏  | 72/100 [10:50<01:31,  3.26s/it, loss=0.2672, reward=-0.200, success=0.00%, step=72]
+[2025-11-09 22:11:50] Step 72: Loss=0.2672, Reward=-0.200, Success=0.00%
+Step 74: Loss=0.0818 (Policy=0.0000, Value=0.1642, Entropy=0.3395), Reward=-0.200, Advantage=0.000, Value=-2.172
+[1AEpoch 0:  73%|███████▎  | 73/100 [10:50<01:20,  2.98s/it, loss=0.2672, reward=-0.200, success=0.00%, step=72]Epoch 0:  73%|███████▎  | 73/100 [10:53<01:20,  2.98s/it, loss=0.0818, reward=-0.200, success=0.00%, step=73]
+[1AEpoch 0:  74%|███████▍  | 74/100 [10:53<01:13,  2.83s/it, loss=0.0818, reward=-0.200, success=0.00%, step=73]Epoch 0:  74%|███████▍  | 74/100 [10:55<01:13,  2.83s/it, loss=0.1009, reward=-0.200, success=0.00%, step=74]
+[2025-11-09 22:11:55] Step 74: Loss=0.1009, Reward=-0.200, Success=0.00%
+Step 76: Loss=0.0985 (Policy=0.0000, Value=0.1991, Entropy=1.0399), Reward=-0.200, Advantage=0.000, Value=-2.224
+[1AEpoch 0:  75%|███████▌  | 75/100 [10:55<01:06,  2.67s/it, loss=0.1009, reward=-0.200, success=0.00%, step=74]Epoch 0:  75%|███████▌  | 75/100 [10:57<01:06,  2.67s/it, loss=0.0985, reward=-0.200, success=0.00%, step=75]
+[1AEpoch 0:  76%|███████▌  | 76/100 [10:57<01:01,  2.58s/it, loss=0.0985, reward=-0.200, success=0.00%, step=75]Epoch 0:  76%|███████▌  | 76/100 [11:00<01:01,  2.58s/it, loss=0.1117, reward=-0.200, success=0.00%, step=76]
+[2025-11-09 22:12:00] Step 76: Loss=0.1117, Reward=-0.200, Success=0.00%
+Step 78: Loss=0.1191 (Policy=0.0000, Value=0.2384, Entropy=0.1282), Reward=-0.200, Advantage=0.000, Value=-2.250
+[1AEpoch 0:  77%|███████▋  | 77/100 [11:00<00:57,  2.52s/it, loss=0.1117, reward=-0.200, success=0.00%, step=76]Epoch 0:  77%|███████▋  | 77/100 [11:02<00:57,  2.52s/it, loss=0.1191, reward=-0.200, success=0.00%, step=77]
+[1AEpoch 0:  78%|███████▊  | 78/100 [11:02<00:55,  2.51s/it, loss=0.1191, reward=-0.200, success=0.00%, step=77]Epoch 0:  78%|███████▊  | 78/100 [11:05<00:55,  2.51s/it, loss=0.1662, reward=-0.200, success=0.00%, step=78]
+[2025-11-09 22:12:05] Step 78: Loss=0.1662, Reward=-0.200, Success=0.00%
+Step 80: Loss=0.1545 (Policy=-0.0000, Value=0.3103, Entropy=0.6097), Reward=-0.200, Advantage=0.000, Value=-1.675
+[1AEpoch 0:  79%|███████▉  | 79/100 [11:05<00:52,  2.50s/it, loss=0.1662, reward=-0.200, success=0.00%, step=78]Epoch 0:  79%|███████▉  | 79/100 [11:07<00:52,  2.50s/it, loss=0.1545, reward=-0.200, success=0.00%, step=79]
+[1AEpoch 0:  80%|████████  | 80/100 [11:07<00:49,  2.48s/it, loss=0.1545, reward=-0.200, success=0.00%, step=79]Epoch 0:  80%|████████  | 80/100 [11:10<00:49,  2.48s/it, loss=0.2012, reward=-0.200, success=0.00%, step=80]
+
+[2025-11-09 22:12:09] Step 80: Loss=0.2012, Reward=-0.200, Success=0.00%
+[2025-11-09 22:12:09] 
+==================================================
+[2025-11-09 22:12:09] Running evaluation at step 80...
+
+ Evaluating on 25 tasks...
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'carefully.\nTask “Task Task Task Task Task Task\nTask "Task Task" "Task Task" "Task" "Task"\n"Task Task Task" "'  ->  Parsed: "search[{'asin': 'b09qkp7xql',]"
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+[Eval] Obs: "Task: Find me women's dresses with polyester spandex for daily wear with color: plain black, and siz"
+[Eval] Raw: 'Task Task Task Task Task Task Task Task Task Task Task\nTask: : : : : : : : : - - - - - - - - - -'  ->  Parsed: "search[{'asin': 'b08y865mtq',]"
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:30,  3.78s/it][A
+
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'carefully.\nPost the results here, please describe each item by: model name, size, price, URL.\nPlease note that URLs are not required for long sleeve'  ->  Parsed: "search[{'asin': 'b01louy5m8',]"
+[1AEvaluating:   8%|▊         | 2/25 [00:07<01:29,  3.87s/it][A
+
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:18,  3.59s/it][A
+
+[1AEvaluating:  16%|█▌        | 4/25 [00:14<01:13,  3.49s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:17<01:08,  3.44s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:21<01:04,  3.41s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:24<01:00,  3.38s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:27<00:57,  3.37s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:31<00:53,  3.37s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:34<00:50,  3.36s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:37<00:46,  3.36s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:41<00:43,  3.36s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:44<00:40,  3.36s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:47<00:36,  3.36s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:51<00:33,  3.35s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:54<00:30,  3.34s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:57<00:26,  3.34s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [01:01<00:23,  3.34s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:04<00:20,  3.35s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:07<00:16,  3.35s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:11<00:13,  3.34s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:14<00:10,  3.34s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:17<00:06,  3.34s/it][A
+
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 22:13:34] Eval - Success Rate: 0.00%
+[2025-11-09 22:13:34]    Curriculum: Disabled (100 products)
+[2025-11-09 22:13:34] ==================================================
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:21<00:03,  3.34s/it][A
+Evaluating: 100%|██████████| 25/25 [01:24<00:00,  3.34s/it][A
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_80.pt/checkpoint_80.pt
+[2025-11-09 22:14:53] Saved checkpoint to /outputs/webshop_ppo/checkpoint_80.pt
+
+Step 82: Loss=0.4886 (Policy=0.0000, Value=0.9803, Entropy=1.6078), Reward=-0.200, Advantage=-0.000, Value=-1.243
+[1AEpoch 0:  81%|████████  | 81/100 [13:53<16:17, 51.44s/it, loss=0.2012, reward=-0.200, success=0.00%, step=80]Epoch 0:  81%|████████  | 81/100 [13:55<16:17, 51.44s/it, loss=0.4886, reward=-0.200, success=0.00%, step=81]
+[2025-11-09 22:14:58] Step 82: Loss=0.5592, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  82%|████████▏ | 82/100 [13:55<11:01, 36.74s/it, loss=0.4886, reward=-0.200, success=0.00%, step=81]Epoch 0:  82%|████████▏ | 82/100 [13:58<11:01, 36.74s/it, loss=0.5592, reward=-0.200, success=0.00%, step=82]
+Step 84: Loss=0.1919 (Policy=0.0000, Value=0.3858, Entropy=1.0553), Reward=-0.200, Advantage=-0.000, Value=-1.768
+[1AEpoch 0:  83%|████████▎ | 83/100 [13:58<07:29, 26.44s/it, loss=0.5592, reward=-0.200, success=0.00%, step=82]Epoch 0:  83%|████████▎ | 83/100 [14:00<07:29, 26.44s/it, loss=0.1919, reward=-0.200, success=0.00%, step=83]
+[1AEpoch 0:  84%|████████▍ | 84/100 [14:00<05:08, 19.27s/it, loss=0.1919, reward=-0.200, success=0.00%, step=83]Epoch 0:  84%|████████▍ | 84/100 [14:03<05:08, 19.27s/it, loss=0.2300, reward=-0.200, success=0.00%, step=84]
+[2025-11-09 22:15:03] Step 84: Loss=0.2300, Reward=-0.200, Success=0.00%
+Step 86: Loss=0.0857 (Policy=0.0000, Value=0.1758, Entropy=2.2492), Reward=-0.200, Advantage=-0.000, Value=-1.964
+[1AEpoch 0:  85%|████████▌ | 85/100 [14:03<03:33, 14.22s/it, loss=0.2300, reward=-0.200, success=0.00%, step=84]Epoch 0:  85%|████████▌ | 85/100 [14:05<03:33, 14.22s/it, loss=0.0857, reward=-0.200, success=0.00%, step=85]
+[1AEpoch 0:  86%|████████▌ | 86/100 [14:05<02:29, 10.68s/it, loss=0.0857, reward=-0.200, success=0.00%, step=85]Epoch 0:  86%|████████▌ | 86/100 [14:08<02:29, 10.68s/it, loss=0.0973, reward=-0.200, success=0.00%, step=86]
+[2025-11-09 22:15:07] Step 86: Loss=0.0973, Reward=-0.200, Success=0.00%
+Step 88: Loss=0.1358 (Policy=0.0000, Value=0.2753, Entropy=1.8712), Reward=-0.200, Advantage=0.000, Value=-2.164
+[1AEpoch 0:  87%|████████▋ | 87/100 [14:08<01:46,  8.20s/it, loss=0.0973, reward=-0.200, success=0.00%, step=86]Epoch 0:  87%|████████▋ | 87/100 [14:10<01:46,  8.20s/it, loss=0.1358, reward=-0.200, success=0.00%, step=87]
+[2025-11-09 22:15:12] Step 88: Loss=0.1793, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  88%|████████▊ | 88/100 [14:10<01:17,  6.49s/it, loss=0.1358, reward=-0.200, success=0.00%, step=87]Epoch 0:  88%|████████▊ | 88/100 [14:13<01:17,  6.49s/it, loss=0.1793, reward=-0.200, success=0.00%, step=88]
+Step 90: Loss=0.2184 (Policy=0.0000, Value=0.4417, Entropy=2.4740), Reward=-0.200, Advantage=0.000, Value=-2.177
+[1AEpoch 0:  89%|████████▉ | 89/100 [14:13<00:58,  5.29s/it, loss=0.1793, reward=-0.200, success=0.00%, step=88]Epoch 0:  89%|████████▉ | 89/100 [14:15<00:58,  5.29s/it, loss=0.2184, reward=-0.200, success=0.00%, step=89]
+[2025-11-09 22:15:17] Step 90: Loss=0.2949, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  90%|█████████ | 90/100 [14:15<00:44,  4.46s/it, loss=0.2184, reward=-0.200, success=0.00%, step=89]Epoch 0:  90%|█████████ | 90/100 [14:17<00:44,  4.46s/it, loss=0.2949, reward=-0.200, success=0.00%, step=90]
+Step 92: Loss=0.6509 (Policy=-0.0000, Value=1.3034, Entropy=0.8197), Reward=-0.200, Advantage=0.000, Value=-3.104
+[1AEpoch 0:  91%|█████████ | 91/100 [14:17<00:34,  3.84s/it, loss=0.2949, reward=-0.200, success=0.00%, step=90]Epoch 0:  91%|█████████ | 91/100 [14:20<00:34,  3.84s/it, loss=0.6509, reward=-0.200, success=0.00%, step=91]
+[1AEpoch 0:  92%|█████████▏| 92/100 [14:20<00:27,  3.38s/it, loss=0.6509, reward=-0.200, success=0.00%, step=91]Epoch 0:  92%|█████████▏| 92/100 [14:22<00:27,  3.38s/it, loss=0.6532, reward=-0.200, success=0.00%, step=92]
+[2025-11-09 22:15:22] Step 92: Loss=0.6532, Reward=-0.200, Success=0.00%
+Step 94: Loss=0.0886 (Policy=0.0000, Value=0.1792, Entropy=1.0270), Reward=-0.200, Advantage=-0.000, Value=-2.287
+[1AEpoch 0:  93%|█████████▎| 93/100 [14:22<00:21,  3.11s/it, loss=0.6532, reward=-0.200, success=0.00%, step=92]Epoch 0:  93%|█████████▎| 93/100 [14:25<00:21,  3.11s/it, loss=0.0886, reward=-0.200, success=0.00%, step=93]
+[1AEpoch 0:  94%|█████████▍| 94/100 [14:25<00:17,  2.92s/it, loss=0.0886, reward=-0.200, success=0.00%, step=93]Epoch 0:  94%|█████████▍| 94/100 [14:27<00:17,  2.92s/it, loss=0.1138, reward=-0.200, success=0.00%, step=94]
+[2025-11-09 22:15:27] Step 94: Loss=0.1138, Reward=-0.200, Success=0.00%
+Step 96: Loss=0.1374 (Policy=0.0000, Value=0.2758, Entropy=0.5419), Reward=-0.200, Advantage=0.000, Value=-2.204
+[1AEpoch 0:  95%|█████████▌| 95/100 [14:27<00:13,  2.79s/it, loss=0.1138, reward=-0.200, success=0.00%, step=94]Epoch 0:  95%|█████████▌| 95/100 [14:29<00:13,  2.79s/it, loss=0.1374, reward=-0.200, success=0.00%, step=95]
+[1AEpoch 0:  96%|█████████▌| 96/100 [14:29<00:10,  2.63s/it, loss=0.1374, reward=-0.200, success=0.00%, step=95]Epoch 0:  96%|█████████▌| 96/100 [14:32<00:10,  2.63s/it, loss=0.1502, reward=-0.200, success=0.00%, step=96]
+[2025-11-09 22:15:32] Step 96: Loss=0.1502, Reward=-0.200, Success=0.00%
+Step 98: Loss=0.4375 (Policy=0.0000, Value=0.8754, Entropy=0.1563), Reward=-0.200, Advantage=0.000, Value=-2.844
+[1AEpoch 0:  97%|█████████▋| 97/100 [14:32<00:07,  2.52s/it, loss=0.1502, reward=-0.200, success=0.00%, step=96]Epoch 0:  97%|█████████▋| 97/100 [14:34<00:07,  2.52s/it, loss=0.4375, reward=-0.200, success=0.00%, step=97]
+[1AEpoch 0:  98%|█████████▊| 98/100 [14:34<00:04,  2.43s/it, loss=0.4375, reward=-0.200, success=0.00%, step=97]Epoch 0:  98%|█████████▊| 98/100 [14:36<00:04,  2.43s/it, loss=0.5562, reward=-0.200, success=0.00%, step=98]
+[2025-11-09 22:15:36] Step 98: Loss=0.5562, Reward=-0.200, Success=0.00%
+Step 100: Loss=0.1112 (Policy=0.0000, Value=0.2244, Entropy=0.9566), Reward=-0.200, Advantage=-0.000, Value=-2.319
+[2025-11-09 22:15:39] Reached maximum training steps
+[2025-11-09 22:15:39] 
+============================================================
+[2025-11-09 22:15:39] Running final evaluation...
+[1AEpoch 0:  99%|█████████▉| 99/100 [14:36<00:02,  2.41s/it, loss=0.5562, reward=-0.200, success=0.00%, step=98]Epoch 0:  99%|█████████▉| 99/100 [14:39<00:02,  2.41s/it, loss=0.1112, reward=-0.200, success=0.00%, step=99]Epoch 0: 100%|██████████| 100/100 [14:39<00:00,  2.42s/it, loss=0.1112, reward=-0.200, success=0.00%, step=99]Epoch 0: 100%|██████████| 100/100 [14:39<00:00,  8.79s/it, loss=0.1112, reward=-0.200, success=0.00%, step=99]
+
+
+ Evaluating on 25 tasks...
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'Task Task TaskD?？?？？？？B？？？？？？？？？？？？？？？？？？？？'  ->  Parsed: "search[{'asin': 'b09qkp7xql',]"
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s]
+[Eval] Obs: "Task: Find me women's dresses with polyester spandex for daily wear with color: plain black, and siz"
+[Eval] Raw: 'Task Task TaskD?B? Task? Search? ? ? ?D?B? ? ? ?D?B? ? ? ?D?B?'  ->  Parsed: "search[{'asin': 'b08y865mtq',]"
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:20,  3.37s/it]
+[Eval] Obs: "Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color"
+[Eval] Raw: 'Task Task TaskD? Task? TaskD? E? E?\nA\nB\nB\nC\nC\nC\nD\nD\nE'  ->  Parsed: "search[{'asin': 'b01louy5m8',]"
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:17,  3.36s/it]
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:13,  3.36s/it]
+[1AEvaluating:  16%|█▌        | 4/25 [00:13<01:10,  3.35s/it]
+[1AEvaluating:  20%|██        | 5/25 [00:16<01:06,  3.31s/it]
+[1AEvaluating:  24%|██▍       | 6/25 [00:19<01:02,  3.27s/it]
+[1AEvaluating:  28%|██▊       | 7/25 [00:23<00:58,  3.24s/it]
+[1AEvaluating:  32%|███▏      | 8/25 [00:26<00:54,  3.21s/it]
+[1AEvaluating:  36%|███▌      | 9/25 [00:29<00:50,  3.18s/it]
+[1AEvaluating:  40%|████      | 10/25 [00:32<00:47,  3.16s/it]
+[1AEvaluating:  44%|████▍     | 11/25 [00:35<00:44,  3.18s/it]
+[1AEvaluating:  48%|████▊     | 12/25 [00:38<00:41,  3.16s/it]
+[1AEvaluating:  52%|█████▏    | 13/25 [00:41<00:37,  3.15s/it]
+[1AEvaluating:  56%|█████▌    | 14/25 [00:45<00:34,  3.15s/it]
+[1AEvaluating:  60%|██████    | 15/25 [00:48<00:31,  3.16s/it]
+[1AEvaluating:  64%|██████▍   | 16/25 [00:51<00:28,  3.21s/it]
+[1AEvaluating:  68%|██████▊   | 17/25 [00:54<00:26,  3.26s/it]
+[1AEvaluating:  72%|███████▏  | 18/25 [00:58<00:22,  3.26s/it]
+[1AEvaluating:  76%|███████▌  | 19/25 [01:01<00:19,  3.25s/it]
+[1AEvaluating:  80%|████████  | 20/25 [01:04<00:16,  3.29s/it]
+[1AEvaluating:  84%|████████▍ | 21/25 [01:07<00:12,  3.25s/it]
+[1AEvaluating:  88%|████████▊ | 22/25 [01:11<00:09,  3.25s/it]
+[1AEvaluating:  92%|█████████▏| 23/25 [01:14<00:06,  3.22s/it]
+[1AEvaluating:  96%|█████████▌| 24/25 [01:17<00:03,  3.20s/it]Evaluating: 100%|██████████| 25/25 [01:20<00:00,  3.21s/it]
+✓ Evaluation complete: 0/25 = 0.00%
+[2025-11-09 22:16:59] 
+============================================================
+[2025-11-09 22:16:59] TRAINING COMPLETE!
+[2025-11-09 22:16:59] Initial success rate: 0.00%
+[2025-11-09 22:16:59] Final success rate: 0.00%
+[2025-11-09 22:16:59] Best success rate: 0.00%
+[2025-11-09 22:16:59] ============================================================
+[1ACheckpoint saved to /outputs/webshop_ppo/final_model.pt/checkpoint_100.pt
+
+🎉 Training completed successfully!
+
+🎉 Training completed successfully!
+
+📥 Download results:
+   modal volume get ragen-outputs /outputs/webshop_ppo ./webshop_ppo_results
+Stopping app - local entrypoint completed.
+[modal-client] 2025-11-09T17:19:27-0500 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-B31DiCb0RgjWQNS86zPw2k

@@ -1,0 +1,83 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Loading config from configs/maze_ppo_test.yaml
+Maze environment - creating task dataloaders
+Loading models...
+Models loaded successfully!
+Initializing environment...
+✓ SimpleMaze environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-09 14:18:31] Starting RAGEN training...
+[2025-11-09 14:18:31] Config: {'model': {'name': 'Qwen/Qwen2.5-0.5B-Instruct', 'ref_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_length': 512, 'sft_max_length': 256, 'device': 'cpu'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 50, 'eval_every': 10, 'save_every': 100}, 'environment': {'type': 'maze', 'max_turns': 20}, 'curriculum': {'enabled': False}, 'data': {'train_size': 10, 'eval_size': 5}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'uncertainty_filtering': {'enabled': False}}
+[2025-11-09 14:18:31] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+============================================================
+  ✓ Loaded 12 maze expert demos
+  Step 10/100: Loss = 1.0021
+  Step 20/100: Loss = 0.7926
+  Step 30/100: Loss = 0.7838
+  Step 40/100: Loss = 0.7762
+  Step 50/100: Loss = 0.7702
+  Step 60/100: Loss = 0.7653
+  Step 70/100: Loss = 0.7612
+  Step 80/100: Loss = 0.7578
+  Step 90/100: Loss = 0.7549
+  Step 100/100: Loss = 0.7523
+
+✓ Warm-start complete! Average loss: 0.8182
+============================================================
+[2025-11-09 15:00:27] Running initial evaluation...
+
+ Evaluating on 5 tasks...
+Evaluating:   0%|          | 0/5 [00:00<?, ?it/s]huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+Evaluating:  20%|██        | 1/5 [00:33<02:12, 33.13s/it]Evaluating:  40%|████      | 2/5 [01:05<01:38, 32.71s/it]Evaluating:  60%|██████    | 3/5 [01:38<01:05, 32.61s/it]Evaluating:  80%|████████  | 4/5 [02:08<00:31, 31.58s/it]Evaluating: 100%|██████████| 5/5 [02:38<00:00, 31.08s/it]                                                         [Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'rightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightright'  ->  Parsed: 'search[task:]'
+[Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'rightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightright'  ->  Parsed: 'search[task:]'
+[Eval] Obs: 'Task: Get from (0, 0) to (4, 4)\n\nYou are in a 5x5 grid. Use these commands:\n- up - Move up\n- down - '
+[Eval] Raw: 'rightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightrightright'  ->  Parsed: 'search[task:]'
+✓ Evaluation complete: 0/5 = 0.00%
+[2025-11-09 15:03:05] Initial success rate: 0.00%
+[2025-11-09 15:03:05] 
+============================================================
+[2025-11-09 15:03:05] Starting Epoch 1/1
+[2025-11-09 15:03:05] ============================================================
+Epoch 0:   0%|          | 0/10 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/10 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 714, in <module>
+    main()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 710, in main
+    trainer.train()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 624, in train
+    self.train_epoch(epoch)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 386, in train_epoch
+    batch = self.apo_trainer.inject_expert_demos(batch, ratio=0.2)
+AttributeError: 'MultiTurnPPOTrainer' object has no attribute 'inject_expert_demos'

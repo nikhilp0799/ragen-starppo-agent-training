@@ -1,0 +1,74 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Loading config from configs/maze_local_test.yaml
+Maze environment - creating task dataloaders
+Loading models...
+Models loaded successfully!
+Initializing environment...
+✓ SimpleMaze environment ready!
+✓ V* cache initialized at ./vstar_cache
+✓ V* caching enabled
+✓ Adaptive V* sampling enabled
+✓ Uncertainty filtering enabled (StarPO-S)
+✓ Multi-turn trainer initialized (max_turns=20)
+[2025-11-08 23:51:21] Starting RAGEN training...
+[2025-11-08 23:51:21] Config: {'model': {'name': 'Qwen/Qwen2.5-0.5B-Instruct', 'ref_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_length': 512, 'sft_max_length': 256, 'device': 'cpu'}, 'apo': {'beta': 0.5, 'v_star_samples': 2, 'adaptive_vstar': False, 'learning_rate': 1e-05, 'batch_size': 1, 'gradient_accumulation_steps': 2, 'kl_coef': 0.02, 'adv_clip': 2.0, 'clip_grad_norm': 1.0, 'weighting_scheme': 'exp'}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 20, 'eval_every': 10, 'save_every': 100}, 'environment': {'type': 'maze', 'max_turns': 20}, 'curriculum': {'enabled': False}, 'data': {'train_size': 10, 'eval_size': 5}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'uncertainty_filtering': {'enabled': False}}
+[2025-11-08 23:51:21] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+
+================================================================================
+🎓 BEHAVIOR CLONING WARM-START (100 steps)
+================================================================================
+
+✓ Loaded 168 expert demonstration examples
+  SFT Step 0/100: Loss=5.4229
+  SFT Step 5/100: Loss=1.4507
+  SFT Step 10/100: Loss=0.9437
+  SFT Step 15/100: Loss=0.3875
+  SFT Step 20/100: Loss=0.8990
+  SFT Step 25/100: Loss=0.5063
+  SFT Step 30/100: Loss=0.8915
+  SFT Step 35/100: Loss=0.2750
+  SFT Step 40/100: Loss=0.1313
+  SFT Step 45/100: Loss=0.5297
+  SFT Step 50/100: Loss=0.4397
+  SFT Step 55/100: Loss=0.2809
+  SFT Step 60/100: Loss=0.6065
+  SFT Step 65/100: Loss=0.2691
+  SFT Step 70/100: Loss=0.8518
+  SFT Step 75/100: Loss=0.0510
+  SFT Step 80/100: Loss=0.8926
+  SFT Step 85/100: Loss=0.4282
+  SFT Step 90/100: Loss=0.0567
+  SFT Step 95/100: Loss=1.6880
+
+✓ Behavior cloning complete! Model learned action format.
+
+[2025-11-08 23:58:38] Running initial evaluation...
+
+ Evaluating on 5 tasks...
+Evaluating:   0%|          | 0/5 [00:00<?, ?it/s]huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+                                                 Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 681, in <module>
+    main()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 677, in main
+    trainer.train()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 579, in train
+    initial_success = self.evaluate()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 499, in evaluate
+    fallback_query = task.get("instruction", task.get("prompt", ""))
+AttributeError: 'str' object has no attribute 'get'

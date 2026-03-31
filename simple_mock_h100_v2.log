@@ -1,0 +1,17 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-d1adynzIKwZTOoGVFlCJ2N
+Building image im-QZUfMyOSRtZMRQ1wD8U2rR
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install accelerate==0.27.0 gym==0.26.2 numpy==1.24.3 torch==2.1.0 transformers==4.37.0 --index-url https://download.pytorch.org/whl/cu121
+Looking in indexes: https://download.pytorch.org/whl/cu121
+ERROR: Could not find a version that satisfies the requirement accelerate==0.27.0 (from versions: none)
+ERROR: No matching distribution found for accelerate==0.27.0
+Terminating task due to error: failed to run builder command "python -m pip install accelerate==0.27.0 gym==0.26.2 numpy==1.24.3 torch==2.1.0 transformers==4.37.0 --index-url https://download.pytorch.org/whl/cu121": container exit status: 1
+Runner failed with exit code: -1
+Stopping app - uncaught exception raised locally: RemoteError('Image build for im-QZUfMyOSRtZMRQ1wD8U2rR failed. See build logs for more details.').
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Image build for im-QZUfMyOSRtZMRQ1wD8U2rR failed. See build logs for more    │
+│ details.                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯

@@ -1,0 +1,57 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+`torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Loading config from configs/maze_local_test.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 10 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/WebShop/data/items_human_ins.json
+✓ Loaded 5 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 10
+Eval samples: 5
+Loading models...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:07<00:07,  7.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:15<00:00,  7.92s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:15<00:00,  7.81s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:23<00:23, 23.73s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:40<00:00, 19.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:40<00:00, 20.37s/it]
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/homebrew/Cellar/python@3.10/3.10.19_1/Frameworks/Python.framework/Versions/3.10/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 663, in <module>
+    main()
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 636, in main
+    trainer = RAGENTrainer(config, args.output_dir)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/ragen/train_ragen.py", line 123, in __init__
+    self.ref_model = ReferenceModel(
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/tinyzero/models.py", line 198, in __init__
+    super().__init__(model_name, device=device, max_input_len=max_input_len)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/tinyzero/models.py", line 73, in __init__
+    ).to(self.device)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4343, in to
+    return super().to(*args, **kwargs)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/torch/nn/modules/module.py", line 957, in _apply
+    param_applied = fn(param)
+  File "/Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/venv_clean/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+RuntimeError: MPS backend out of memory (MPS allocated: 18.13 GiB, other allocations: 464.00 KiB, max allowed: 18.13 GiB). Tried to allocate 16.00 MiB on private pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).

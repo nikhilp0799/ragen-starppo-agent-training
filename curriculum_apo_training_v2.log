@@ -1,0 +1,642 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-VtwsJqhgltl45RL4OwtZjR
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_curriculum_apo.py
+└── 🔨 Created function train_curriculum_apo.
+Starting BC + APO training on Modal (H100 GPU)...
+Goal: Demonstrate RL works (even 1% improvement is success!)
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+================================================================================
+BC + APO TRAINING
+================================================================================
+
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 79.18 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:14<00:14, 14.90s/it]Downloading shards: 100%|██████████| 2/2 [00:23<00:00, 10.91s/it]Downloading shards: 100%|██████████| 2/2 [00:23<00:00, 11.51s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.56s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.99s/it]
+Model loaded: 3.09B parameters
+
+Environment: 5 products
+Expert demos: 5
+
+--------------------------------------------------------------------------------
+Base Model Evaluation
+--------------------------------------------------------------------------------
+Base model - Success: 20.0%, Avg reward: 0.330
+
+--------------------------------------------------------------------------------
+BC Training (50 steps)
+--------------------------------------------------------------------------------
+BC Training: 15 examples
+  BC Step 10/50 - Loss: 0.5813
+  BC Step 20/50 - Loss: 0.6410
+  BC Step 30/50 - Loss: 0.4895
+  BC Step 40/50 - Loss: 0.3909
+  BC Step 50/50 - Loss: 0.3757
+BC training complete!
+
+After BC - Success: 0.0%, Avg reward: -0.320
+
+--------------------------------------------------------------------------------
+APO Training (20 episodes)
+--------------------------------------------------------------------------------
+APO Training: 20 episodes
+Creating reference model (frozen copy)...
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.38s/it]
+✓ V* cache initialized at ./vstar_cache
+✓ V* caching enabled
+✓ Adaptive V* sampling enabled
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  APO Episode 5/20 - Success: 0.0%, Avg reward: 0.000
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  APO Episode 10/20 - Success: 0.0%, Avg reward: 0.000
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  APO Episode 15/20 - Success: 0.0%, Avg reward: 0.000
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 106, in compute_V_star
+    samples = self.ref_model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/models.py", line 133, in generate
+    outputs = self.model.generate(
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1302, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.10/site-packages/transformers/generation/utils.py", line 1117, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+  Generating samples for 1 uncached prompts...
+
+--- Error in train_step ---
+Step: 0
+Error Type: ValueError
+Error Message: The following `model_kwargs` are not used by the model: ['num_samples'] (note: typos in the generate arguments will also show up in this list)
+---------------------------
+
+  APO Episode 20/20 - Success: 0.0%, Avg reward: 0.000
+APO training complete!
+
+
+Results summary:
+After APO - Success: 0.0%, Avg reward: -0.325
+
+================================================================================
+TRAINING SUMMARY
+================================================================================
+Base:      20.0% success, 0.330 reward
+After BC:  0.0% success, -0.320 reward
+After APO: 0.0% success, -0.325 reward
+BC Improvement:  -20.0%
+APO Improvement: +0.0%
+
+APO did not improve, but training completed successfully
+Stopping app - uncaught exception raised locally: NameError("name 'json' is not defined").
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai │
+│ n_curriculum_apo.py:417 in main                                              │
+│                                                                              │
+│   416 │   print("Results summary:")                                          │
+│ ❱ 417 │   print(json.dumps(summary, indent=2))                               │
+│   418                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameError: name 'json' is not defined

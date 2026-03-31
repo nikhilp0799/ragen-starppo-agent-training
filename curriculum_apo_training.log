@@ -1,0 +1,502 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-jkuVP4Ly2XDgzyswzd9Hof
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_curriculum_apo.py
+└── 🔨 Created function train_curriculum_apo.
+Starting BC + APO training on Modal (H100 GPU)...
+Goal: Demonstrate RL works (even 1% improvement is success!)
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+================================================================================
+BC + APO TRAINING
+================================================================================
+
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 79.18 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:19<00:19, 19.71s/it]Downloading shards: 100%|██████████| 2/2 [00:31<00:00, 15.00s/it]Downloading shards: 100%|██████████| 2/2 [00:31<00:00, 15.71s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+Model loaded: 3.09B parameters
+
+Environment: 5 products
+Expert demos: 5
+
+--------------------------------------------------------------------------------
+Base Model Evaluation
+--------------------------------------------------------------------------------
+Base model - Success: 15.0%, Avg reward: 0.235
+
+--------------------------------------------------------------------------------
+BC Training (50 steps)
+--------------------------------------------------------------------------------
+BC Training: 15 examples
+  BC Step 10/50 - Loss: 0.5813
+  BC Step 20/50 - Loss: 0.6410
+  BC Step 30/50 - Loss: 0.4895
+  BC Step 40/50 - Loss: 0.3909
+  BC Step 50/50 - Loss: 0.3757
+BC training complete!
+
+After BC - Success: 0.0%, Avg reward: -0.285
+
+--------------------------------------------------------------------------------
+APO Training (20 episodes)
+--------------------------------------------------------------------------------
+APO Training: 20 episodes
+Creating reference model (frozen copy)...
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.79s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.87s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.01s/it]
+✓ V* cache initialized at ./vstar_cache
+✓ V* caching enabled
+✓ Adaptive V* sampling enabled
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  APO Episode 5/20 - Success: 0.0%, Avg reward: 0.000
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  APO Episode 10/20 - Success: 0.0%, Avg reward: 0.000
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  APO Episode 15/20 - Success: 0.0%, Avg reward: 0.000
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  Computing V* for 1 prompts (5 samples each)...
+
+--- Error in train_step ---
+Step: 0
+Error Type: KeyError
+Error Message: 'ref_model'
+---------------------------
+
+  APO Episode 20/20 - Success: 0.0%, Avg reward: 0.000
+APO training complete!
+
+Traceback (most recent call last):
+  File "/root/week_06/tinyzero/apo_trainer.py", line 236, in train_step
+    V_star_np = self.compute_V_star(prompts, problems=batch)
+  File "/usr/local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/week_06/tinyzero/apo_trainer.py", line 87, in compute_V_star
+    cached_data = self.vstar_cache.get(prompt, self.config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 46, in get
+    cache_key = self._get_cache_key(prompt, config)
+  File "/root/week_06/tinyzero/vstar_cache.py", line 36, in _get_cache_key
+    'model': config['model']['ref_model']
+KeyError: 'ref_model'
+
+Results summary:
+After APO - Success: 0.0%, Avg reward: -0.235
+
+================================================================================
+TRAINING SUMMARY
+================================================================================
+Base:      15.0% success, 0.235 reward
+After BC:  0.0% success, -0.285 reward
+After APO: 0.0% success, -0.235 reward
+BC Improvement:  -15.0%
+APO Improvement: +0.0%
+
+APO did not improve, but training completed successfully
+Stopping app - uncaught exception raised locally: NameError("name 'json' is not defined").
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai │
+│ n_curriculum_apo.py:416 in main                                              │
+│                                                                              │
+│   415 │   print("Results summary:")                                          │
+│ ❱ 416 │   print(json.dumps(summary, indent=2))                               │
+│   417                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameError: name 'json' is not defined

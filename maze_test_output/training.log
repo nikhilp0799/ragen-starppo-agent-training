@@ -1,0 +1,26 @@
+[2025-11-09 00:20:19] Starting RAGEN training...
+[2025-11-09 00:20:19] Config: {'model': {'name': 'Qwen/Qwen2.5-0.5B-Instruct', 'ref_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_length': 512, 'sft_max_length': 256, 'device': 'cpu'}, 'apo': {'beta': 0.5, 'v_star_samples': 2, 'adaptive_vstar': False, 'learning_rate': 1e-05, 'batch_size': 1, 'gradient_accumulation_steps': 2, 'kl_coef': 0.02, 'adv_clip': 2.0, 'clip_grad_norm': 1.0, 'weighting_scheme': 'exp'}, 'sampling': {'temperature': 0.8, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 20, 'eval_every': 10, 'save_every': 100}, 'environment': {'type': 'maze', 'max_turns': 20}, 'curriculum': {'enabled': False}, 'data': {'train_size': 10, 'eval_size': 5}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'uncertainty_filtering': {'enabled': False}}
+[2025-11-09 00:20:19] 
+🎓 Running behavior cloning warm-start with expert demonstrations...
+[2025-11-09 00:27:38] Running initial evaluation...
+[2025-11-09 00:30:05] Initial success rate: 0.00%
+[2025-11-09 00:30:05] 
+============================================================
+[2025-11-09 00:30:05] Starting Epoch 1/1
+[2025-11-09 00:30:05] ============================================================
+[2025-11-09 00:31:12] Step 0: Loss=2.7176, Reward=0.850, Success=0.00%
+[2025-11-09 00:33:20] Step 2: Loss=2.0352, Reward=0.850, Success=0.00%
+[2025-11-09 00:35:40] Step 4: Loss=1.3480, Reward=0.850, Success=0.00%
+[2025-11-09 00:37:47] Step 6: Loss=1.4146, Reward=0.850, Success=0.00%
+[2025-11-09 00:39:55] Step 8: Loss=1.3365, Reward=0.850, Success=0.00%
+[2025-11-09 00:40:54] 
+============================================================
+[2025-11-09 00:40:54] Running final evaluation...
+[2025-11-09 00:43:16] 
+============================================================
+[2025-11-09 00:43:16] TRAINING COMPLETE!
+[2025-11-09 00:43:16] Initial success rate: 0.00%
+[2025-11-09 00:43:16] Final success rate: 0.00%
+[2025-11-09 00:43:16] Best success rate: 0.00%
+[2025-11-09 00:43:16] Improvement: +0.00%
+[2025-11-09 00:43:16] ============================================================

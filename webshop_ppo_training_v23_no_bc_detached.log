@@ -1,0 +1,2748 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-5IfkoUadBXDin7MAFCt0BY
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_webshop_ppo.py
+└── 🔨 Created function train.
+
+📦 Packaging code...
+  Including items_shuffle_1000.json...
+  Including items_human_ins.json...
+  Including items_ins_v2_1000.json...
+✓ Code packaged: 2.3 MB
+
+🚀 Deploying to Modal (H100)...
+   Config: RAGEN WebShop PPO (Paper Specifications)
+   - Model: Qwen2.5-3B-Instruct
+   - Algorithm: PPO with GAE (γ=1.0, λ=1.0)
+   - Rollouts: 8 prompts × 16 rollouts per prompt
+   - Max turns: 5, Max actions: 10
+   - Steps: 100 iterations
+
+============================================================
+🤖 RAGEN WebShop PPO Training (RAGEN Paper Specs)
+============================================================
+
+📦 Extracting code...
+
+📦 Installing package...
+Obtaining file:///root/week_06
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.9.0)
+Requirement already satisfied: transformers>=4.35.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.57.1)
+Requirement already satisfied: datasets>=2.14.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.4.1)
+Requirement already satisfied: numpy>=1.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (2.2.6)
+Requirement already satisfied: tqdm>=4.66.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (4.67.1)
+Requirement already satisfied: pyyaml>=6.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (6.0.3)
+Requirement already satisfied: accelerate>=0.24.0 in /usr/local/lib/python3.10/site-packages (from tinyzero-ragen==0.2.0) (1.11.0)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (25.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.10/site-packages (from accelerate>=0.24.0->tinyzero-ragen==0.2.0) (0.6.2)
+Requirement already satisfied: filelock in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.20.0)
+Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (22.0.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.0)
+Requirement already satisfied: pandas in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.3.3)
+Requirement already satisfied: requests>=2.32.2 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.32.5)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.10/site-packages (from datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.70.18)
+Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.10/site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.13.2)
+Requirement already satisfied: anyio in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (4.11.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.10.5)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.10/site-packages (from httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.11)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.10/site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (4.15.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.10/site-packages (from huggingface_hub>=0.21.0->accelerate>=0.24.0->tinyzero-ragen==0.2.0) (1.2.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.4.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (5.0.1)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.22.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/site-packages (from requests>=2.32.2->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.5.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (1.13.1.3)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.10/site-packages (from torch>=2.0.0->tinyzero-ragen==0.2.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.10/site-packages (from transformers>=4.35.0->tinyzero-ragen==0.2.0) (0.22.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.0)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.10/site-packages (from anyio->httpx<1.0.0->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->tinyzero-ragen==0.2.0) (3.0.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.10/site-packages (from pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (2025.2)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.14.0->tinyzero-ragen==0.2.0) (1.17.0)
+Installing collected packages: tinyzero-ragen
+  Running setup.py develop for tinyzero-ragen
+  DEPRECATION: Legacy editable install of tinyzero-ragen==0.2.0 from file:///root/week_06 (setup.py develop) is deprecated. pip 25.3 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+Successfully installed tinyzero-ragen
+
+[notice] A new release of pip is available: 25.1.1 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+
+📥 Setting up WebShop...
+  Cloning WebShop repository...
+Cloning into '/root/WebShop'...
+✓ Copied items_shuffle_1000.json
+✓ Copied items_human_ins.json
+✓ Copied items_ins_v2_1000.json
+  Building search indexes...
+WARNING: Using incubator modules: jdk.incubator.vector
+  Loading products...
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 89488.03it/s]
+  Creating index documents...
+  Building Lucene index...
+WARNING: Using incubator modules: jdk.incubator.vector
+2025-11-10 05:55:41,143 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:205) - Setting log level to INFO
+2025-11-10 05:55:41,148 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:208) - ============ Loading Index Configuration ============
+2025-11-10 05:55:41,148 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:209) - AbstractIndexer settings:
+2025-11-10 05:55:41,148 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:210) -  + DocumentCollection path: search_engine/resources_100
+2025-11-10 05:55:41,148 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:211) -  + CollectionClass: JsonCollection
+2025-11-10 05:55:41,148 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:212) -  + Index path: search_engine/indexes_100
+2025-11-10 05:55:41,149 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:213) -  + Threads: 1
+2025-11-10 05:55:41,149 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:214) -  + Optimize (merge segments)? false
+Nov 10, 2025 5:55:41 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+2025-11-10 05:55:41,184 INFO  [main] index.IndexCollection (IndexCollection.java:246) - Using DefaultEnglishAnalyzer
+2025-11-10 05:55:41,184 INFO  [main] index.IndexCollection (IndexCollection.java:247) - Stemmer: porter
+2025-11-10 05:55:41,184 INFO  [main] index.IndexCollection (IndexCollection.java:248) - Keep stopwords? false
+2025-11-10 05:55:41,184 INFO  [main] index.IndexCollection (IndexCollection.java:249) - Stopwords file: null
+2025-11-10 05:55:41,294 INFO  [main] index.IndexCollection (IndexCollection.java:197) - IndexCollection settings:
+2025-11-10 05:55:41,294 INFO  [main] index.IndexCollection (IndexCollection.java:198) -  + Generator: DefaultLuceneDocumentGenerator
+2025-11-10 05:55:41,295 INFO  [main] index.IndexCollection (IndexCollection.java:199) -  + Language: en
+2025-11-10 05:55:41,295 INFO  [main] index.IndexCollection (IndexCollection.java:200) -  + Stemmer: porter
+2025-11-10 05:55:41,295 INFO  [main] index.IndexCollection (IndexCollection.java:201) -  + Keep stopwords? false
+2025-11-10 05:55:41,295 INFO  [main] index.IndexCollection (IndexCollection.java:202) -  + Stopwords: null
+2025-11-10 05:55:41,295 INFO  [main] index.IndexCollection (IndexCollection.java:203) -  + Store positions? true
+2025-11-10 05:55:41,296 INFO  [main] index.IndexCollection (IndexCollection.java:204) -  + Store docvectors? true
+2025-11-10 05:55:41,296 INFO  [main] index.IndexCollection (IndexCollection.java:205) -  + Store document "contents" field? false
+2025-11-10 05:55:41,296 INFO  [main] index.IndexCollection (IndexCollection.java:206) -  + Store document "raw" field? true
+2025-11-10 05:55:41,296 INFO  [main] index.IndexCollection (IndexCollection.java:207) -  + Additional fields to index: []
+2025-11-10 05:55:41,297 INFO  [main] index.IndexCollection (IndexCollection.java:208) -  + Whitelist: null
+2025-11-10 05:55:41,297 INFO  [main] index.IndexCollection (IndexCollection.java:209) -  + Pretokenized?: false
+2025-11-10 05:55:41,297 INFO  [main] index.IndexCollection (IndexCollection.java:210) -  + Codec: Lucene99
+2025-11-10 05:55:41,297 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:238) - ============ Indexing Collection ============
+2025-11-10 05:55:41,301 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:247) - Thread pool with 1 threads initialized.
+2025-11-10 05:55:41,301 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:248) - 1 file found in search_engine/resources_100
+2025-11-10 05:55:41,301 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:249) - Starting to index...
+2025-11-10 05:55:41,663 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:307) - Indexing Complete! 100 documents indexed
+2025-11-10 05:55:41,664 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:308) - ============ Final Counter Values ============
+2025-11-10 05:55:41,664 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:309) - indexed:              100
+2025-11-10 05:55:41,664 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:310) - unindexable:            0
+2025-11-10 05:55:41,664 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:311) - empty:                  0
+2025-11-10 05:55:41,664 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:312) - skipped:                0
+2025-11-10 05:55:41,665 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:313) - errors:                 0
+2025-11-10 05:55:41,668 INFO  [main] index.AbstractIndexer (AbstractIndexer.java:316) - Total 100 documents indexed in 00:00:00
+✓ Indexes built!
+
+🔍 Verifying environment...
+✓ Java: "21.0.9"
+
+============================================================
+🚀 STARTING RAGEN PPO TRAINING
+============================================================
+
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Warning: Gym version v0.24.0 has a number of critical issues with `gym.make` such that the `reset` and `step` functions are called before returning the environment. It is recommend to downgrading to v0.23.1 or upgrading to v0.25.1
+Additionally, Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Using incubator modules: jdk.incubator.vector
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+/usr/local/lib/python3.10/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+  from click.parser import split_arg_string
+Loading config from configs/ragen_webshop_ppo.yaml
+Creating WebShop dataloaders...
+Loading REAL WebShop dataset (split=train)...
+  Loading from: /root/WebShop/data/items_ins_v2_1000.json
+✓ Loaded 100 REAL WebShop tasks
+
+  Example: 
+Loading REAL WebShop dataset (split=test)...
+  Loading from: /root/WebShop/data/items_human_ins.json
+✓ Loaded 25 REAL WebShop tasks
+
+  Example: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr...
+Train samples: 100
+Eval samples: 25
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:37<00:37, 37.94s/it]Fetching 2 files: 100%|██████████| 2/2 [00:37<00:00, 18.97s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.15s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.48s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.59s/it]
+Models loaded successfully!
+
+🎓 CURRICULUM LEARNING ENABLED
+   Stages: [25, 50, 100] products
+   Starting at: 25 products
+   Check every: 20 steps
+
+Initializing environment...
+Initializing REAL WebShop Environment...
+  Max turns: 5
+  Product count: 100
+Products loaded.
+Keys cleaned.
+Attributes loaded.
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 83835.78it/s]
+Nov 10, 2025 5:56:50 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Loaded 501 goals.
+✓ REAL WebShop Environment initialized!
+✓ WebShop environment ready!
+
+🎯 Using Multi-Turn PPO Trainer (with trained critic)
+   Following RAGEN paper's specifications
+   - Trained critic for advantage estimation
+   - GAE with γ=1.0, λ=1.0
+   - Multi-turn environment interaction
+/root/WebShop/web_agent_site/envs/web_agent_text_env.py:212: DeprecationWarning: Call to deprecated method findAll. (Replaced by find_all) -- Deprecated since version 4.0.0.
+  texts = self._parse_html(html).findAll(text=True)
+/usr/local/lib/python3.10/site-packages/bs4/_deprecation.py:61: DeprecationWarning: The 'text' argument to find()-type methods is deprecated. Use 'string' instead.
+  return getattr(self, new_name)(*args, **kwargs)
+✓ PPO Trainer initialized with trained critic
+  - Clip ε: 0.2
+  - GAE: γ=1.0, λ=1.0
+  - Entropy coef: 0.001
+  - Trajectory filtering: ENABLED (start step 20, keep 50.0%)
+✓ Multi-Turn PPO Trainer initialized
+  - Rollout generation: Multi-turn environment interaction
+  - Training: PPO with trained critic
+[2025-11-10 05:56:50] Starting RAGEN training...
+[2025-11-10 05:56:51] Config: {'model': {'name': 'Qwen/Qwen2.5-3B-Instruct', 'ref_model': 'Qwen/Qwen2.5-3B-Instruct', 'max_length': 2048, 'sft_max_length': 512, 'device': 'cuda'}, 'trainer': {'type': 'ppo'}, 'ppo': {'learning_rate': 1e-05, 'clip_epsilon': 0.2, 'value_loss_coef': 0.5, 'entropy_coef': 0.001, 'max_grad_norm': 1.0, 'gamma': 1.0, 'gae_lambda': 1.0, 'format_penalty': -0.1}, 'rollout': {'prompts_per_batch': 8, 'rollouts_per_prompt': 16, 'max_turns': 5, 'max_actions_per_turn': 10}, 'sampling': {'temperature': 0.9, 'top_p': 0.9, 'top_k': 0}, 'training': {'num_epochs': 1, 'max_steps': 100, 'eval_every': 20, 'save_every': 20, 'batch_size': 8, 'num_update_loops': 1}, 'environment': {'type': 'webshop', 'max_turns': 5, 'num_products': 100}, 'evaluation': {'num_episodes': 256, 'temperature': 0.5, 'truncate_after_turns': 5}, 'uncertainty_filtering': {'enabled': True, 'keep_percent': 0.5, 'start_step': 20}, 'data': {'train_size': 100, 'eval_size': 25}, 'logging': {'use_wandb': False, 'log_every': 2}, 'seed': 42, 'curriculum': {'enabled': True, 'check_every': 20, 'stages': [{'products': 25, 'threshold': 0.05}, {'products': 50, 'threshold': 0.1}, {'products': 100, 'threshold': 0.15}]}}
+[2025-11-10 05:56:51] 
+⚠️  SKIPPING BC warm-start (fake demos cause mode collapse)
+[2025-11-10 05:56:51] ⚡ Skipping initial evaluation (debug/flag)
+[2025-11-10 05:56:51] 
+============================================================
+[2025-11-10 05:56:51] Starting Epoch 1/1
+[2025-11-10 05:56:51] ============================================================
+
+[1AEpoch 0:   0%|          | 0/100 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/100 [00:05<?, ?it/s, loss=6.5389, reward=-0.200, success=0.00%, step=0]
+[2025-11-10 05:56:57] Step 0: Loss=6.5389, Reward=-0.200, Success=0.00%
+Step 2: Loss=1.1431 (Policy=0.0000, Value=2.2862, Entropy=0.0000), Reward=0.150, Advantage=0.000, Value=-1.362
+[1AEpoch 0:   1%|          | 1/100 [00:05<09:14,  5.60s/it, loss=6.5389, reward=-0.200, success=0.00%, step=0]Epoch 0:   1%|          | 1/100 [00:07<09:14,  5.60s/it, loss=1.1431, reward=0.150, success=0.00%, step=1]
+[2025-11-10 05:57:01] Step 2: Loss=0.6153, Reward=-0.025, Success=0.00%
+[1AEpoch 0:   2%|▏         | 2/100 [00:07<06:04,  3.72s/it, loss=1.1431, reward=0.150, success=0.00%, step=1]Epoch 0:   2%|▏         | 2/100 [00:10<06:04,  3.72s/it, loss=0.6153, reward=-0.025, success=0.00%, step=2]
+Step 4: Loss=2.8758 (Policy=-0.0000, Value=5.7525, Entropy=0.3921), Reward=-0.200, Advantage=0.000, Value=-1.291
+[1AEpoch 0:   3%|▎         | 3/100 [00:10<05:04,  3.14s/it, loss=0.6153, reward=-0.025, success=0.00%, step=2]Epoch 0:   3%|▎         | 3/100 [00:14<05:04,  3.14s/it, loss=2.8758, reward=-0.200, success=0.00%, step=3]
+[1AEpoch 0:   4%|▍         | 4/100 [00:14<05:31,  3.46s/it, loss=2.8758, reward=-0.200, success=0.00%, step=3]
+[2025-11-10 05:57:08] Step 4: Loss=1.5454, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   4%|▍         | 4/100 [00:16<05:31,  3.46s/it, loss=1.5454, reward=-0.200, success=0.00%, step=4]
+Step 6: Loss=0.2874 (Policy=0.0000, Value=0.5756, Entropy=0.4072), Reward=-0.200, Advantage=-0.000, Value=-1.572
+[1AEpoch 0:   5%|▌         | 5/100 [00:17<05:05,  3.22s/it, loss=1.5454, reward=-0.200, success=0.00%, step=4]Epoch 0:   5%|▌         | 5/100 [00:18<05:05,  3.22s/it, loss=0.2874, reward=-0.200, success=0.00%, step=5]
+[1AEpoch 0:   6%|▌         | 6/100 [00:18<04:16,  2.73s/it, loss=0.2874, reward=-0.200, success=0.00%, step=5]Epoch 0:   6%|▌         | 6/100 [00:21<04:16,  2.73s/it, loss=1.1033, reward=-0.200, success=0.00%, step=6]
+[2025-11-10 05:57:13] Step 6: Loss=1.1033, Reward=-0.200, Success=0.00%
+Step 8: Loss=0.8419 (Policy=0.0000, Value=1.6852, Entropy=0.6842), Reward=-0.200, Advantage=-0.000, Value=-1.849
+[1AEpoch 0:   7%|▋         | 7/100 [00:21<04:15,  2.75s/it, loss=1.1033, reward=-0.200, success=0.00%, step=6]Epoch 0:   7%|▋         | 7/100 [00:25<04:15,  2.75s/it, loss=0.8419, reward=-0.200, success=0.00%, step=7]
+[2025-11-10 05:57:21] Step 8: Loss=1.3823, Reward=-0.200, Success=0.00%
+[1AEpoch 0:   8%|▊         | 8/100 [00:25<04:54,  3.20s/it, loss=0.8419, reward=-0.200, success=0.00%, step=7]Epoch 0:   8%|▊         | 8/100 [00:30<04:54,  3.20s/it, loss=1.3823, reward=-0.200, success=0.00%, step=8]
+Step 10: Loss=1.9708 (Policy=-0.0000, Value=3.9463, Entropy=2.3382), Reward=-0.200, Advantage=0.000, Value=-2.089
+[1AEpoch 0:   9%|▉         | 9/100 [00:30<05:28,  3.61s/it, loss=1.3823, reward=-0.200, success=0.00%, step=8]Epoch 0:   9%|▉         | 9/100 [00:34<05:28,  3.61s/it, loss=1.9708, reward=-0.200, success=0.00%, step=9]
+[1AEpoch 0:  10%|█         | 10/100 [00:34<05:44,  3.83s/it, loss=1.9708, reward=-0.200, success=0.00%, step=9]Epoch 0:  10%|█         | 10/100 [00:37<05:44,  3.83s/it, loss=1.3294, reward=-0.200, success=0.00%, step=10]
+[2025-11-10 05:57:29] Step 10: Loss=1.3294, Reward=-0.200, Success=0.00%
+Step 12: Loss=1.5978 (Policy=0.0000, Value=3.1970, Entropy=0.7113), Reward=-0.200, Advantage=-0.000, Value=-2.466
+[1AEpoch 0:  11%|█         | 11/100 [00:37<05:22,  3.62s/it, loss=1.3294, reward=-0.200, success=0.00%, step=10]Epoch 0:  11%|█         | 11/100 [00:41<05:22,  3.62s/it, loss=1.5978, reward=-0.200, success=0.00%, step=11]
+[2025-11-10 05:57:36] Step 12: Loss=1.4999, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  12%|█▏        | 12/100 [00:41<05:22,  3.67s/it, loss=1.5978, reward=-0.200, success=0.00%, step=11]Epoch 0:  12%|█▏        | 12/100 [00:44<05:22,  3.67s/it, loss=1.4999, reward=-0.200, success=0.00%, step=12]
+Step 14: Loss=1.2965 (Policy=-0.0000, Value=2.5945, Entropy=0.6892), Reward=-0.200, Advantage=0.000, Value=-2.886
+[1AEpoch 0:  13%|█▎        | 13/100 [00:44<05:09,  3.56s/it, loss=1.4999, reward=-0.200, success=0.00%, step=12]Epoch 0:  13%|█▎        | 13/100 [00:48<05:09,  3.56s/it, loss=1.2965, reward=-0.200, success=0.00%, step=13]
+[2025-11-10 05:57:43] Step 14: Loss=1.4389, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  14%|█▍        | 14/100 [00:48<05:10,  3.61s/it, loss=1.2965, reward=-0.200, success=0.00%, step=13]
+[1AEpoch 0:  14%|█▍        | 14/100 [00:52<05:10,  3.61s/it, loss=1.4389, reward=-0.200, success=0.00%, step=14]
+Step 16: Loss=1.5939 (Policy=0.0000, Value=3.1892, Entropy=0.7377), Reward=-0.200, Advantage=0.000, Value=-3.221
+[1AEpoch 0:  15%|█▌        | 15/100 [00:52<05:10,  3.66s/it, loss=1.4389, reward=-0.200, success=0.00%, step=14]Epoch 0:  15%|█▌        | 15/100 [00:56<05:10,  3.66s/it, loss=1.5939, reward=-0.200, success=0.00%, step=15]
+[1AEpoch 0:  16%|█▌        | 16/100 [00:56<05:10,  3.70s/it, loss=1.5939, reward=-0.200, success=0.00%, step=15]Epoch 0:  16%|█▌        | 16/100 [01:00<05:10,  3.70s/it, loss=1.5321, reward=-0.200, success=0.00%, step=16]
+[2025-11-10 05:57:51] Step 16: Loss=1.5321, Reward=-0.200, Success=0.00%
+Step 18: Loss=0.6694 (Policy=0.0000, Value=1.3400, Entropy=0.5752), Reward=-0.200, Advantage=-0.000, Value=-3.185
+[1AEpoch 0:  17%|█▋        | 17/100 [01:00<05:15,  3.80s/it, loss=1.5321, reward=-0.200, success=0.00%, step=16]Epoch 0:  17%|█▋        | 17/100 [01:04<05:15,  3.80s/it, loss=0.6694, reward=-0.200, success=0.00%, step=17]
+[1AEpoch 0:  18%|█▊        | 18/100 [01:04<05:19,  3.90s/it, loss=0.6694, reward=-0.200, success=0.00%, step=17]Epoch 0:  18%|█▊        | 18/100 [01:08<05:19,  3.90s/it, loss=1.0276, reward=-0.200, success=0.00%, step=18]
+[2025-11-10 05:57:59] Step 18: Loss=1.0276, Reward=-0.200, Success=0.00%
+Step 20: Loss=2.2867 (Policy=0.0000, Value=4.5752, Entropy=0.9346), Reward=-0.200, Advantage=0.000, Value=-3.352
+[1AEpoch 0:  19%|█▉        | 19/100 [01:08<05:18,  3.93s/it, loss=1.0276, reward=-0.200, success=0.00%, step=18]Epoch 0:  19%|█▉        | 19/100 [01:12<05:18,  3.93s/it, loss=2.2867, reward=-0.200, success=0.00%, step=19]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  20%|██        | 20/100 [01:12<05:15,  3.95s/it, loss=2.2867, reward=-0.200, success=0.00%, step=19]Epoch 0:  20%|██        | 20/100 [01:16<05:15,  3.95s/it, loss=1.8310, reward=-0.200, success=0.00%, step=20]
+
+[2025-11-10 05:58:07] Step 20: Loss=1.8310, Reward=-0.200, Success=0.00%
+[2025-11-10 05:58:07] 
+==================================================
+[2025-11-10 05:58:07] Running evaluation at step 20...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for "color 3t34 hair loss treatment under $50
+Explore website offers like Amazon, Walmart, and drugstores for deals on prescription-st'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[ESC] Return the search results.
+
+None of the products meet your criteria. [SEP]
+Task: Back to Search
+
+Can you please show me hair loss'
+    Parsed Action: 'back'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[ESC] return null Page 2 (Total results: 0) [ESC] return null Page 3 (Total results: 0) [ESC'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, generate a relevant'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", 'back', "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): 'for "x-x" size t-shirts with long sleeves for $9.99
+Search for "x-xx" size t-shirts with long sleeves for'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, suggest an appropriate'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, suggest a suitable'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Based on the given context, generate a relevant'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Back to Search
+
+Please provide a list of'
+    Parsed Action: 'back'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", 'back']
+  ================================================================================
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:25,  3.58s/it][A
+
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 dollars
+
+Instruction
+    Model Output (raw): 'for men's burgundy memory foam sneakers under $75.00.
+
+These are the results:
+
+[$69.00 - "BROOK'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+[1AEvaluating:   8%|▊         | 2/25 [00:07<01:22,  3.59s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for HDMI cables that are 75 feet in length and have a gold-plated connector.
+Compare prices from different sellers and look for any discounts or promotions.'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[ESC] Return to search
+
+It seems like there might be an issue with the search parameters or data availability. Typically, high-speed HDMI cables of 7'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+
+Sure, I can help you with that. Could you please specify the brand or any particular model you're interested in? Also, are there any'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[Skip]
+
+Sure, I can help you find some options! Please let me know if there are any specific brands or features you prefer. Otherwise, I'll'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+[1AEvaluating:  12%|█▏        | 3/25 [00:10<01:19,  3.61s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spandex with color: b
+    Model Output (raw): 'for "x-x women's short-sleeve button-up shirts" that are priced around $15.00.
+
+Search for "x-xx women'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+[1AEvaluating:  16%|█▌        | 4/25 [00:14<01:14,  3.57s/it][A
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 2 (Total results: 0) [SEP] Next > [SEP]
+Page 3 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+
+
+[1AEvaluating:  20%|██        | 5/25 [00:18<01:14,  3.70s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:21<01:08,  3.61s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:26<01:13,  4.06s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:32<01:21,  4.78s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:39<01:23,  5.23s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:45<01:24,  5.61s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:49<01:11,  5.14s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:53<01:02,  4.80s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:57<00:54,  4.57s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [01:01<00:48,  4.43s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [01:05<00:42,  4.30s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [01:09<00:37,  4.14s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [01:13<00:32,  4.02s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [01:17<00:27,  3.92s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [01:20<00:22,  3.80s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:24<00:18,  3.67s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:27<00:14,  3.56s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:30<00:10,  3.46s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:33<00:06,  3.40s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:37<00:03,  3.35s/it][A
+Evaluating: 100%|██████████| 25/25 [01:40<00:00,  3.32s/it][A
+
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 05:59:48] Eval - Success Rate: 0.00%
+[2025-11-10 05:59:48]    Curriculum: Stage 1/3 (25 products, 0.0% success)
+[2025-11-10 05:59:48] ==================================================
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_20.pt/checkpoint_20.pt
+[2025-11-10 06:00:56] Saved checkpoint to /outputs/webshop_ppo/checkpoint_20.pt
+
+Step 22: Loss=0.9816 (Policy=0.0000, Value=1.9649, Entropy=0.8114), Reward=-0.200, Advantage=0.000, Value=-2.792
+[1AEpoch 0:  21%|██        | 21/100 [04:05<1:12:00, 54.69s/it, loss=1.8310, reward=-0.200, success=0.00%, step=20]Epoch 0:  21%|██        | 21/100 [04:08<1:12:00, 54.69s/it, loss=0.9816, reward=-0.200, success=0.00%, step=21]
+[1AEpoch 0:  22%|██▏       | 22/100 [04:08<51:07, 39.33s/it, loss=0.9816, reward=-0.200, success=0.00%, step=21]  Epoch 0:  22%|██▏       | 22/100 [04:12<51:07, 39.33s/it, loss=1.0018, reward=-0.200, success=0.00%, step=22]
+[2025-11-10 06:01:03] Step 22: Loss=1.0018, Reward=-0.200, Success=0.00%
+Step 24: Loss=1.2332 (Policy=0.0000, Value=2.4685, Entropy=1.0703), Reward=-0.200, Advantage=0.000, Value=-2.606
+[1AEpoch 0:  23%|██▎       | 23/100 [04:12<36:36, 28.53s/it, loss=1.0018, reward=-0.200, success=0.00%, step=22]Epoch 0:  23%|██▎       | 23/100 [04:15<36:36, 28.53s/it, loss=1.2332, reward=-0.200, success=0.00%, step=23]
+[1AEpoch 0:  24%|██▍       | 24/100 [04:15<26:39, 21.04s/it, loss=1.2332, reward=-0.200, success=0.00%, step=23]Epoch 0:  24%|██▍       | 24/100 [04:19<26:39, 21.04s/it, loss=0.9541, reward=-0.200, success=0.00%, step=24]
+[2025-11-10 06:01:11] Step 24: Loss=0.9541, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 26: Loss=1.2122 (Policy=0.0000, Value=2.4274, Entropy=1.5400), Reward=-0.200, Advantage=-0.000, Value=-2.902
+[1AEpoch 0:  25%|██▌       | 25/100 [04:19<19:48, 15.85s/it, loss=0.9541, reward=-0.200, success=0.00%, step=24]Epoch 0:  25%|██▌       | 25/100 [04:23<19:48, 15.85s/it, loss=1.2122, reward=-0.200, success=0.00%, step=25]
+[1AEpoch 0:  26%|██▌       | 26/100 [04:23<15:01, 12.18s/it, loss=1.2122, reward=-0.200, success=0.00%, step=25]Epoch 0:  26%|██▌       | 26/100 [04:26<15:01, 12.18s/it, loss=0.8308, reward=-0.200, success=0.00%, step=26]
+[2025-11-10 06:01:18] Step 26: Loss=0.8308, Reward=-0.200, Success=0.00%
+Step 28: Loss=0.7585 (Policy=-0.0000, Value=1.5186, Entropy=0.7662), Reward=-0.200, Advantage=0.000, Value=-3.543
+[1AEpoch 0:  27%|██▋       | 27/100 [04:26<11:44,  9.65s/it, loss=0.8308, reward=-0.200, success=0.00%, step=26]Epoch 0:  27%|██▋       | 27/100 [04:30<11:44,  9.65s/it, loss=0.7585, reward=-0.200, success=0.00%, step=27]
+[1AEpoch 0:  28%|██▊       | 28/100 [04:30<09:27,  7.89s/it, loss=0.7585, reward=-0.200, success=0.00%, step=27]Epoch 0:  28%|██▊       | 28/100 [04:34<09:27,  7.89s/it, loss=0.5676, reward=-0.200, success=0.00%, step=28]
+[2025-11-10 06:01:25] Step 28: Loss=0.5676, Reward=-0.200, Success=0.00%
+Step 30: Loss=0.8021 (Policy=0.0000, Value=1.6087, Entropy=2.2445), Reward=-0.200, Advantage=-0.000, Value=-2.738
+[1AEpoch 0:  29%|██▉       | 29/100 [04:34<07:48,  6.60s/it, loss=0.5676, reward=-0.200, success=0.00%, step=28]Epoch 0:  29%|██▉       | 29/100 [04:37<07:48,  6.60s/it, loss=0.8021, reward=-0.200, success=0.00%, step=29]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  30%|███       | 30/100 [04:37<06:39,  5.71s/it, loss=0.8021, reward=-0.200, success=0.00%, step=29]Epoch 0:  30%|███       | 30/100 [04:41<06:39,  5.71s/it, loss=0.6478, reward=-0.200, success=0.00%, step=30]
+[2025-11-10 06:01:33] Step 30: Loss=0.6478, Reward=-0.200, Success=0.00%
+Step 32: Loss=0.3618 (Policy=-0.0000, Value=0.7259, Entropy=1.1969), Reward=-0.200, Advantage=0.000, Value=-3.689
+[1AEpoch 0:  31%|███       | 31/100 [04:41<05:50,  5.08s/it, loss=0.6478, reward=-0.200, success=0.00%, step=30]Epoch 0:  31%|███       | 31/100 [04:45<05:50,  5.08s/it, loss=0.3618, reward=-0.200, success=0.00%, step=31]
+[2025-11-10 06:01:40] Step 32: Loss=0.3766, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  32%|███▏      | 32/100 [04:45<05:18,  4.68s/it, loss=0.3618, reward=-0.200, success=0.00%, step=31]Epoch 0:  32%|███▏      | 32/100 [04:49<05:18,  4.68s/it, loss=0.3766, reward=-0.200, success=0.00%, step=32]
+Step 34: Loss=0.2541 (Policy=0.0000, Value=0.5087, Entropy=0.2434), Reward=-0.200, Advantage=-0.000, Value=-3.426
+[1AEpoch 0:  33%|███▎      | 33/100 [04:49<04:55,  4.41s/it, loss=0.3766, reward=-0.200, success=0.00%, step=32]Epoch 0:  33%|███▎      | 33/100 [04:53<04:55,  4.41s/it, loss=0.2541, reward=-0.200, success=0.00%, step=33]
+[2025-11-10 06:01:48] Step 34: Loss=0.2988, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  34%|███▍      | 34/100 [04:53<04:43,  4.30s/it, loss=0.2541, reward=-0.200, success=0.00%, step=33]Epoch 0:  34%|███▍      | 34/100 [04:57<04:43,  4.30s/it, loss=0.2988, reward=-0.200, success=0.00%, step=34]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 36: Loss=0.2876 (Policy=0.0000, Value=0.5769, Entropy=0.9053), Reward=-0.200, Advantage=-0.000, Value=-2.726
+[1AEpoch 0:  35%|███▌      | 35/100 [04:57<04:37,  4.27s/it, loss=0.2988, reward=-0.200, success=0.00%, step=34]Epoch 0:  35%|███▌      | 35/100 [05:01<04:37,  4.27s/it, loss=0.2876, reward=-0.200, success=0.00%, step=35]
+[1AEpoch 0:  36%|███▌      | 36/100 [05:01<04:25,  4.14s/it, loss=0.2876, reward=-0.200, success=0.00%, step=35]Epoch 0:  36%|███▌      | 36/100 [05:04<04:25,  4.14s/it, loss=0.1985, reward=-0.200, success=0.00%, step=36]
+[2025-11-10 06:01:56] Step 36: Loss=0.1985, Reward=-0.200, Success=0.00%
+Step 38: Loss=0.1270 (Policy=0.0000, Value=0.2549, Entropy=0.4399), Reward=-0.200, Advantage=-0.000, Value=-3.299
+[1AEpoch 0:  37%|███▋      | 37/100 [05:04<04:11,  4.00s/it, loss=0.1985, reward=-0.200, success=0.00%, step=36]Epoch 0:  37%|███▋      | 37/100 [05:08<04:11,  4.00s/it, loss=0.1270, reward=-0.200, success=0.00%, step=37]
+[1AEpoch 0:  38%|███▊      | 38/100 [05:08<03:59,  3.86s/it, loss=0.1270, reward=-0.200, success=0.00%, step=37]Epoch 0:  38%|███▊      | 38/100 [05:11<03:59,  3.86s/it, loss=0.2994, reward=-0.200, success=0.00%, step=38]
+[2025-11-10 06:02:03] Step 38: Loss=0.2994, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  39%|███▉      | 39/100 [05:11<03:50,  3.78s/it, loss=0.2994, reward=-0.200, success=0.00%, step=38]Step 40: Loss=0.1752 (Policy=0.0000, Value=0.3528, Entropy=1.1684), Reward=-0.200, Advantage=0.000, Value=-2.823
+Epoch 0:  39%|███▉      | 39/100 [05:15<03:50,  3.78s/it, loss=0.1752, reward=-0.200, success=0.00%, step=39]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[2025-11-10 06:02:10] Step 40: Loss=0.2278, Reward=-0.200, Success=0.00%
+[2025-11-10 06:02:10] 
+==================================================
+[2025-11-10 06:02:10] Running evaluation at step 40...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+[1AEpoch 0:  40%|████      | 40/100 [05:15<03:42,  3.70s/it, loss=0.1752, reward=-0.200, success=0.00%, step=39]Epoch 0:  40%|████      | 40/100 [05:18<03:42,  3.70s/it, loss=0.2278, reward=-0.200, success=0.00%, step=40]
+
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for "2 t  19.50. 9.99.0"
+
+This product is not available, please try another option.
+
+If'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+
+It seems there are no available products in your search criteria. Please check the product details or try a different search. If you need help, feel'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+
+It seems there are no available options that meet your criteria of less than $70.00 for a product with the exact specifications (color'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Generate a short story with the following words:'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+
+It seems there are no products available that match your criteria of $3T-34 for less than $70.00. Could'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): 'for "t,  1,  ,   1,  ,  ,  1,  ,  ,'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+
+Page 1
+(No results found) [SEP]
+Next > [SEP]
+
+Page 1
+(No results found) [SEP]'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP] Under $10.99 [SEP] Size  -  1T: - $  9. 9.'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+It seems there is no available data that matches the criteria'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+It seems there is no available data that matches your criteria'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+[1AEvaluating:   4%|▍         | 1/25 [00:03<01:13,  3.07s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]"]
+  ================================================================================
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 dollars
+
+Instruction
+    Model Output (raw): 'for "Men's 10, 19.99. 9, $9.99.
+
+Note: The prices may vary based on'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+
+Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+
+Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+
+Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] 10. 19.99.0.0. [SEP]
+
+Task: Generate a short story about a detective solving a'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:11,  3.13s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for a 75-foot HDMI cable priced at $49.99.
+
+This meets the requirement of being less than $50.00.'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+
+I couldn't find any HD-SDI cables for 75 feet less than $70.00. Please check if there are'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+
+Page 1
+Sorry, no results found. Please try another search. [SEP]
+Next > [SEP]
+
+Page 2
+Sorry,'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 1
+Sorry, no HD-SDI cables available in your specified size and price range.
+[SEP] Next > [SEP]'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Task: Find me a laptop under $500'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:08,  3.10s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spandex with color: b
+    Model Output (raw): 'for "Women's T-  19. -    1, $       1,'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP] Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+
+Page 1 (Total results: 0) [SEP] Next > [SEP]
+
+Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:07,  3.19s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:15<01:02,  3.13s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:18<00:59,  3.11s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:21<00:55,  3.09s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:24<00:52,  3.10s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:27<00:49,  3.08s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:31<00:46,  3.12s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:34<00:43,  3.09s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:37<00:39,  3.07s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:40<00:36,  3.06s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:43<00:33,  3.04s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:46<00:30,  3.06s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:49<00:27,  3.05s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:52<00:24,  3.05s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:55<00:21,  3.04s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [00:58<00:18,  3.04s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:01<00:15,  3.03s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:04<00:12,  3.02s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:07<00:09,  3.02s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:10<00:06,  3.02s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:13<00:03,  3.02s/it][A
+Evaluating: 100%|██████████| 25/25 [01:16<00:00,  3.06s/it][A
+
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 06:03:27] Eval - Success Rate: 0.00%
+[2025-11-10 06:03:27]    Curriculum: Stage 1/3 (25 products, 0.0% success)
+[2025-11-10 06:03:27] ==================================================
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_40.pt/checkpoint_40.pt
+[2025-11-10 06:04:36] Saved checkpoint to /outputs/webshop_ppo/checkpoint_40.pt
+
+Step 42: Loss=0.0628 (Policy=0.0000, Value=0.1270, Entropy=0.6830), Reward=-0.200, Advantage=-0.000, Value=-2.825
+[1AEpoch 0:  41%|████      | 41/100 [07:44<46:36, 47.39s/it, loss=0.2278, reward=-0.200, success=0.00%, step=40]Epoch 0:  41%|████      | 41/100 [07:48<46:36, 47.39s/it, loss=0.0628, reward=-0.200, success=0.00%, step=41]
+[1AEpoch 0:  42%|████▏     | 42/100 [07:48<33:02, 34.18s/it, loss=0.0628, reward=-0.200, success=0.00%, step=41]Epoch 0:  42%|████▏     | 42/100 [07:51<33:02, 34.18s/it, loss=0.3076, reward=-0.200, success=0.00%, step=42]
+[2025-11-10 06:04:43] Step 42: Loss=0.3076, Reward=-0.200, Success=0.00%
+Step 44: Loss=0.4946 (Policy=-0.0000, Value=0.9921, Entropy=1.4622), Reward=-0.200, Advantage=0.000, Value=-2.406
+[1AEpoch 0:  43%|████▎     | 43/100 [07:51<23:42, 24.96s/it, loss=0.3076, reward=-0.200, success=0.00%, step=42]Epoch 0:  43%|████▎     | 43/100 [07:55<23:42, 24.96s/it, loss=0.4946, reward=-0.200, success=0.00%, step=43]
+[1AEpoch 0:  44%|████▍     | 44/100 [07:55<17:18, 18.55s/it, loss=0.4946, reward=-0.200, success=0.00%, step=43]Epoch 0:  44%|████▍     | 44/100 [07:58<17:18, 18.55s/it, loss=0.3103, reward=-0.200, success=0.00%, step=44]
+[2025-11-10 06:04:50] Step 44: Loss=0.3103, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 46: Loss=0.4202 (Policy=0.0000, Value=0.8420, Entropy=0.8131), Reward=-0.200, Advantage=-0.000, Value=-3.867
+[1AEpoch 0:  45%|████▌     | 45/100 [07:58<12:53, 14.06s/it, loss=0.3103, reward=-0.200, success=0.00%, step=44]Epoch 0:  45%|████▌     | 45/100 [08:02<12:53, 14.06s/it, loss=0.4202, reward=-0.200, success=0.00%, step=45]
+[1AEpoch 0:  46%|████▌     | 46/100 [08:02<09:49, 10.92s/it, loss=0.4202, reward=-0.200, success=0.00%, step=45]Epoch 0:  46%|████▌     | 46/100 [08:05<09:49, 10.92s/it, loss=0.4232, reward=-0.200, success=0.00%, step=46]
+[2025-11-10 06:04:57] Step 46: Loss=0.4232, Reward=-0.200, Success=0.00%
+Step 48: Loss=0.5167 (Policy=0.0000, Value=1.0340, Entropy=0.2715), Reward=-0.200, Advantage=-0.000, Value=-2.295
+[1AEpoch 0:  47%|████▋     | 47/100 [08:05<07:41,  8.71s/it, loss=0.4232, reward=-0.200, success=0.00%, step=46]Epoch 0:  47%|████▋     | 47/100 [08:09<07:41,  8.71s/it, loss=0.5167, reward=-0.200, success=0.00%, step=47]
+[1AEpoch 0:  48%|████▊     | 48/100 [08:09<06:13,  7.19s/it, loss=0.5167, reward=-0.200, success=0.00%, step=47]Epoch 0:  48%|████▊     | 48/100 [08:13<06:13,  7.19s/it, loss=0.3940, reward=-0.200, success=0.00%, step=48]
+[2025-11-10 06:05:04] Step 48: Loss=0.3940, Reward=-0.200, Success=0.00%
+Step 50: Loss=0.2573 (Policy=0.0000, Value=0.5169, Entropy=1.1868), Reward=-0.200, Advantage=-0.000, Value=-2.585
+[1AEpoch 0:  49%|████▉     | 49/100 [08:13<05:11,  6.12s/it, loss=0.3940, reward=-0.200, success=0.00%, step=48]Epoch 0:  49%|████▉     | 49/100 [08:16<05:11,  6.12s/it, loss=0.2573, reward=-0.200, success=0.00%, step=49]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  50%|█████     | 50/100 [08:16<04:28,  5.36s/it, loss=0.2573, reward=-0.200, success=0.00%, step=49]Epoch 0:  50%|█████     | 50/100 [08:20<04:28,  5.36s/it, loss=0.4495, reward=-0.200, success=0.00%, step=50]
+[2025-11-10 06:05:11] Step 50: Loss=0.4495, Reward=-0.200, Success=0.00%
+Step 52: Loss=8.5457 (Policy=-0.0000, Value=17.0917, Entropy=0.2005), Reward=-0.200, Advantage=0.000, Value=-5.871
+[1AEpoch 0:  51%|█████     | 51/100 [08:20<03:56,  4.83s/it, loss=0.4495, reward=-0.200, success=0.00%, step=50]Epoch 0:  51%|█████     | 51/100 [08:24<03:56,  4.83s/it, loss=8.5457, reward=-0.200, success=0.00%, step=51]
+[2025-11-10 06:05:19] Step 52: Loss=5.5527, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  52%|█████▏    | 52/100 [08:24<03:34,  4.48s/it, loss=8.5457, reward=-0.200, success=0.00%, step=51]Epoch 0:  52%|█████▏    | 52/100 [08:27<03:34,  4.48s/it, loss=5.5527, reward=-0.200, success=0.00%, step=52]
+Step 54: Loss=1.1601 (Policy=0.0000, Value=2.3206, Entropy=0.1792), Reward=-0.200, Advantage=-0.000, Value=-3.583
+[1AEpoch 0:  53%|█████▎    | 53/100 [08:27<03:18,  4.22s/it, loss=5.5527, reward=-0.200, success=0.00%, step=52]Epoch 0:  53%|█████▎    | 53/100 [08:31<03:18,  4.22s/it, loss=1.1601, reward=-0.200, success=0.00%, step=53]
+[1AEpoch 0:  54%|█████▍    | 54/100 [08:31<03:03,  3.99s/it, loss=1.1601, reward=-0.200, success=0.00%, step=53]Epoch 0:  54%|█████▍    | 54/100 [08:34<03:03,  3.99s/it, loss=0.9496, reward=-0.200, success=0.00%, step=54]
+[2025-11-10 06:05:26] Step 54: Loss=0.9496, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 56: Loss=0.4036 (Policy=0.0000, Value=0.8076, Entropy=0.1781), Reward=-0.200, Advantage=-0.000, Value=-2.579
+[1AEpoch 0:  55%|█████▌    | 55/100 [08:34<02:52,  3.84s/it, loss=0.9496, reward=-0.200, success=0.00%, step=54]Epoch 0:  55%|█████▌    | 55/100 [08:38<02:52,  3.84s/it, loss=0.4036, reward=-0.200, success=0.00%, step=55]
+[1AEpoch 0:  56%|█████▌    | 56/100 [08:38<02:43,  3.72s/it, loss=0.4036, reward=-0.200, success=0.00%, step=55]Epoch 0:  56%|█████▌    | 56/100 [08:41<02:43,  3.72s/it, loss=0.4027, reward=-0.200, success=0.00%, step=56]
+[2025-11-10 06:05:33] Step 56: Loss=0.4027, Reward=-0.200, Success=0.00%
+Step 58: Loss=0.2886 (Policy=0.0000, Value=0.5781, Entropy=0.4906), Reward=-0.200, Advantage=0.000, Value=-2.366
+[1AEpoch 0:  57%|█████▋    | 57/100 [08:41<02:39,  3.71s/it, loss=0.4027, reward=-0.200, success=0.00%, step=56]Epoch 0:  57%|█████▋    | 57/100 [08:45<02:39,  3.71s/it, loss=0.2886, reward=-0.200, success=0.00%, step=57]
+[1AEpoch 0:  58%|█████▊    | 58/100 [08:45<02:33,  3.64s/it, loss=0.2886, reward=-0.200, success=0.00%, step=57]
+[2025-11-10 06:05:40] Step 58: Loss=0.3035, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  58%|█████▊    | 58/100 [08:48<02:33,  3.64s/it, loss=0.3035, reward=-0.200, success=0.00%, step=58]
+[1AEpoch 0:  59%|█████▉    | 59/100 [08:50<02:43,  3.99s/it, loss=0.3035, reward=-0.200, success=0.00%, step=58]Step 60: Loss=0.1855 (Policy=0.0000, Value=0.3713, Entropy=0.1206), Reward=-0.200, Advantage=0.000, Value=-1.972
+Epoch 0:  59%|█████▉    | 59/100 [08:53<02:43,  3.99s/it, loss=0.1855, reward=-0.200, success=0.00%, step=59]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  60%|██████    | 60/100 [08:53<02:32,  3.81s/it, loss=0.1855, reward=-0.200, success=0.00%, step=59]
+[2025-11-10 06:05:48] Step 60: Loss=0.2131, Reward=-0.200, Success=0.00%
+[2025-11-10 06:05:48] 
+==================================================
+[2025-11-10 06:05:48] Running evaluation at step 60...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+[1AEpoch 0:  60%|██████    | 60/100 [08:56<02:32,  3.81s/it, loss=0.2131, reward=-0.200, success=0.00%, step=60]
+
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for "[[[[[[[[[[[[[[[[[[[[[[[[[[
+[1[1'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+Sorry, but there are currently no product listings that meet your criteria of less than $70.00 for size 3[34'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP] As of my last update, there are no specific products listed that fit your criteria of $3T34 (30[US]) and'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[{"price": "2999.99}美元] [SEP] Next > [SEP] 您的订单总价为'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[{"price": "2999.99}美元] [SEP] Next > [SEP] [None of the above options'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): 'for[[[[[[[[[[ "[[[[[[[[[[[["[["[["[["[["'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or prices, but I can provide a hypothetical example based on typical retail prices'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or prices, but I can suggest a potential option based on typical market prices'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or pricing information. However, based on typical trends, here’s a suggestion'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or prices, but I can suggest some options based on typical market prices.'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+[1AEvaluating:   4%|▍         | 1/25 [00:02<01:11,  3.00s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]"]
+  ================================================================================
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 dollars
+
+Instruction
+    Model Output (raw): 'for "[[[[[[[[[[[[[[[[[[[[
+[10[ [ 3999'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or pricing information. However, based on typical retail prices, you might find'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] As of my last update, there are no available listings that meet your specific criteria for men's fashion sneakers under $80.00.'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[{"price": "4999.99} [美元] [$4999.99] [SEP] Next'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or prices, but I can provide you with a hypothetical example based on typical'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:09,  3.03s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for "75 feet HDMI cable (4K) - $499.99
+[$499.99] [$499'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP] As of now, there are no available listings that meet your criteria for 75 feet gold-plated HDMI cables under $70.0'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 1
+[{"price": "4999.99, "size": "75 inches"}] [SEP]'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 1 (Total results: 0) [SEP] Next > [SEP] Page 1 (Total results: 0) ['
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+Page 1
+[{"price": "4999.99, "quantity": 1, "size": "2m'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:06,  3.01s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spandex with color: b
+    Model Output (raw): 'for "[[[[[[[[[[[[[[[[[[[[[[
+[对不起，我无法提供具体的商品'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or pricing information. However, based on typical market trends, here's a'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or pricing information, but I can help you find a suitable option based on'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or prices, but I can suggest a potential option based on typical market pricing'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP] As an AI, I don't have real-time access to current inventory or prices, but I can help you find a suitable option based on typical'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:03,  3.04s/it][A
+
+[1AEvaluating:  20%|██        | 5/25 [00:15<01:00,  3.05s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:18<00:57,  3.03s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:21<00:55,  3.06s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:24<00:51,  3.03s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:27<00:48,  3.05s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:30<00:45,  3.03s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:33<00:42,  3.02s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:36<00:39,  3.02s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:39<00:36,  3.01s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:42<00:33,  3.01s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:45<00:30,  3.00s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:48<00:27,  3.03s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:51<00:24,  3.02s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:54<00:21,  3.02s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [00:57<00:18,  3.01s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [01:00<00:15,  3.01s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:03<00:12,  3.01s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:06<00:09,  3.01s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:09<00:06,  3.01s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:12<00:03,  3.00s/it][A
+Evaluating: 100%|██████████| 25/25 [01:15<00:00,  3.00s/it][A
+
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 06:07:03] Eval - Success Rate: 0.00%
+[2025-11-10 06:07:03]    Curriculum: Stage 1/3 (25 products, 0.0% success)
+[2025-11-10 06:07:03] ==================================================
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_60.pt/checkpoint_60.pt
+[2025-11-10 06:08:08] Saved checkpoint to /outputs/webshop_ppo/checkpoint_60.pt
+
+Step 62: Loss=0.2531 (Policy=0.0000, Value=0.5073, Entropy=0.5954), Reward=-0.200, Advantage=-0.000, Value=-1.967
+[1AEpoch 0:  61%|██████    | 61/100 [11:16<29:41, 45.69s/it, loss=0.2131, reward=-0.200, success=0.00%, step=60]Epoch 0:  61%|██████    | 61/100 [11:20<29:41, 45.69s/it, loss=0.2531, reward=-0.200, success=0.00%, step=61]
+[1AEpoch 0:  62%|██████▏   | 62/100 [11:20<20:53, 32.99s/it, loss=0.2531, reward=-0.200, success=0.00%, step=61]Epoch 0:  62%|██████▏   | 62/100 [11:23<20:53, 32.99s/it, loss=0.1807, reward=-0.200, success=0.00%, step=62]
+[2025-11-10 06:08:15] Step 62: Loss=0.1807, Reward=-0.200, Success=0.00%
+Step 64: Loss=0.1665 (Policy=-0.0000, Value=0.3336, Entropy=0.2743), Reward=-0.200, Advantage=0.000, Value=-1.755
+[1AEpoch 0:  63%|██████▎   | 63/100 [11:23<14:54, 24.17s/it, loss=0.1807, reward=-0.200, success=0.00%, step=62]Epoch 0:  63%|██████▎   | 63/100 [11:27<14:54, 24.17s/it, loss=0.1665, reward=-0.200, success=0.00%, step=63]
+[1AEpoch 0:  64%|██████▍   | 64/100 [11:27<10:49, 18.03s/it, loss=0.1665, reward=-0.200, success=0.00%, step=63]Epoch 0:  64%|██████▍   | 64/100 [11:31<10:49, 18.03s/it, loss=0.7188, reward=-0.200, success=0.00%, step=64]
+[2025-11-10 06:08:22] Step 64: Loss=0.7188, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 66: Loss=1.0069 (Policy=0.0000, Value=2.0156, Entropy=0.8749), Reward=-0.200, Advantage=-0.000, Value=-1.506
+[1AEpoch 0:  65%|██████▌   | 65/100 [11:31<08:00, 13.72s/it, loss=0.7188, reward=-0.200, success=0.00%, step=64]Epoch 0:  65%|██████▌   | 65/100 [11:34<08:00, 13.72s/it, loss=1.0069, reward=-0.200, success=0.00%, step=65]
+[1AEpoch 0:  66%|██████▌   | 66/100 [11:34<06:04, 10.72s/it, loss=1.0069, reward=-0.200, success=0.00%, step=65][2025-11-10 06:08:30] Step 66: Loss=0.5951, Reward=-0.200, Success=0.00%
+Epoch 0:  66%|██████▌   | 66/100 [11:38<06:04, 10.72s/it, loss=0.5951, reward=-0.200, success=0.00%, step=66]
+Step 68: Loss=0.1915 (Policy=0.0000, Value=0.3841, Entropy=0.5849), Reward=-0.200, Advantage=-0.000, Value=-2.286
+[1AEpoch 0:  67%|██████▋   | 67/100 [11:38<04:44,  8.61s/it, loss=0.5951, reward=-0.200, success=0.00%, step=66]Epoch 0:  67%|██████▋   | 67/100 [11:42<04:44,  8.61s/it, loss=0.1915, reward=-0.200, success=0.00%, step=67]
+[2025-11-10 06:08:37] Step 68: Loss=0.1218, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  68%|██████▊   | 68/100 [11:42<03:47,  7.10s/it, loss=0.1915, reward=-0.200, success=0.00%, step=67]Epoch 0:  68%|██████▊   | 68/100 [11:45<03:47,  7.10s/it, loss=0.1218, reward=-0.200, success=0.00%, step=68]
+Step 70: Loss=0.0491 (Policy=-0.0000, Value=0.0995, Entropy=0.6591), Reward=-0.200, Advantage=0.000, Value=-2.514
+[1AEpoch 0:  69%|██████▉   | 69/100 [11:45<03:07,  6.04s/it, loss=0.1218, reward=-0.200, success=0.00%, step=68]Epoch 0:  69%|██████▉   | 69/100 [11:49<03:07,  6.04s/it, loss=0.0491, reward=-0.200, success=0.00%, step=69]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  70%|███████   | 70/100 [11:49<02:39,  5.32s/it, loss=0.0491, reward=-0.200, success=0.00%, step=69]Epoch 0:  70%|███████   | 70/100 [11:52<02:39,  5.32s/it, loss=0.2174, reward=-0.200, success=0.00%, step=70]
+[2025-11-10 06:08:44] Step 70: Loss=0.2174, Reward=-0.200, Success=0.00%
+Step 72: Loss=0.2937 (Policy=-0.0000, Value=0.5892, Entropy=0.8575), Reward=-0.200, Advantage=0.000, Value=-2.236
+[1AEpoch 0:  71%|███████   | 71/100 [11:52<02:19,  4.81s/it, loss=0.2174, reward=-0.200, success=0.00%, step=70]Epoch 0:  71%|███████   | 71/100 [11:56<02:19,  4.81s/it, loss=0.2937, reward=-0.200, success=0.00%, step=71]
+[2025-11-10 06:08:51] Step 72: Loss=0.2292, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  72%|███████▏  | 72/100 [11:56<02:04,  4.43s/it, loss=0.2937, reward=-0.200, success=0.00%, step=71]Epoch 0:  72%|███████▏  | 72/100 [12:00<02:04,  4.43s/it, loss=0.2292, reward=-0.200, success=0.00%, step=72]
+Step 74: Loss=0.1613 (Policy=-0.0000, Value=0.3239, Entropy=0.6611), Reward=-0.200, Advantage=0.000, Value=-3.326
+[1AEpoch 0:  73%|███████▎  | 73/100 [12:00<01:52,  4.16s/it, loss=0.2292, reward=-0.200, success=0.00%, step=72]Epoch 0:  73%|███████▎  | 73/100 [12:03<01:52,  4.16s/it, loss=0.1613, reward=-0.200, success=0.00%, step=73]
+[1AEpoch 0:  74%|███████▍  | 74/100 [12:03<01:42,  3.95s/it, loss=0.1613, reward=-0.200, success=0.00%, step=73]Epoch 0:  74%|███████▍  | 74/100 [12:06<01:42,  3.95s/it, loss=0.1192, reward=-0.200, success=0.00%, step=74]
+[2025-11-10 06:08:58] Step 74: Loss=0.1192, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 76: Loss=0.0894 (Policy=0.0000, Value=0.1802, Entropy=0.7052), Reward=-0.200, Advantage=-0.000, Value=-3.327
+[1AEpoch 0:  75%|███████▌  | 75/100 [12:06<01:35,  3.81s/it, loss=0.1192, reward=-0.200, success=0.00%, step=74]Epoch 0:  75%|███████▌  | 75/100 [12:10<01:35,  3.81s/it, loss=0.0894, reward=-0.200, success=0.00%, step=75]
+[1AEpoch 0:  76%|███████▌  | 76/100 [12:10<01:28,  3.70s/it, loss=0.0894, reward=-0.200, success=0.00%, step=75]Epoch 0:  76%|███████▌  | 76/100 [12:13<01:28,  3.70s/it, loss=0.1382, reward=-0.200, success=0.00%, step=76]
+[2025-11-10 06:09:05] Step 76: Loss=0.1382, Reward=-0.200, Success=0.00%
+Step 78: Loss=0.1013 (Policy=-0.0000, Value=0.2047, Entropy=1.1037), Reward=-0.200, Advantage=0.000, Value=-2.841
+[1AEpoch 0:  77%|███████▋  | 77/100 [12:13<01:23,  3.63s/it, loss=0.1382, reward=-0.200, success=0.00%, step=76]Epoch 0:  77%|███████▋  | 77/100 [12:17<01:23,  3.63s/it, loss=0.1013, reward=-0.200, success=0.00%, step=77]
+[1AEpoch 0:  78%|███████▊  | 78/100 [12:17<01:18,  3.57s/it, loss=0.1013, reward=-0.200, success=0.00%, step=77]Epoch 0:  78%|███████▊  | 78/100 [12:20<01:18,  3.57s/it, loss=0.4620, reward=-0.200, success=0.00%, step=78]
+[2025-11-10 06:09:12] Step 78: Loss=0.4620, Reward=-0.200, Success=0.00%
+Step 80: Loss=0.9038 (Policy=0.0000, Value=1.8092, Entropy=0.8299), Reward=-0.200, Advantage=0.000, Value=-4.171
+[1AEpoch 0:  79%|███████▉  | 79/100 [12:20<01:13,  3.52s/it, loss=0.4620, reward=-0.200, success=0.00%, step=78]Epoch 0:  79%|███████▉  | 79/100 [12:24<01:13,  3.52s/it, loss=0.9038, reward=-0.200, success=0.00%, step=79]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  80%|████████  | 80/100 [12:24<01:09,  3.46s/it, loss=0.9038, reward=-0.200, success=0.00%, step=79]Epoch 0:  80%|████████  | 80/100 [12:27<01:09,  3.46s/it, loss=0.5286, reward=-0.200, success=0.00%, step=80]
+
+[2025-11-10 06:09:18] Step 80: Loss=0.5286, Reward=-0.200, Success=0.00%
+[2025-11-10 06:09:18] 
+==================================================
+[2025-11-10 06:09:18] Running evaluation at step 80...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for[.  "[.  " [.
+[  [.
+[  [.
+[  [.
+[  [.
+[  [.
+['
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+
+[No results found] [SEP] Next > [Sep]
+[No results found] [Sep] Next > [Sep] [No results'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[No results found] [SEP]
+
+Please provide some options or let me know if you need more details. [SEP]
+Task: Find me'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[No results found] [SEP] Next > [Sep] [ ] [Sep] [ ] [Sep] [ ] [Sep] ['
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[No results found] [SEP] Next > [SEP]
+
+Page 2 (Total results: 0) [SEP] Next > ['
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): 'for[. "B. 100[99. 99
+
+I apologize, but the provided price of $99 is not less'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+
+[No results found that meet the criteria.] [SEP]
+Next > [SEP] Task: Find me a pair of[ [ ['
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+[ "[. 99. [ " 30. [ " 99. [ " 30. [ "'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+
+[No results found that meet the criteria.]
+
+Given the constraints, there are no t-shirts available that match the specified criteria of being under $2'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+[1AEvaluating:   4%|▍         | 1/25 [00:02<01:11,  3.00s/it][A
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+[ ". 90[ "." 99[ " 99[ [SEP]
+
+[ "10[ "."'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]"]
+  ================================================================================
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+
+
+
+  Turn 1:
+    Observation: Task: Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 dollars
+
+Instruction
+    Model Output (raw): 'for[. 9. 99. 100. 99 [Search for[ 10. 100.'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[ "[ "B. 9. 299. 99[ [ " [ " [ "B. 9.'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[ "[ "B. 12.99" [ "C. 10.99 [ "D. 9'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[No result found that meets the criteria.] [SEP] Next > [SEP] To provide you with accurate options, I'll need a list'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+
+[No results found that meet the criteria.] [SEP]
+Next> [SEP] [No results found that meet the criteria.] [SEP]'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:09,  3.01s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for "[[ "70" 99.9" 70.19 [[$[ "99. 100.'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+[No results found] [SEP] Next > [SEP]
+
+Page 2 (Total results: 0) [SEP] Next > ['
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+[SearchResult] No results found. [SEP] Next > [SEP]
+
+Page 2 (Total results: 0) [SEP]'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+[SearchResult] [ "[ "Toshiba 2m 3m HDMI Cable" 999. [[$99'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+[No results found that meet the criteria.] [SEP] Next > [Sep] [SEP]
+
+Page 2 (Total results: 0'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+[1AEvaluating:  12%|█▏        | 3/25 [00:08<01:05,  3.00s/it][A
+
+
+  Turn 1:
+    Observation: Task: Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spandex with color: b
+    Model Output (raw): 'for: "[. 9. 100% T-恤, 999. 90[
+
+[Search for: "'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+[ "[ " 9.  " 99.  " [ 109.  " [ 99.'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+[ "[ " 9. 0[ " 99. 0[ " 99. 0[ " 9'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+[ "[ " 9.  " 99.  " 100.  " 109.  "'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+[ "[ " 9. 100[ " 99[ [ " [ " 90[ " 98'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+[1AEvaluating:  16%|█▌        | 4/25 [00:11<01:02,  2.99s/it][A
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+[1AEvaluating:  20%|██        | 5/25 [00:15<01:00,  3.00s/it][A
+
+[1AEvaluating:  24%|██▍       | 6/25 [00:17<00:56,  3.00s/it][A
+
+[1AEvaluating:  28%|██▊       | 7/25 [00:21<00:54,  3.01s/it][A
+
+[1AEvaluating:  32%|███▏      | 8/25 [00:23<00:50,  3.00s/it][A
+
+[1AEvaluating:  36%|███▌      | 9/25 [00:27<00:48,  3.00s/it][A
+
+[1AEvaluating:  40%|████      | 10/25 [00:30<00:44,  3.00s/it][A
+
+[1AEvaluating:  44%|████▍     | 11/25 [00:33<00:42,  3.01s/it][A
+
+[1AEvaluating:  48%|████▊     | 12/25 [00:36<00:39,  3.00s/it][A
+
+[1AEvaluating:  52%|█████▏    | 13/25 [00:39<00:35,  3.00s/it][A
+
+[1AEvaluating:  56%|█████▌    | 14/25 [00:42<00:32,  3.00s/it][A
+
+[1AEvaluating:  60%|██████    | 15/25 [00:45<00:29,  3.00s/it][A
+
+[1AEvaluating:  64%|██████▍   | 16/25 [00:47<00:26,  2.99s/it][A
+
+[1AEvaluating:  68%|██████▊   | 17/25 [00:50<00:23,  2.99s/it][A
+
+[1AEvaluating:  72%|███████▏  | 18/25 [00:53<00:20,  3.00s/it][A
+
+[1AEvaluating:  76%|███████▌  | 19/25 [00:56<00:17,  2.99s/it][A
+
+[1AEvaluating:  80%|████████  | 20/25 [00:59<00:14,  2.99s/it][A
+
+[1AEvaluating:  84%|████████▍ | 21/25 [01:02<00:11,  2.99s/it][A
+
+[1AEvaluating:  88%|████████▊ | 22/25 [01:05<00:08,  2.99s/it][A
+
+[1AEvaluating:  92%|█████████▏| 23/25 [01:08<00:05,  3.00s/it][A
+
+[1AEvaluating:  96%|█████████▌| 24/25 [01:11<00:02,  3.00s/it][A
+Evaluating: 100%|██████████| 25/25 [01:14<00:00,  3.00s/it][A
+
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 06:10:33] Eval - Success Rate: 0.00%
+[2025-11-10 06:10:33]    Curriculum: Stage 1/3 (25 products, 0.0% success)
+[2025-11-10 06:10:33] ==================================================
+
+[1A                                                           [ACheckpoint saved to /outputs/webshop_ppo/checkpoint_80.pt/checkpoint_80.pt
+[2025-11-10 06:11:43] Saved checkpoint to /outputs/webshop_ppo/checkpoint_80.pt
+
+Step 82: Loss=0.3192 (Policy=-0.0000, Value=0.6411, Entropy=1.3350), Reward=-0.200, Advantage=0.000, Value=-2.644
+[1AEpoch 0:  81%|████████  | 81/100 [14:51<14:47, 46.71s/it, loss=0.5286, reward=-0.200, success=0.00%, step=80]Epoch 0:  81%|████████  | 81/100 [14:55<14:47, 46.71s/it, loss=0.3192, reward=-0.200, success=0.00%, step=81]
+[1AEpoch 0:  82%|████████▏ | 82/100 [14:55<10:07, 33.77s/it, loss=0.3192, reward=-0.200, success=0.00%, step=81]
+[2025-11-10 06:11:50] Step 82: Loss=0.2795, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  82%|████████▏ | 82/100 [14:58<10:07, 33.77s/it, loss=0.2795, reward=-0.200, success=0.00%, step=82]
+Step 84: Loss=0.1146 (Policy=0.0000, Value=0.2311, Entropy=0.8962), Reward=-0.200, Advantage=0.000, Value=-3.252
+[1AEpoch 0:  83%|████████▎ | 83/100 [14:58<06:59, 24.65s/it, loss=0.2795, reward=-0.200, success=0.00%, step=82]Epoch 0:  83%|████████▎ | 83/100 [15:02<06:59, 24.65s/it, loss=0.1146, reward=-0.200, success=0.00%, step=83]
+[1AEpoch 0:  84%|████████▍ | 84/100 [15:02<04:56, 18.50s/it, loss=0.1146, reward=-0.200, success=0.00%, step=83]Epoch 0:  84%|████████▍ | 84/100 [15:06<04:56, 18.50s/it, loss=0.1474, reward=-0.200, success=0.00%, step=84]
+[2025-11-10 06:11:57] Step 84: Loss=0.1474, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 86: Loss=0.0656 (Policy=-0.0000, Value=0.1325, Entropy=0.6599), Reward=-0.200, Advantage=0.000, Value=-3.065
+[1AEpoch 0:  85%|████████▌ | 85/100 [15:06<03:29, 13.99s/it, loss=0.1474, reward=-0.200, success=0.00%, step=84]Epoch 0:  85%|████████▌ | 85/100 [15:09<03:29, 13.99s/it, loss=0.0656, reward=-0.200, success=0.00%, step=85]
+[2025-11-10 06:12:04] Step 86: Loss=0.1225, Reward=-0.200, Success=0.00%
+[1AEpoch 0:  86%|████████▌ | 86/100 [15:09<02:31, 10.85s/it, loss=0.0656, reward=-0.200, success=0.00%, step=85]Epoch 0:  86%|████████▌ | 86/100 [15:13<02:31, 10.85s/it, loss=0.1225, reward=-0.200, success=0.00%, step=86]
+Step 88: Loss=0.3762 (Policy=0.0000, Value=0.7546, Entropy=1.0318), Reward=-0.200, Advantage=-0.000, Value=-2.478
+[1AEpoch 0:  87%|████████▋ | 87/100 [15:13<01:52,  8.62s/it, loss=0.1225, reward=-0.200, success=0.00%, step=86]Epoch 0:  87%|████████▋ | 87/100 [15:16<01:52,  8.62s/it, loss=0.3762, reward=-0.200, success=0.00%, step=87]
+[1AEpoch 0:  88%|████████▊ | 88/100 [15:16<01:24,  7.06s/it, loss=0.3762, reward=-0.200, success=0.00%, step=87][2025-11-10 06:12:11] Step 88: Loss=0.2231, Reward=-0.200, Success=0.00%
+Epoch 0:  88%|████████▊ | 88/100 [15:19<01:24,  7.06s/it, loss=0.2231, reward=-0.200, success=0.00%, step=88]
+Step 90: Loss=3.0841 (Policy=0.0000, Value=6.1683, Entropy=0.0537), Reward=-0.200, Advantage=-0.000, Value=-4.662
+[1AEpoch 0:  89%|████████▉ | 89/100 [15:19<01:05,  5.96s/it, loss=0.2231, reward=-0.200, success=0.00%, step=88]Epoch 0:  89%|████████▉ | 89/100 [15:23<01:05,  5.96s/it, loss=3.0841, reward=-0.200, success=0.00%, step=89]
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+[1AEpoch 0:  90%|█████████ | 90/100 [15:23<00:51,  5.20s/it, loss=3.0841, reward=-0.200, success=0.00%, step=89]Epoch 0:  90%|█████████ | 90/100 [15:27<00:51,  5.20s/it, loss=2.6500, reward=-0.200, success=0.00%, step=90]
+[2025-11-10 06:12:18] Step 90: Loss=2.6500, Reward=-0.200, Success=0.00%
+Step 92: Loss=0.3069 (Policy=-0.0000, Value=0.6144, Entropy=0.3190), Reward=-0.200, Advantage=0.000, Value=-2.576
+[1AEpoch 0:  91%|█████████ | 91/100 [15:27<00:42,  4.72s/it, loss=2.6500, reward=-0.200, success=0.00%, step=90]Epoch 0:  91%|█████████ | 91/100 [15:30<00:42,  4.72s/it, loss=0.3069, reward=-0.200, success=0.00%, step=91]
+[1AEpoch 0:  92%|█████████▏| 92/100 [15:30<00:34,  4.37s/it, loss=0.3069, reward=-0.200, success=0.00%, step=91]Epoch 0:  92%|█████████▏| 92/100 [15:34<00:34,  4.37s/it, loss=0.4923, reward=-0.200, success=0.00%, step=92]
+[2025-11-10 06:12:26] Step 92: Loss=0.4923, Reward=-0.200, Success=0.00%
+Step 94: Loss=0.5138 (Policy=0.0000, Value=1.0306, Entropy=1.5601), Reward=-0.200, Advantage=-0.000, Value=-1.305
+[1AEpoch 0:  93%|█████████▎| 93/100 [15:34<00:29,  4.25s/it, loss=0.4923, reward=-0.200, success=0.00%, step=92]Epoch 0:  93%|█████████▎| 93/100 [15:38<00:29,  4.25s/it, loss=0.5138, reward=-0.200, success=0.00%, step=93]
+[1AEpoch 0:  94%|█████████▍| 94/100 [15:38<00:24,  4.02s/it, loss=0.5138, reward=-0.200, success=0.00%, step=93]Epoch 0:  94%|█████████▍| 94/100 [15:41<00:24,  4.02s/it, loss=0.5697, reward=-0.200, success=0.00%, step=94]
+[2025-11-10 06:12:32] Step 94: Loss=0.5697, Reward=-0.200, Success=0.00%
+  📊 Filtered: kept 1/1 high-uncertainty trajectories
+Step 96: Loss=0.1954 (Policy=0.0000, Value=0.3922, Entropy=0.7100), Reward=-0.200, Advantage=-0.000, Value=-1.563
+[1AEpoch 0:  95%|█████████▌| 95/100 [15:41<00:19,  3.85s/it, loss=0.5697, reward=-0.200, success=0.00%, step=94]Epoch 0:  95%|█████████▌| 95/100 [15:44<00:19,  3.85s/it, loss=0.1954, reward=-0.200, success=0.00%, step=95]
+[1AEpoch 0:  96%|█████████▌| 96/100 [15:44<00:14,  3.72s/it, loss=0.1954, reward=-0.200, success=0.00%, step=95]Epoch 0:  96%|█████████▌| 96/100 [15:48<00:14,  3.72s/it, loss=0.1925, reward=-0.200, success=0.00%, step=96]
+[2025-11-10 06:12:39] Step 96: Loss=0.1925, Reward=-0.200, Success=0.00%
+Step 98: Loss=0.4757 (Policy=-0.0000, Value=0.9514, Entropy=0.0420), Reward=-0.200, Advantage=0.000, Value=-2.743
+[1AEpoch 0:  97%|█████████▋| 97/100 [15:48<00:10,  3.64s/it, loss=0.1925, reward=-0.200, success=0.00%, step=96]Epoch 0:  97%|█████████▋| 97/100 [15:51<00:10,  3.64s/it, loss=0.4757, reward=-0.200, success=0.00%, step=97]
+[1AEpoch 0:  98%|█████████▊| 98/100 [15:51<00:07,  3.58s/it, loss=0.4757, reward=-0.200, success=0.00%, step=97]Epoch 0:  98%|█████████▊| 98/100 [15:55<00:07,  3.58s/it, loss=0.7257, reward=-0.200, success=0.00%, step=98]
+[2025-11-10 06:12:46] Step 98: Loss=0.7257, Reward=-0.200, Success=0.00%
+Step 100: Loss=0.0536 (Policy=-0.0000, Value=0.1078, Entropy=0.2590), Reward=-0.200, Advantage=0.000, Value=-2.091
+[2025-11-10 06:12:50] Reached maximum training steps
+[1AEpoch 0:  99%|█████████▉| 99/100 [15:55<00:03,  3.52s/it, loss=0.7257, reward=-0.200, success=0.00%, step=98]Epoch 0:  99%|█████████▉| 99/100 [15:58<00:03,  3.52s/it, loss=0.0536, reward=-0.200, success=0.00%, step=99]Epoch 0: 100%|██████████| 100/100 [15:58<00:00,  3.47s/it, loss=0.0536, reward=-0.200, success=0.00%, step=99]Epoch 0: 100%|██████████| 100/100 [15:58<00:00,  9.59s/it, loss=0.0536, reward=-0.200, success=0.00%, step=99]
+[2025-11-10 06:12:50] 
+============================================================
+[2025-11-10 06:12:50] Running final evaluation...
+
+ Evaluating on 25 tasks...
+================================================================================
+DETAILED EVALUATION LOGGING - First 5 tasks
+================================================================================
+
+
+================================================================================
+TASK #1: {'asin': 'B09QKP7XQL', 'instruction': "i'm looking for a blue wireless bluetooth headphones.", 'attr
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for............
+
+[..]. [.9. [.9. [.9. [.'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[ ".9.9. [ ".9.9. [ ".9.9. [ ".9.9. ['
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[ ".9.9. [.9.9. [.9.9. [.9.9. [.9.'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[. 9.9.. [. 9.9. [.] [.] [.] [.] [.] [.] [.]'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me long lasting, high quality hair loss products with color: 3t34, and price lower than 70.00 dollars
+
+Page 1 (Total result
+    Model Output (raw): '[SEP]
+[ ".9.9. [ ".9.9. [ ".9. [ ".9. [ ".9.'
+    Parsed Action: 'search[{'asin': 'b09qkp7xql',]'
+[1AEvaluating:   0%|          | 0/25 [00:00<?, ?it/s]
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]", "search[{'asin': 'b09qkp7xql',]"]
+  ================================================================================
+
+================================================================================
+TASK #2: {'asin': 'B08Y865MTQ', 'instruction': 'i need 12 inch blue hair extensions that are made from natura
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with color: b-bk5, an
+    Model Output (raw): 'for............
+
+[...]. [.9.9. [$9.9. [$9'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+[............. [9.9. [$9.9. [9.9.'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): 'Page 2
+.9.9. [...... [..
+[$.[..[..
+
+[..$.[..['
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+[............. [99.9. [$99. [99. [$'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me slim fit, loose fit men's tuxedo shirts with long sleeve, short sleeve, contrast color, classic fit for teen girls with
+    Model Output (raw): '[SEP]
+[............ [9.9. [$9.9. [$9.9. [$'
+    Parsed Action: 'search[{'asin': 'b08y865mtq',]'
+[1AEvaluating:   4%|▍         | 1/25 [00:02<01:11,  3.00s/it]
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]", "search[{'asin': 'b08y865mtq',]"]
+  ================================================================================
+
+================================================================================
+TASK #3: {'asin': 'B01LOUY5M8', 'instruction': "i'm looking for shampoo & conditioner sets for damaged hair."
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 dollars
+
+Instruction
+    Model Output (raw): 'for............
+
+To provide a more specific and detailed response, please specify the original price or give me an appropriate'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[..............$.9.9. [$9.9. [$9.9'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[...............[.9.9. [Sep]
+
+[..$.9'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[.............. [$.99. [SEP]
+[..[..[.'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me men's fashion sneakers with memory foam, rubber sole with color: burgundy, and size: 13, and price lower than 80.00 doll
+    Model Output (raw): '[SEP]
+[............ [99. [/p. [sep. [sep. [sep'
+    Parsed Action: 'search[{'asin': 'b01louy5m8',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]", "search[{'asin': 'b01louy5m8',]"]
+  ================================================================================
+
+================================================================================
+TASK #4: {'asin': 'B00BSY015G', 'instruction': 'iam looking a steel frame tempered glass drawing table & boar
+================================================================================
+[1AEvaluating:   8%|▊         | 2/25 [00:06<01:09,  3.03s/it]
+
+  Turn 1:
+    Observation: Task: Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Instruction:
+
+Search
+    Model Output (raw): 'for ".[.........] 9.9. [$99. [." To find the right fit for your needs'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[Page 2]
+[.9.9. [.9.9. [.9. [.9. [.9. [.9'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): 'Page 2
+[.9.9. [.9.9. [.9. [.9. [.9. [.9.'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+[9.9.9. [9.9. [9.9. [9.9. [9.9. [9'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me gold plated, high speed hdmi cables with size: 75 feet, and price lower than 70.00 dollars
+
+Page 1 (Total results: 0) [S
+    Model Output (raw): '[SEP]
+[2.99. [.9. [.9. [.9. [.9. [.9. [.9'
+    Parsed Action: 'search[{'asin': 'b00bsy015g',]'
+[1AEvaluating:  12%|█▏        | 3/25 [00:09<01:06,  3.02s/it]
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]", "search[{'asin': 'b00bsy015g',]"]
+  ================================================================================
+
+================================================================================
+TASK #5: {'asin': 'B09QGV5PDZ', 'instruction': 'i need easy to use nurse scrub caps. pick light navy one.', '
+================================================================================
+
+  Turn 1:
+    Observation: Task: Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spandex with color: b
+    Model Output (raw): 'for............
+[....]. [.9. [.9. [$[.9.'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 1, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 2:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[SEP]
+[................[. [Sep] To provide you with a more specific and'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 2, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 3:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[Page 2]
+.9............
+[.. .. .. .. ..] [$9'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 3, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 4:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): '[Page 2]
+.9.......... [Sep]
+
+Page 2 (Total results: 0) [Sep'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+[1AEvaluating:  16%|█▌        | 4/25 [00:12<01:03,  3.01s/it]    Env Response:
+      - Reward: 0.0
+      - Done: False
+      - Info: {'turn': 4, 'max_turns': 5, 'timeout': False, 'success': False, 'error': None}
+
+  Turn 5:
+    Observation: Task: Back to Search
+
+Find me machine wash women's tops, tees & blouses with short sleeve, unique design, relaxed fit, button closure, polyester spand
+    Model Output (raw): 'Page 2
+.9.......... [$.9. [SEP]
+
+Page 3. [$9. [SEP'
+    Parsed Action: 'search[{'asin': 'b09qgv5pdz',]'
+
+    Env Response:
+      - Reward: 0.0
+      - Done: True
+      - Info: {'turn': 5, 'max_turns': 5, 'timeout': True, 'success': False, 'error': None}
+
+  EPISODE SUMMARY:
+    Total Reward: 0.0
+    Success: ✗ NO
+    Actions Taken: ["search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]", "search[{'asin': 'b09qgv5pdz',]"]
+  ================================================================================
+[1AEvaluating:  20%|██        | 5/25 [00:15<01:00,  3.01s/it]
+[1AEvaluating:  24%|██▍       | 6/25 [00:18<00:57,  3.01s/it]
+[1AEvaluating:  28%|██▊       | 7/25 [00:21<00:54,  3.01s/it]
+[1AEvaluating:  32%|███▏      | 8/25 [00:24<00:51,  3.01s/it]
+[1AEvaluating:  36%|███▌      | 9/25 [00:27<00:48,  3.01s/it]
+[1AEvaluating:  40%|████      | 10/25 [00:30<00:45,  3.01s/it]
+[1AEvaluating:  44%|████▍     | 11/25 [00:33<00:42,  3.02s/it]
+[1AEvaluating:  48%|████▊     | 12/25 [00:36<00:39,  3.01s/it]
+[1AEvaluating:  52%|█████▏    | 13/25 [00:39<00:36,  3.05s/it]
+[1AEvaluating:  56%|█████▌    | 14/25 [00:42<00:33,  3.06s/it]
+[1AEvaluating:  60%|██████    | 15/25 [00:45<00:30,  3.05s/it]
+[1AEvaluating:  64%|██████▍   | 16/25 [00:48<00:27,  3.03s/it]
+[1AEvaluating:  68%|██████▊   | 17/25 [00:51<00:24,  3.03s/it]
+[1AEvaluating:  72%|███████▏  | 18/25 [00:54<00:21,  3.02s/it]
+[1AEvaluating:  76%|███████▌  | 19/25 [00:57<00:18,  3.02s/it]
+[1AEvaluating:  80%|████████  | 20/25 [01:00<00:15,  3.00s/it]
+[1AEvaluating:  84%|████████▍ | 21/25 [01:03<00:11,  3.00s/it]
+[1AEvaluating:  88%|████████▊ | 22/25 [01:06<00:08,  3.00s/it]
+[1AEvaluating:  92%|█████████▏| 23/25 [01:09<00:06,  3.01s/it]
+[1AEvaluating:  96%|█████████▌| 24/25 [01:12<00:02,  2.99s/it]Evaluating: 100%|██████████| 25/25 [01:15<00:00,  3.00s/it]
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================
+✓ Final Results: 0/25 = 0.00%
+[2025-11-10 06:14:06] 
+============================================================
+[2025-11-10 06:14:06] TRAINING COMPLETE!
+[2025-11-10 06:14:06] Initial success rate: 0.00%
+[2025-11-10 06:14:06] Final success rate: 0.00%
+[2025-11-10 06:14:06] Best success rate: 0.00%
+[2025-11-10 06:14:06] ============================================================
+[1ACheckpoint saved to /outputs/webshop_ppo/final_model.pt/checkpoint_100.pt
+
+🎉 Training completed successfully!
+
+🎉 Training completed successfully!
+
+📥 Download results:
+   modal volume get ragen-outputs /outputs/webshop_ppo ./webshop_ppo_results
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-5IfkoUadBXDin7MAFCt0BY

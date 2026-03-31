@@ -1,0 +1,212 @@
+[
+  {
+    "task": "I'm looking for a wireless headphones",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[wireless]",
+        "explanation": "Search for wireless to find wireless headphones"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be wireless headphones)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "wireless headphones"
+  },
+  {
+    "task": "I'm looking for a running shoes",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[running]",
+        "explanation": "Search for running to find running shoes"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be running shoes)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "running shoes"
+  },
+  {
+    "task": "I'm looking for a coffee maker",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[coffee]",
+        "explanation": "Search for coffee to find coffee maker"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be coffee maker)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "coffee maker"
+  },
+  {
+    "task": "I'm looking for a laptop stand",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[laptop]",
+        "explanation": "Search for laptop to find laptop stand"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be laptop stand)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "laptop stand"
+  },
+  {
+    "task": "I'm looking for a water bottle",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[water]",
+        "explanation": "Search for water to find water bottle"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be water bottle)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "water bottle"
+  },
+  {
+    "task": "I'm looking for a yoga mat",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[yoga]",
+        "explanation": "Search for yoga to find yoga mat"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be yoga mat)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "yoga mat"
+  },
+  {
+    "task": "I'm looking for a phone charger",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[phone]",
+        "explanation": "Search for phone to find phone charger"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be phone charger)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "phone charger"
+  },
+  {
+    "task": "I'm looking for a desk lamp",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[desk]",
+        "explanation": "Search for desk to find desk lamp"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be desk lamp)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "desk lamp"
+  },
+  {
+    "task": "I'm looking for a backpack",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[backpack]",
+        "explanation": "Search for backpack to find backpack"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be backpack)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "backpack"
+  },
+  {
+    "task": "I'm looking for a bluetooth speaker",
+    "trajectory": [
+      {
+        "turn": 0,
+        "action": "search[bluetooth]",
+        "explanation": "Search for bluetooth to find bluetooth speaker"
+      },
+      {
+        "turn": 1,
+        "action": "click[0]",
+        "explanation": "Click on first result (should be bluetooth speaker)"
+      },
+      {
+        "turn": 2,
+        "action": "buy now",
+        "explanation": "Purchase the product"
+      }
+    ],
+    "target_product": "bluetooth speaker"
+  }
+]

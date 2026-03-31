@@ -1,0 +1,124 @@
+✓ Initialized. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-3O8n88IF3NUjXotrmnNmMJ
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/nikhilpandey/Self_Improving_AI/neu-self-improve-ai/week_06/modal_trai
+│   n_curriculum.py
+└── 🔨 Created function train_curriculum.
+
+📦 Packaging code...
+✓ Code packaged (1478.2 KB)
+
+Starting 2-stage curriculum training on Modal (H100 GPU)...
+Environment: PyTorch 2.1.0 + CUDA 12.1
+
+
+📦 Extracting code...
+============================================================
+🔍 REWARDS MODULE LOADED - VERSION 3.0 WITH PROPER WEBSHOP REWARDS
+============================================================
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+================================================================================
+CURRICULUM TRAINING - 2 STAGES
+================================================================================
+
+Device: cuda
+GPU: NVIDIA H100 80GB HBM3
+Memory: 85.02 GB
+
+Loading model: Qwen/Qwen2.5-3B-Instruct
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:15<00:15, 15.70s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 11.57s/it]Downloading shards: 100%|██████████| 2/2 [00:24<00:00, 12.19s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.12it/s]
+Model loaded: 3.09B parameters
+
+================================================================================
+STAGE 1: Simple100WebShop (100 simple products)
+================================================================================
+
+Stage 1 - Products: 100
+Stage 1 - Expert demos: 100
+
+--------------------------------------------------------------------------------
+Stage 1 - Base Model Evaluation
+--------------------------------------------------------------------------------
+Base model - Success: 0.0%, Avg reward: 0.155
+
+--------------------------------------------------------------------------------
+Stage 1 - BC Warm-start (20 steps)
+--------------------------------------------------------------------------------
+  Step 5/20 - Loss: 0.3335
+  Step 10/20 - Loss: 0.3308
+  Step 15/20 - Loss: 0.2685
+  Step 20/20 - Loss: 0.2834
+
+After BC - Success: 0.0%, Avg reward: 0.200
+Improvement: +0.0% success, +0.045 reward
+
+Saving Stage 1 checkpoint...
+✓ Stage 1 checkpoint saved
+
+================================================================================
+STAGE 2: Medium200WebShop (200 products)
+================================================================================
+
+Stage 2 - Products: 200
+Stage 2 - Expert demos: 200
+
+--------------------------------------------------------------------------------
+Stage 2 - Stage 1 Model Evaluation (Transfer)
+--------------------------------------------------------------------------------
+Stage 1 model on Stage 2 - Success: 0.0%, Avg reward: 0.070
+
+--------------------------------------------------------------------------------
+Stage 2 - BC Warm-start (20 steps)
+--------------------------------------------------------------------------------
+  Step 5/20 - Loss: 0.5041
+  Step 10/20 - Loss: 0.5455
+  Step 15/20 - Loss: 0.7717
+  Step 20/20 - Loss: 0.4099
+
+After Stage 2 BC - Success: 0.0%, Avg reward: 0.185
+Improvement: +0.0% success, +0.115 reward
+
+Saving Stage 2 checkpoint...
+✓ Stage 2 checkpoint saved
+
+================================================================================
+CURRICULUM TRAINING SUMMARY
+================================================================================
+
+Stage 1 (Simple100WebShop):
+  Base:  0.0% success, 0.155 reward
+  After BC: 0.0% success, 0.200 reward
+  Improvement: +0.0% success, +0.045 reward
+
+Stage 2 (Medium200WebShop):
+  Transfer: 0.0% success, 0.070 reward
+  After BC: 0.0% success, 0.185 reward
+  Improvement: +0.0% success, +0.115 reward
+
+✓ Training complete!
+✓ Checkpoints saved: curriculum_stage1.pt, curriculum_stage2.pt
+✓ Summary saved: curriculum_summary.json
+
+================================================================================
+TRAINING COMPLETED
+================================================================================
+
+Results summary:
+{'stage1': {'environment': 'Simple100WebShop', 'products': 100, 'base_success': 0.0, 'base_reward': 0.15500000000000003, 'bc_success': 0.0, 'bc_reward': 0.20000000000000004, 'improvement': {'success': 0.0, 'reward': 0.04500000000000001}}, 'stage2': {'environment': 'Medium200WebShop', 'products': 200, 'transfer_success': 0.0, 'transfer_reward': 0.06999999999999992, 'final_success': 0.0, 'final_reward': 0.18499999999999994, 'improvement': {'success': 0.0, 'reward': 0.11500000000000002}}}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/nikhilp0799/main/ap-3O8n88IF3NUjXotrmnNmMJ
